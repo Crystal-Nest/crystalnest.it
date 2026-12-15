@@ -1,4 +1,4 @@
-import {HttpErrorResponse} from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import {ProgressBarMode} from '@angular/material/progress-bar';
 import {createFeature, createReducer, createSelector, on} from '@ngrx/store';
 

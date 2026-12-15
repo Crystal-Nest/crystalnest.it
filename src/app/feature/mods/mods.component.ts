@@ -1,5 +1,4 @@
 import {AsyncPipe} from '@angular/common';
-import {HttpClientModule} from '@angular/common/http';
 import {Component} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {filter, first} from 'rxjs';
@@ -28,7 +27,6 @@ import {compareMinecraftVersions} from '~cn/shared/function/minecraft-version.fu
   standalone: true,
   imports: [
     AsyncPipe,
-    HttpClientModule,
     ModsFormComponent,
     CardComponent,
     ScrollToTopComponent

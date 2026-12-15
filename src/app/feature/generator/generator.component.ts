@@ -1,5 +1,4 @@
 import {AsyncPipe} from '@angular/common';
-import {HttpClientModule} from '@angular/common/http';
 import {Component} from '@angular/core';
 import {Store} from '@ngrx/store';
 
@@ -25,7 +24,6 @@ import {SectionComponent} from '~cn/shared/component/text/section/section.compon
   standalone: true,
   imports: [
     AsyncPipe,
-    HttpClientModule,
     SectionComponent,
     GeneratorFormComponent
   ],

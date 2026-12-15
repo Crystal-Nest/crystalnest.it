@@ -1,7 +1,7 @@
 import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
 import {HashLocationStrategy, LocationStrategy} from '@angular/common';
-import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
-import {ApplicationConfig, importProvidersFrom} from '@angular/core';
+import {HTTP_INTERCEPTORS, provideHttpClient} from '@angular/common/http';
+import {ApplicationConfig} from '@angular/core';
 import {MAT_RIPPLE_GLOBAL_OPTIONS} from '@angular/material/core';
 import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/form-field';
 import {MAT_SNACK_BAR_DEFAULT_OPTIONS} from '@angular/material/snack-bar';
@@ -25,7 +25,7 @@ import {SCROLL_TO_TOP_OPTIONS} from './shared/component/scroll-to-top/model/scro
  */
 export const appConfig: ApplicationConfig = {
   providers: [
-    importProvidersFrom(HttpClientModule),
+    provideHttpClient(),
     provideStore(),
     provideState(coreFeature),
     provideEffects(CoreEffects),
