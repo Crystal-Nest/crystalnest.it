@@ -28,18 +28,18 @@ $cn-color-palette: (
   ),
 );
 
-$primary-palette: material.define-palette($cn-color-palette);
-$accent-palette: material.define-palette($cn-color-palette);
-$warn-palette: material.define-palette(material.$red-palette);
+$primary-palette: material.m2-define-palette($cn-color-palette);
+$accent-palette: material.m2-define-palette($cn-color-palette);
+$warn-palette: material.m2-define-palette(material.$m2-red-palette);
 
-$cn-dark-theme: material.define-dark-theme(
+$cn-dark-theme: material.m2-define-dark-theme(
   (
     color: (
       primary: $primary-palette,
       accent: $accent-palette,
       warn: $warn-palette,
     ),
-    typography: material.define-typography-config(
+    typography: material.m2-define-typography-config(
         $font-family: "Lexend",
       ),
     density: 0,
