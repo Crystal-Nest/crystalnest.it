@@ -1,7 +1,8 @@
 @use "@angular/material" as material;
 @import "variables";
 
-@include material.core();
+@include material.elevation-classes();
+@include material.app-background();
 
 $cn-color-palette: (
   50: $cn-color-50,
@@ -48,7 +49,8 @@ $cn-dark-theme: material.m2-define-dark-theme(
 
 :root {
   color-scheme: dark;
-  @include material.core-theme($cn-dark-theme);
+  @include material.elevation-classes();
+  @include material.app-background();
   @include material.sidenav-theme($cn-dark-theme);
   @include material.icon-theme($cn-dark-theme);
   @include material.button-theme($cn-dark-theme);
