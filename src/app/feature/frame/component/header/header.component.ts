@@ -1,11 +1,9 @@
-import {NgStyle} from '@angular/common';
 import {Component, Input} from '@angular/core';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatIconModule} from '@angular/material/icon';
 import {MatMenuModule} from '@angular/material/menu';
 
 import {ROUTE} from '~cn/core/model/route.enum';
-import {ButtonComponent} from '~cn/shared/component/button/button/button.component';
 import {LinkButtonComponent} from '~cn/shared/component/button/link-button/link-button.component';
 
 /**
