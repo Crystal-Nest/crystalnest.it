@@ -16,18 +16,15 @@ import {LinkButtonComponent} from '~cn/shared/component/button/link-button/link-
  * @typedef {HeaderComponent}
  */
 @Component({
-  selector: 'cn-header',
-  standalone: true,
-  imports: [
-    NgStyle,
-    MatMenuModule,
-    MatIconModule,
-    MatDividerModule,
-    ButtonComponent,
-    LinkButtonComponent
-  ],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+    selector: 'cn-header',
+    imports: [
+        MatMenuModule,
+        MatIconModule,
+        MatDividerModule,
+        LinkButtonComponent
+    ],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
   /**

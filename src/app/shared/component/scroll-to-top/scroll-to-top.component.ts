@@ -12,11 +12,10 @@ import {SCROLL_TO_TOP_OPTIONS, ScrollToTopOptions} from './model/scroll-to-top-o
  * @typedef {ScrollToTopComponent}
  */
 @Component({
-  selector: 'cn-scroll-to-top',
-  standalone: true,
-  imports: [MatButtonModule, MatIconModule],
-  templateUrl: './scroll-to-top.component.html',
-  styleUrl: './scroll-to-top.component.scss'
+    selector: 'cn-scroll-to-top',
+    imports: [MatButtonModule, MatIconModule],
+    templateUrl: './scroll-to-top.component.html',
+    styleUrl: './scroll-to-top.component.scss'
 })
 export class ScrollToTopComponent {
   /**

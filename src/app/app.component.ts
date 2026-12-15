@@ -14,11 +14,10 @@ import {FrameComponent} from '~cn/feature/frame/frame.component';
  * @typedef {AppComponent}
  */
 @Component({
-  selector: 'cn-root',
-  standalone: true,
-  imports: [RouterOutlet, FrameComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+    selector: 'cn-root',
+    imports: [RouterOutlet, FrameComponent],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
   /**

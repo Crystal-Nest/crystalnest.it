@@ -20,11 +20,10 @@ type NullableBoolean = boolean | null;
  * @extends {CnControlValueAccessor<boolean>}
  */
 @Component({
-  selector: 'cn-checkbox',
-  standalone: true,
-  imports: [FormsModule, MatCheckboxModule],
-  templateUrl: 'checkbox.component.html',
-  styleUrl: 'checkbox.component.scss'
+    selector: 'cn-checkbox',
+    imports: [FormsModule, MatCheckboxModule],
+    templateUrl: 'checkbox.component.html',
+    styleUrl: 'checkbox.component.scss'
 })
 export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
   /**

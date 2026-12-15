@@ -14,11 +14,10 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<string>}
  */
 @Component({
-  selector: 'cn-select',
-  standalone: true,
-  imports: [FormsModule, MatSelectModule, MatIconModule],
-  templateUrl: 'select.component.html',
-  styleUrl: 'select.component.scss'
+    selector: 'cn-select',
+    imports: [FormsModule, MatSelectModule, MatIconModule],
+    templateUrl: 'select.component.html',
+    styleUrl: 'select.component.scss'
 })
 export class SelectComponent extends CnControlValueAccessor<string | string[]> {
   /**

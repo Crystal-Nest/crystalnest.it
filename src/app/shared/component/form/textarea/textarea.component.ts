@@ -16,11 +16,10 @@ import {CharFilterDirective} from '~cn/shared/directive/char-filter.directive';
  * @typedef {TextareaComponent}
  */
 @Component({
-  selector: 'cn-textarea',
-  standalone: true,
-  imports: [FormsModule, MatInputModule, CharFilterDirective],
-  templateUrl: './textarea.component.html',
-  styleUrl: './textarea.component.scss'
+    selector: 'cn-textarea',
+    imports: [FormsModule, MatInputModule, CharFilterDirective],
+    templateUrl: './textarea.component.html',
+    styleUrl: './textarea.component.scss'
 })
 export class TextareaComponent extends CnControlValueAccessor<string> {
   /**

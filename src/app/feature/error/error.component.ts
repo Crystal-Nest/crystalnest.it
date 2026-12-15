@@ -14,11 +14,10 @@ import {ButtonComponent} from '~cn/shared/component/button/button/button.compone
  * @typedef {ErrorComponent}
  */
 @Component({
-  selector: 'cn-error',
-  standalone: true,
-  imports: [RouterModule, ButtonComponent],
-  templateUrl: './error.component.html',
-  styleUrl: './error.component.scss'
+    selector: 'cn-error',
+    imports: [RouterModule, ButtonComponent],
+    templateUrl: './error.component.html',
+    styleUrl: './error.component.scss'
 })
 export class ErrorComponent {
   /**

@@ -17,16 +17,15 @@ import {Mod} from '~cn/feature/mods/model/mod.interface';
  * @typedef {CardComponent}
  */
 @Component({
-  selector: 'cn-card',
-  standalone: true,
-  imports: [
-    MatCardModule,
-    MarkdownModule,
-    LabelComponent,
-    LinkButtonComponent
-  ],
-  templateUrl: './card.component.html',
-  styleUrl: './card.component.scss'
+    selector: 'cn-card',
+    imports: [
+        MatCardModule,
+        MarkdownModule,
+        LabelComponent,
+        LinkButtonComponent
+    ],
+    templateUrl: './card.component.html',
+    styleUrl: './card.component.scss'
 })
 export class CardComponent implements OnChanges, AfterContentChecked {
   /**

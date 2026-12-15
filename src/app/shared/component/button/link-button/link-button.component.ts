@@ -9,11 +9,10 @@ import {RouterModule} from '@angular/router';
  * @typedef {LinkButtonComponent}
  */
 @Component({
-  selector: 'cn-link-button',
-  standalone: true,
-  imports: [RouterModule],
-  templateUrl: './link-button.component.html',
-  styleUrl: './link-button.component.scss'
+    selector: 'cn-link-button',
+    imports: [RouterModule],
+    templateUrl: './link-button.component.html',
+    styleUrl: './link-button.component.scss'
 })
 export class LinkButtonComponent {
   /**

@@ -13,11 +13,10 @@ import {ROUTE} from '~cn/core/model/route.enum';
  * @typedef {SectionComponent}
  */
 @Component({
-  selector: 'cn-section',
-  standalone: true,
-  imports: [RouterModule, MatIconModule, MatDividerModule],
-  templateUrl: './section.component.html',
-  styleUrl: './section.component.scss'
+    selector: 'cn-section',
+    imports: [RouterModule, MatIconModule, MatDividerModule],
+    templateUrl: './section.component.html',
+    styleUrl: './section.component.scss'
 })
 export class SectionComponent {
   /**

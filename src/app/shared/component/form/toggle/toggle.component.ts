@@ -13,11 +13,10 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<boolean>}
  */
 @Component({
-  selector: 'cn-toggle',
-  standalone: true,
-  imports: [FormsModule, MatSlideToggleModule],
-  templateUrl: 'toggle.component.html',
-  styleUrl: 'toggle.component.scss'
+    selector: 'cn-toggle',
+    imports: [FormsModule, MatSlideToggleModule],
+    templateUrl: 'toggle.component.html',
+    styleUrl: 'toggle.component.scss'
 })
 export class ToggleComponent extends CnControlValueAccessor<boolean> {
   /**

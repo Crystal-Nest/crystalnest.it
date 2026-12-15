@@ -37,11 +37,10 @@ interface DisplayValue {
  * @typedef {LabelComponent}
  */
 @Component({
-  selector: 'cn-label',
-  standalone: true,
-  imports: [MatIconModule],
-  templateUrl: './label.component.html',
-  styleUrl: './label.component.scss'
+    selector: 'cn-label',
+    imports: [MatIconModule],
+    templateUrl: './label.component.html',
+    styleUrl: './label.component.scss'
 })
 export class LabelComponent {
   /**

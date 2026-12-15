@@ -11,11 +11,10 @@ import {SectionComponent} from '~cn/shared/component/text/section/section.compon
  * @typedef {VersioningComponent}
  */
 @Component({
-  selector: 'cn-versioning',
-  standalone: true,
-  imports: [MarkdownModule, SectionComponent],
-  templateUrl: './versioning.component.html',
-  styleUrl: './versioning.component.scss'
+    selector: 'cn-versioning',
+    imports: [MarkdownModule, SectionComponent],
+    templateUrl: './versioning.component.html',
+    styleUrl: './versioning.component.scss'
 })
 export class VersioningComponent {
   public readonly xmlMavenPackageSnippet = '```xml\n<dependency>\n  <groupId>it.crystalnest</groupId>\n  <artifactId>cobweb-fabric</artifactId>\n  <version>1.20.4-1.0.0</version>\n</dependency>\n```';

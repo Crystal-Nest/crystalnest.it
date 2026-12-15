@@ -12,11 +12,10 @@ import {LinkButtonComponent} from '~cn/shared/component/button/link-button/link-
  * @typedef {FooterComponent}
  */
 @Component({
-  selector: 'cn-footer',
-  standalone: true,
-  imports: [LinkButtonComponent],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.scss'
+    selector: 'cn-footer',
+    imports: [LinkButtonComponent],
+    templateUrl: './footer.component.html',
+    styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
   /**

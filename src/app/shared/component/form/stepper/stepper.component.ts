@@ -15,11 +15,10 @@ import {StepDirective} from '~cn/shared/component/form/stepper/directive/step.di
  * @typedef {StepperComponent}
  */
 @Component({
-  selector: 'cn-stepper',
-  standalone: true,
-  imports: [CommonModule, MatStepperModule, ButtonComponent],
-  templateUrl: './stepper.component.html',
-  styleUrl: './stepper.component.scss'
+    selector: 'cn-stepper',
+    imports: [CommonModule, MatStepperModule, ButtonComponent],
+    templateUrl: './stepper.component.html',
+    styleUrl: './stepper.component.scss'
 })
 export class StepperComponent {
   /**

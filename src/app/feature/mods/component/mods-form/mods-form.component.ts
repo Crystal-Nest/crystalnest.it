@@ -22,17 +22,16 @@ import {ToggleComponent} from '~cn/shared/component/form/toggle/toggle.component
  * @implements {OnInit}
  */
 @Component({
-  selector: 'cn-mods-form',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    CheckboxComponent,
-    ToggleComponent,
-    InputComponent,
-    SelectComponent
-  ],
-  templateUrl: './mods-form.component.html',
-  styleUrl: './mods-form.component.scss'
+    selector: 'cn-mods-form',
+    imports: [
+        ReactiveFormsModule,
+        CheckboxComponent,
+        ToggleComponent,
+        InputComponent,
+        SelectComponent
+    ],
+    templateUrl: './mods-form.component.html',
+    styleUrl: './mods-form.component.scss'
 })
 export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit {
   /**

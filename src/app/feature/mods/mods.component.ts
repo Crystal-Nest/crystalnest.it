@@ -23,17 +23,16 @@ import {compareMinecraftVersions} from '~cn/shared/function/minecraft-version.fu
  * @typedef {ModsComponent}
  */
 @Component({
-  selector: 'cn-mods',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    ModsFormComponent,
-    CardComponent,
-    ScrollToTopComponent
-  ],
-  providers: [ModsService],
-  templateUrl: './mods.component.html',
-  styleUrl: './mods.component.scss'
+    selector: 'cn-mods',
+    imports: [
+        AsyncPipe,
+        ModsFormComponent,
+        CardComponent,
+        ScrollToTopComponent
+    ],
+    providers: [ModsService],
+    templateUrl: './mods.component.html',
+    styleUrl: './mods.component.scss'
 })
 export class ModsComponent {
   /**

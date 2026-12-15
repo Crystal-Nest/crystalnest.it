@@ -20,16 +20,15 @@ import {SectionComponent} from '~cn/shared/component/text/section/section.compon
  * @extends {SubscriberComponent}
  */
 @Component({
-  selector: 'cn-generator',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    SectionComponent,
-    GeneratorFormComponent
-  ],
-  providers: [TemplateService],
-  templateUrl: './generator.component.html',
-  styleUrl: './generator.component.scss'
+    selector: 'cn-generator',
+    imports: [
+        AsyncPipe,
+        SectionComponent,
+        GeneratorFormComponent
+    ],
+    providers: [TemplateService],
+    templateUrl: './generator.component.html',
+    styleUrl: './generator.component.scss'
 })
 export class GeneratorComponent extends SubscriberComponent {
   /**

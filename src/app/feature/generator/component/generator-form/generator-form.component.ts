@@ -6,8 +6,8 @@ import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {Observable, map} from 'rxjs';
 
-import {MinecraftVersion} from '../../../../core/model/minecraft-version.type';
-import {MOD_LOADERS, ModLoader} from '../../../../core/model/mod-loader.type';
+import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
+import {MOD_LOADERS, ModLoader} from '~cn/core/model/mod-loader.type';
 import {GeneratorValidators} from '../../class/generator-validators.class';
 import {uses26Template} from '../../function/template-version.function';
 import {License} from '../../model/license.type';
@@ -39,23 +39,22 @@ import {ToggleComponent} from '~cn/shared/component/form/toggle/toggle.component
  * @implements {OnInit}
  */
 @Component({
-  selector: 'cn-generator-form',
-  standalone: true,
-  imports: [
-    CommonModule,
-    StepDirective,
-    MatIconModule,
-    ReactiveFormsModule,
-    InputComponent,
-    CheckboxComponent,
-    StepperComponent,
-    ToggleComponent,
-    SelectComponent,
-    ButtonComponent,
-    TextareaComponent
-  ],
-  templateUrl: './generator-form.component.html',
-  styleUrl: './generator-form.component.scss'
+    selector: 'cn-generator-form',
+    imports: [
+        CommonModule,
+        StepDirective,
+        MatIconModule,
+        ReactiveFormsModule,
+        InputComponent,
+        CheckboxComponent,
+        StepperComponent,
+        ToggleComponent,
+        SelectComponent,
+        ButtonComponent,
+        TextareaComponent
+    ],
+    templateUrl: './generator-form.component.html',
+    styleUrl: './generator-form.component.scss'
 })
 export class GeneratorFormComponent extends FormComponent<SkeletonForm> implements OnInit, OnChanges {
   /**

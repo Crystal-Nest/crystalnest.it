@@ -24,16 +24,15 @@ import {SnackBarComponent} from '~cn/shared/component/snack-bar/snack-bar.compon
  * @typedef {FrameComponent}
  */
 @Component({
-  selector: 'cn-frame',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    LoaderComponent,
-    HeaderComponent,
-    FooterComponent
-  ],
-  templateUrl: './frame.component.html',
-  styleUrl: './frame.component.scss'
+    selector: 'cn-frame',
+    imports: [
+        AsyncPipe,
+        LoaderComponent,
+        HeaderComponent,
+        FooterComponent
+    ],
+    templateUrl: './frame.component.html',
+    styleUrl: './frame.component.scss'
 })
 export class FrameComponent extends SubscriberComponent {
   /**

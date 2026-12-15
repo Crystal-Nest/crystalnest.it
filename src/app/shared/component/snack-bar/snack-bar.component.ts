@@ -12,11 +12,10 @@ import {MAT_SNACK_BAR_DATA, MatSnackBarModule, MatSnackBarRef} from '@angular/ma
  * @typedef {SnackBarComponent}
  */
 @Component({
-  selector: 'cn-snack-bar',
-  standalone: true,
-  imports: [MatSnackBarModule, MatButtonModule, MatIconModule],
-  templateUrl: './snack-bar.component.html',
-  styleUrl: './snack-bar.component.scss'
+    selector: 'cn-snack-bar',
+    imports: [MatSnackBarModule, MatButtonModule, MatIconModule],
+    templateUrl: './snack-bar.component.html',
+    styleUrl: './snack-bar.component.scss'
 })
 export class SnackBarComponent {
   /**

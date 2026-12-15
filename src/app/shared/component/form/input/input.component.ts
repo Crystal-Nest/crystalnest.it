@@ -15,16 +15,15 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<string>}
  */
 @Component({
-  selector: 'cn-input',
-  standalone: true,
-  imports: [
-    FormsModule,
-    MatInputModule,
-    MatIconModule,
-    CharFilterDirective
-  ],
-  templateUrl: 'input.component.html',
-  styleUrl: 'input.component.scss'
+    selector: 'cn-input',
+    imports: [
+        FormsModule,
+        MatInputModule,
+        MatIconModule,
+        CharFilterDirective
+    ],
+    templateUrl: 'input.component.html',
+    styleUrl: 'input.component.scss'
 })
 export class InputComponent extends CnControlValueAccessor<string> implements AfterViewInit {
   /**

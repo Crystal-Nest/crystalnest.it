@@ -11,11 +11,10 @@ import {MatStepperModule} from '@angular/material/stepper';
  * @typedef {ButtonComponent}
  */
 @Component({
-  selector: 'cn-button',
-  standalone: true,
-  imports: [MatIconModule, MatButtonModule, MatStepperModule],
-  templateUrl: './button.component.html',
-  styleUrl: './button.component.scss'
+    selector: 'cn-button',
+    imports: [MatIconModule, MatButtonModule, MatStepperModule],
+    templateUrl: './button.component.html',
+    styleUrl: './button.component.scss'
 })
 export class ButtonComponent {
   /**

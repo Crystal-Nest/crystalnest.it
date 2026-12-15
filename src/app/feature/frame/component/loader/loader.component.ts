@@ -9,11 +9,10 @@ import {MatProgressBarModule, ProgressBarMode} from '@angular/material/progress-
  * @typedef {LoaderComponent}
  */
 @Component({
-  selector: 'cn-loader',
-  standalone: true,
-  imports: [MatProgressBarModule],
-  templateUrl: './loader.component.html',
-  styleUrl: './loader.component.scss'
+    selector: 'cn-loader',
+    imports: [MatProgressBarModule],
+    templateUrl: './loader.component.html',
+    styleUrl: './loader.component.scss'
 })
 export class LoaderComponent {
   /**
