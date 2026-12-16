@@ -1,23 +1,28 @@
 name: ❓ Question
-description: Ask a question about this website
-labels: ["question", "medium priority"]
-assignees: ["Crystal-Spider"]
+description: Ask a question about the Crystal Nest website.
+type: Question
+assignees:
+  - Crystal-Spider
 body:
-- type: checkboxes
-  attributes:
-    label: I have confirmed no other issue asks the same question
-    description: Please search if an issue already exists for the question you're asking.
-    options:
-    - label: I have searched for existing issues
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same question.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would you like to know about the website?
+      placeholder: e.g. What does the Provides API filter on the Mods page mean?
+    validations:
       required: true
-- type: textarea
-  attributes:
-    label: Question
-    description: Ask a question about this website.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Additional context
-    description: |
-      Insert here anything that will give us more context about the question you're asking.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Describe the page or feature that prompted the question. Add a link or screenshot if you have one.
+      placeholder: e.g. I found the filter after opening More on the Mods page.

@@ -1,27 +1,42 @@
-name: 🗳️ Feature request 
-description: File a feature request
-labels: ["enhancement", "medium priority"]
-assignees: ["Crystal-Spider"]
+name: 🗳️ Feature request
+description: Suggest a new feature or an improvement to the Crystal Nest website.
+type: Feature
+assignees:
+  - Crystal-Spider
 body:
-- type: checkboxes
-  attributes:
-    label: I have confirmed no other issue asks for this
-    description: Please search if an issue already exists for the feature you wish for.
-    options:
-    - label: I have searched for existing issues
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same feature request.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: textarea
+    id: requested-feature
+    attributes:
+      label: Requested feature
+      description: Describe what you would like the website to do and where you would use it.
+      placeholder: e.g. Add a Clear filters button to the Mods page.
+    validations:
       required: true
-- type: textarea
-  attributes:
-    label: Desired behavior
-    description: A concise description of what you'd like to happen.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Current behavior
-    description: Optionally, a concise description of the current behavior.
-- type: textarea
-  attributes:
-    label: Additional context
-    description: |
-      Insert here anything that will give us more context about the feature you wish for.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Describe what you are trying to do and how the feature would help.
+      placeholder: e.g. I want to return to the full mod list after narrowing the results.
+    validations:
+      required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior or workaround
+      description: Describe what happens now and any workaround you use.
+      placeholder: e.g. I clear the Minecraft version and loader filters one at a time.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add screenshots, recordings, or examples of the requested behavior.
+      placeholder: e.g. A screenshot showing where the Clear filters button could go.

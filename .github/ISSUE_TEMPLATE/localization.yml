@@ -1,0 +1,62 @@
+name: 🌐 Localization
+description: Request a website translation or report a translation problem.
+type: Localization
+assignees:
+  - Crystal-Spider
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Use this form for website text, including navigation, interface labels, and instructions for using the wiki.
+
+        For translations of a specific mod or its documentation, open an issue in that mod's repository.
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same localization request.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Enter the name of the language.
+      placeholder: e.g. Italian
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      description: Enter the page name or address and identify the section. For a site-wide request, enter Entire website.
+      placeholder: e.g. Mod versioning page, Overview section
+    validations:
+      required: true
+  - type: textarea
+    id: translation-request
+    attributes:
+      label: What needs translating or correcting?
+      description: Describe the text that needs a translation or correction.
+      placeholder: e.g. I would like an Italian translation of the Overview heading.
+    validations:
+      required: true
+  - type: textarea
+    id: current-text
+    attributes:
+      label: Current text
+      description: Paste the wording as it appears on the website.
+      placeholder: e.g. Overview
+  - type: textarea
+    id: suggested-translation
+    attributes:
+      label: Suggested translation
+      description: Paste your suggested wording in the target language.
+      placeholder: e.g. Panoramica
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add a screenshot showing where the text appears.
+      placeholder: e.g. A screenshot of the Overview heading on the Mod versioning page.

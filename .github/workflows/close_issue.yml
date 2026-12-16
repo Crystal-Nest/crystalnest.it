@@ -1,0 +1,12 @@
+name: Follow up on items waiting for the author
+
+on:
+  schedule:
+    - cron: "00 00 * * *"
+
+jobs:
+  follow-up:
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: Crystal-Nest/.github/.github/workflows/close_issue.yml@main

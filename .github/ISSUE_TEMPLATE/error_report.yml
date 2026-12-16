@@ -1,6 +1,6 @@
 name: 🌐 Error report 
 description: File an error report
-labels: ["bug", "medium priority"]
+type: Bug
 assignees: ["Crystal-Spider"]
 body:
 - type: checkboxes

@@ -1,0 +1,48 @@
+name: 📚 Documentation
+description: Request a correction, clarification, or addition to documentation about the Crystal Nest website.
+type: Documentation
+assignees:
+  - Crystal-Spider
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Use this form for documentation about the website itself, including how to use the wiki.
+
+        For documentation about a specific mod, open a **Documentation** issue in that mod's repository. This includes mod wiki pages hosted on the website.
+  - type: checkboxes
+    id: duplicate-search
+    attributes:
+      label: Search for existing issues
+      description: Check both open and closed issues for the same documentation request.
+      options:
+        - label: I have searched for existing issues.
+          required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page, section, or topic
+      description: Enter the page name or address and identify the section. For new documentation, name the topic.
+      placeholder: e.g. Mod versioning page, Mod Version section
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs to change?
+      description: Explain what is missing, unclear, or incorrect.
+      placeholder: e.g. The major version rule needs a before-and-after example for a breaking API change.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-change
+    attributes:
+      label: Suggested change
+      description: Describe the update you propose or paste suggested wording.
+      placeholder: e.g. Show a release going from 26.1.1-2.3.4 to 26.1.1-3.0.0 after a breaking API change.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Attach a screenshot or quote the passage this request refers to.
+      placeholder: e.g. A screenshot of the major version rule in the Mod Version section.
