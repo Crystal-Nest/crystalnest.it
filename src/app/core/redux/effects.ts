@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {Store} from '@ngrx/store';
-import {AngularDeviceInformationService} from 'angular-device-information';
+import { DeviceDetectorService } from 'ngx-device-detector';
 import {ignoreElements, tap} from 'rxjs';
 
 import {download, openIssue} from './actions';
@@ -53,8 +53,8 @@ export class CoreEffects {
    * @type {string}
    */
   private get deviceInfo() {
-    const {os, osVersion, browser, browserMajorVersion} = this.deviceInformationService.getDeviceInfo();
-    return encodeURIComponent(`${this.deviceInformationService.getDeviceType()} - ${os} ${osVersion}, ${browser} ${browserMajorVersion}`);
+    const {os, os_version: osVersion, browser, browser_version: browserMajorVersion} = this.deviceDetectorService.deviceInfo();
+    return encodeURIComponent(`${this.deviceDetectorService.deviceType()} - ${os} ${osVersion}, ${browser} ${browserMajorVersion}`);
   }
 
   /**
@@ -62,9 +62,9 @@ export class CoreEffects {
    * @public
    * @param {Actions} actions$
    * @param {Store<State>} store$
-   * @param {AngularDeviceInformationService} deviceInformationService
+   * @param {DeviceDetectorService} deviceDetectorService
    */
-  public constructor(private readonly actions$: Actions, private readonly store$: Store<State>, private readonly deviceInformationService: AngularDeviceInformationService) {}
+  public constructor(private readonly actions$: Actions, private readonly store$: Store<State>, private readonly deviceDetectorService: DeviceDetectorService) {}
 
   /**
    * Downloads the given `file`.

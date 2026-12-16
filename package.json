@@ -45,6 +45,7 @@
     "@angular/platform-browser": "^21.2.27",
     "@angular/platform-browser-dynamic": "^21.2.27",
     "@angular/router": "^21.2.27",
+    "ngx-device-detector": "^12.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
