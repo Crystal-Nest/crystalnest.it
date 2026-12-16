@@ -9,8 +9,8 @@ dependencies:
     specifier: ^20.3.36
     version: 20.3.36(@angular/core@20.3.36)
   '@angular/cdk':
-    specifier: 19.2.19
-    version: 19.2.19(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1)
+    specifier: 20.2.14
+    version: 20.2.14(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1)
   '@angular/common':
     specifier: ^20.3.36
     version: 20.3.36(@angular/core@20.3.36)(rxjs@7.8.1)
@@ -24,8 +24,8 @@ dependencies:
     specifier: ^20.3.36
     version: 20.3.36(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1)
   '@angular/material':
-    specifier: 19.2.19
-    version: 19.2.19(@angular/cdk@19.2.19)(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/forms@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1)
+    specifier: 20.2.14
+    version: 20.2.14(@angular/cdk@20.2.14)(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/forms@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1)
   '@angular/platform-browser':
     specifier: ^20.3.36
     version: 20.3.36(@angular/animations@20.3.36)(@angular/common@20.3.36)(@angular/core@20.3.36)
@@ -544,18 +544,18 @@ packages:
       - yaml
     dev: true
 
-  /@angular/cdk@19.2.19(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1):
-    resolution: {integrity: sha512-PCpJagurPBqciqcq4Z8+3OtKLb7rSl4w/qBJoIMua8CgnrjvA1i+SWawhdtfI1zlY8FSwhzLwXV0CmWWfFzQPg==}
+  /@angular/cdk@20.2.14(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1):
+    resolution: {integrity: sha512-7bZxc01URbiPiIBWThQ69XwOxVduqEKN4PhpbF2AAyfMc/W8Hcr4VoIJOwL0O1Nkq5beS8pCAqoOeIgFyXd/kg==}
     peerDependencies:
-      '@angular/common': ^19.0.0 || ^20.0.0
-      '@angular/core': ^19.0.0 || ^20.0.0
+      '@angular/common': ^20.0.0 || ^21.0.0
+      '@angular/core': ^20.0.0 || ^21.0.0
       rxjs: ^6.5.3 || ^7.4.0
     dependencies:
       '@angular/common': 20.3.36(@angular/core@20.3.36)(rxjs@7.8.1)
       '@angular/core': 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.1)(zone.js@0.15.1)
-      parse5: 7.3.0
+      parse5: 8.1.1
       rxjs: 7.8.1
-      tslib: 2.6.3
+      tslib: 2.8.1
     dev: false
 
   /@angular/cli@20.3.43:
@@ -664,23 +664,23 @@ packages:
       tslib: 2.6.3
     dev: false
 
-  /@angular/material@19.2.19(@angular/cdk@19.2.19)(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/forms@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1):
-    resolution: {integrity: sha512-auIE6JUzTIA3LyYklh9J/T7u64crmphxUBgAa0zcOMDog6SYfwbNe9YeLQqua5ek4OUAOdK/BHHfVl5W5iaUoQ==}
+  /@angular/material@20.2.14(@angular/cdk@20.2.14)(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/forms@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1):
+    resolution: {integrity: sha512-IbAgV6XLsvmHiJzxycVhcNC1PA4M30qi+ERCOir6cT333Bxm8vDV32gsOjfL52uzG5YRARroPC+8s1XqR2oxeA==}
     peerDependencies:
-      '@angular/cdk': 19.2.19
-      '@angular/common': ^19.0.0 || ^20.0.0
-      '@angular/core': ^19.0.0 || ^20.0.0
-      '@angular/forms': ^19.0.0 || ^20.0.0
-      '@angular/platform-browser': ^19.0.0 || ^20.0.0
+      '@angular/cdk': 20.2.14
+      '@angular/common': ^20.0.0 || ^21.0.0
+      '@angular/core': ^20.0.0 || ^21.0.0
+      '@angular/forms': ^20.0.0 || ^21.0.0
+      '@angular/platform-browser': ^20.0.0 || ^21.0.0
       rxjs: ^6.5.3 || ^7.4.0
     dependencies:
-      '@angular/cdk': 19.2.19(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1)
+      '@angular/cdk': 20.2.14(@angular/common@20.3.36)(@angular/core@20.3.36)(rxjs@7.8.1)
       '@angular/common': 20.3.36(@angular/core@20.3.36)(rxjs@7.8.1)
       '@angular/core': 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.1)(zone.js@0.15.1)
       '@angular/forms': 20.3.36(@angular/common@20.3.36)(@angular/core@20.3.36)(@angular/platform-browser@20.3.36)(rxjs@7.8.1)
       '@angular/platform-browser': 20.3.36(@angular/animations@20.3.36)(@angular/common@20.3.36)(@angular/core@20.3.36)
       rxjs: 7.8.1
-      tslib: 2.6.3
+      tslib: 2.8.1
     dev: false
 
   /@angular/platform-browser-dynamic@20.3.36(@angular/common@20.3.36)(@angular/compiler@20.3.36)(@angular/core@20.3.36)(@angular/platform-browser@20.3.36):
@@ -4358,6 +4358,7 @@ packages:
     resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
     engines: {node: '>=0.12'}
     requiresBuild: true
+    dev: true
 
   /entities@7.0.1:
     resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
@@ -4367,7 +4368,6 @@ packages:
   /entities@9.0.0:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
-    dev: true
 
   /env-paths@2.2.1:
     resolution: {integrity: sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==}
@@ -6483,18 +6483,10 @@ packages:
       parse5: 8.1.1
     dev: true
 
-  /parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
-    requiresBuild: true
-    dependencies:
-      entities: 6.0.1
-    dev: false
-
   /parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
     dependencies:
       entities: 9.0.0
-    dev: true
 
   /parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
@@ -7455,7 +7447,6 @@ packages:
 
   /tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
-    dev: true
 
   /tuf-js@4.1.0:
     resolution: {integrity: sha512-50QV99kCKH5P/Vs4E2Gzp7BopNV+KzTXqWeaxrfu5IQJBOULRsTIS9seSsOVT8ZnGXzCyx55nYWAi4qJzpZKEQ==}
