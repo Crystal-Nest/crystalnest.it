@@ -94,9 +94,6 @@ devDependencies:
   '@typescript-eslint/parser':
     specifier: ^8.76.0
     version: 8.76.0(eslint@9.39.5)(typescript@5.9.3)
-  angular-device-information:
-    specifier: ^5.1.5
-    version: 5.1.5(@angular/common@21.2.27)(@angular/core@21.2.27)
   eslint:
     specifier: ^9.39.5
     version: 9.39.5
@@ -2651,7 +2648,7 @@ packages:
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
     requiresBuild: true
     dependencies:
-      tslib: 2.6.2
+      tslib: 2.9.1
     dev: true
     optional: true
 
@@ -2938,17 +2935,6 @@ packages:
       '@algolia/requester-browser-xhr': 5.48.1
       '@algolia/requester-fetch': 5.48.1
       '@algolia/requester-node-http': 5.48.1
-    dev: true
-
-  /angular-device-information@5.1.5(@angular/common@21.2.27)(@angular/core@21.2.27):
-    resolution: {integrity: sha512-d0hIbq1nt+fkPOLwfOw4wRYAAQcfWkr2fL97f059pTQb5kjcyRh+jjVwBfW8J1N4CL/3MhiMe3yG8+6q4Yitmw==}
-    peerDependencies:
-      '@angular/common': ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
-      '@angular/core': ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
-    dependencies:
-      '@angular/common': 21.2.27(@angular/core@21.2.27)(rxjs@7.8.1)
-      '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.1)(zone.js@0.15.1)
-      tslib: 2.6.2
     dev: true
 
   /ansi-escapes@7.3.0:
