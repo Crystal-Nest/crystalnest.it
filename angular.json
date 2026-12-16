@@ -32,7 +32,8 @@
               "includePaths": ["src/styles", "src"]
             },
             "scripts": [],
-            "extractLicenses": false
+            "extractLicenses": false,
+            "externalDependencies": ["marked-katex-extension"]
           },
           "configurations": {
             "production": {
