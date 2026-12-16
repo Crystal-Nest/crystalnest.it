@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -27,8 +27,7 @@ export class HeaderComponent {
    * @public
    * @type {!ROUTE}
    */
-  @Input({ required: true })
-  public activeRoute!: ROUTE;
+  public readonly activeRoute = input.required<ROUTE>();
 
   /**
    * Whether the navigation floating menu is open.

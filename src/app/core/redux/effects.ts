@@ -1,11 +1,11 @@
-import {Injectable} from '@angular/core';
-import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Store} from '@ngrx/store';
+import { Injectable, inject } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { DeviceDetectorService } from 'ngx-device-detector';
-import {ignoreElements, tap} from 'rxjs';
+import { ignoreElements, tap } from 'rxjs';
 
-import {download, openIssue} from './actions';
-import {State} from './feature';
+import { download, openIssue } from './actions';
+import { State } from './feature';
 
 /**
  * Core effects.
@@ -16,6 +16,10 @@ import {State} from './feature';
  */
 @Injectable()
 export class CoreEffects {
+  private readonly actions$ = inject(Actions);
+  private readonly store$ = inject<Store<State>>(Store);
+  private readonly deviceDetectorService = inject(DeviceDetectorService);
+
   /**
    * Intercepts the action {@link download} to download the given `file`.
    *
@@ -23,11 +27,15 @@ export class CoreEffects {
    * @readonly
    * @type {Observable<never>}
    */
-  public readonly download$ = createEffect(() => this.actions$.pipe(
-    ofType(download),
-    tap(({file, id}) => this.download(file, id)),
-    ignoreElements()
-  ), {dispatch: false});
+  public readonly download$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(download),
+        tap(({ file, id }) => this.download(file, id)),
+        ignoreElements(),
+      ),
+    { dispatch: false },
+  );
 
   /**
    * Intercepts the action {@link openIssue} to open a new GitHub issue with precompiled fields.
@@ -36,14 +44,15 @@ export class CoreEffects {
    * @readonly
    * @type {Observable<never>}
    */
-  public readonly openIssue$ = createEffect(() => this.actions$.pipe(
-    ofType(openIssue),
-    tap(({title, body}) => window.open(
-      `https://github.com/Crystal-Nest/crystalnest.it/issues/new?assignees=Crystal-Spider&labels=bug%2Cmedium+priority&projects=&title=${encodeURIComponent(title)}&error=${encodeURIComponent(body)}&os=${this.deviceInfo}&template=error_report.yml`,
-      '_blank'
-    )),
-    ignoreElements()
-  ), {dispatch: false});
+  public readonly openIssue$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(openIssue),
+        tap(({ title, body }) => window.open(`https://github.com/Crystal-Nest/crystalnest.it/issues/new?assignees=Crystal-Spider&labels=bug%2Cmedium+priority&projects=&title=${encodeURIComponent(title)}&error=${encodeURIComponent(body)}&os=${this.deviceInfo}&template=error_report.yml`, '_blank')),
+        ignoreElements(),
+      ),
+    { dispatch: false },
+  );
 
   /**
    * Device information.
@@ -53,9 +62,12 @@ export class CoreEffects {
    * @type {string}
    */
   private get deviceInfo() {
-    const {os, os_version: osVersion, browser, browser_version: browserMajorVersion} = this.deviceDetectorService.deviceInfo();
+    const { os, os_version: osVersion, browser, browser_version: browserMajorVersion } = this.deviceDetectorService.deviceInfo();
     return encodeURIComponent(`${this.deviceDetectorService.deviceType()} - ${os} ${osVersion}, ${browser} ${browserMajorVersion}`);
   }
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
 
   /**
    * @constructor
@@ -64,7 +76,7 @@ export class CoreEffects {
    * @param {Store<State>} store$
    * @param {DeviceDetectorService} deviceDetectorService
    */
-  public constructor(private readonly actions$: Actions, private readonly store$: Store<State>, private readonly deviceDetectorService: DeviceDetectorService) {}
+  public constructor() {}
 
   /**
    * Downloads the given `file`.

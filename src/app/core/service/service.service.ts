@@ -1,7 +1,7 @@
 /* eslint-disable rxjs/finnish */
 import { HttpClient } from '@angular/common/http';
-import {Injectable} from '@angular/core';
-import {Observable} from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
 
 /**
  * HTTP service options.
@@ -35,12 +35,17 @@ interface Options<T extends 'text' | 'json' | 'arraybuffer'> {
  */
 @Injectable()
 export abstract class Service {
+  private readonly http = inject(HttpClient);
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
   /**
    * @constructor
    * @public
    * @param {HttpClient} http
    */
-  public constructor(private readonly http: HttpClient) {}
+  public constructor() {}
 
   /**
    * Makes a GET request for a string.
@@ -84,15 +89,12 @@ export abstract class Service {
    * @param {"text" | "json" | "arraybuffer"} [param0.responseType='json']
    * @returns {Observable<unknown>}
    */
-  protected get<T>(endpoint: string, {headers = {}, responseType = 'json'}: Options<'text' | 'json' | 'arraybuffer'> = {}): Observable<unknown> {
-    return this.http.get<T>(
-      endpoint,
-      {
-        headers,
-        responseType: responseType as never,
-        reportProgress: true
-      }
-    );
+  protected get<T>(endpoint: string, { headers = {}, responseType = 'json' }: Options<'text' | 'json' | 'arraybuffer'> = {}): Observable<unknown> {
+    return this.http.get<T>(endpoint, {
+      headers,
+      responseType: responseType as never,
+      reportProgress: true,
+    });
   }
 
   /**
@@ -141,15 +143,11 @@ export abstract class Service {
    * @param {"text" | "json" | "arraybuffer"} [param0.responseType='json']
    * @returns {Observable<unknown>}
    */
-  protected post<T>(endpoint: string, body: unknown, {headers = {}, responseType = 'json'}: Options<'text' | 'json' | 'arraybuffer'> = {}): Observable<unknown> {
-    return this.http.post<T>(
-      endpoint,
-      body,
-      {
-        headers,
-        responseType: responseType as never,
-        reportProgress: true
-      }
-    );
+  protected post<T>(endpoint: string, body: unknown, { headers = {}, responseType = 'json' }: Options<'text' | 'json' | 'arraybuffer'> = {}): Observable<unknown> {
+    return this.http.post<T>(endpoint, body, {
+      headers,
+      responseType: responseType as never,
+      reportProgress: true,
+    });
   }
 }

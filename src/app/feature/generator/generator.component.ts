@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 
 import { GeneratorFormComponent } from './component/generator-form/generator-form.component';
@@ -28,6 +28,8 @@ import { SectionComponent } from '~cn/shared/component/text/section/section.comp
   styleUrl: './generator.component.scss',
 })
 export class GeneratorComponent extends SubscriberComponent {
+  private readonly store$ = inject<Store<State>>(Store);
+
   /**
    * Available Minecraft versions.
    *
@@ -46,12 +48,15 @@ export class GeneratorComponent extends SubscriberComponent {
    */
   public readonly form$ = this.store$.select(generatorFeature.selectForm);
 
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
   /**
    * @constructor
    * @public
    * @param {Store<State>} store$
    */
-  public constructor(private readonly store$: Store<State>) {
+  public constructor() {
     super();
     this.store$.dispatch(retrieveTemplateMinecraftVersions());
   }

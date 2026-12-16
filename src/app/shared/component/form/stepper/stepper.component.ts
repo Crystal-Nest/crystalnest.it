@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ContentChildren, Input, QueryList, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ContentChildren, QueryList, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatStepperModule, StepperOrientation } from '@angular/material/stepper';
 
 import { Step } from './model/step.interface';
@@ -28,8 +28,7 @@ export class StepperComponent {
    * @public
    * @type {StepperOrientation}
    */
-  @Input({ transform: (value: StepperOrientation | null) => value || 'horizontal' })
-  public orientation: StepperOrientation = 'horizontal';
+  public readonly orientation = input<StepperOrientation, StepperOrientation | null>('horizontal', { transform: (value: StepperOrientation | null) => value || 'horizontal' });
 
   /**
    * List of steps.
@@ -37,8 +36,7 @@ export class StepperComponent {
    * @public
    * @type {Step[]}
    */
-  @Input({ required: true })
-  public steps: Step[] = [];
+  public readonly steps = input.required<Step[]>();
 
   /**
    * Children step.

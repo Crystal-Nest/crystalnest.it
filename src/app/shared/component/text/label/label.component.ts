@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 /**
@@ -50,8 +50,7 @@ export class LabelComponent {
    * @public
    * @type {!string}
    */
-  @Input({ required: true })
-  public label!: string;
+  public readonly label = input.required<string>();
 
   /**
    * Value to display.
@@ -59,8 +58,7 @@ export class LabelComponent {
    * @public
    * @type {!(Value[] | Value)}
    */
-  @Input({ required: true })
-  public value!: Value[] | Value;
+  public readonly value = input.required<Value[] | Value>();
 
   /**
    * List of icons, paired with the corresponding value.
@@ -69,8 +67,7 @@ export class LabelComponent {
    * @public
    * @type {string | string[]}
    */
-  @Input()
-  public icons: string | string[] = '';
+  public readonly icons = input<string | string[]>('');
 
   /**
    * Values to display.
@@ -80,7 +77,8 @@ export class LabelComponent {
    * @type {DisplayValue[]}
    */
   public get values(): DisplayValue[] {
-    return Array.isArray(this.value) ? this.value.map((value, index) => this.buildItem(value, index)) : [this.buildItem(this.value)];
+    const valueValue = this.value();
+    return Array.isArray(valueValue) ? valueValue.map((value, index) => this.buildItem(value, index)) : [this.buildItem(valueValue)];
   }
 
   /**
@@ -92,9 +90,10 @@ export class LabelComponent {
    * @returns {DisplayValue}
    */
   private buildItem(value: Value, index = 0): DisplayValue {
+    const icons = this.icons();
     return {
       value: value ?? '-',
-      icon: typeof this.icons === 'string' ? this.icons : this.icons[index],
+      icon: typeof icons === 'string' ? icons : icons[index],
     };
   }
 }

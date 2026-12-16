@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { StepperOrientation } from '@angular/cdk/stepper';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnChanges, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { Observable, map } from 'rxjs';
@@ -46,17 +46,15 @@ import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.compone
   styleUrl: './generator-form.component.scss',
 })
 export class GeneratorFormComponent extends FormComponent<SkeletonForm> implements OnInit, OnChanges {
+  private readonly breakpointObserver = inject(BreakpointObserver);
+
   /**
    * Available Minecraft versions.
    *
    * @public
    * @type {!(Record<MinecraftVersion, MinecraftVersion> | null)}
    */
-  @Input({
-    required: true,
-    transform: (value: Record<MinecraftVersion, MinecraftVersion> | null) => value || {},
-  })
-  public versions!: Record<MinecraftVersion, MinecraftVersion>;
+  public readonly versions = input.required<Record<MinecraftVersion, MinecraftVersion>, Record<MinecraftVersion, MinecraftVersion> | null>({ transform: (value: Record<MinecraftVersion, MinecraftVersion> | null) => value || {} });
 
   /**
    * Stepper orientation.
@@ -136,12 +134,15 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
     return !uses26Template(this.form.controls.minecraftVersion.value);
   }
 
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
   /**
    * @constructor
    * @public
    * @param {BreakpointObserver} breakpointObserver
    */
-  public constructor(private readonly breakpointObserver: BreakpointObserver) {
+  public constructor() {
     super();
   }
 
@@ -153,7 +154,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    */
   public override ngOnChanges(changes: TypedChanges<GeneratorFormComponent>): void {
     super.ngOnChanges(changes);
-    const versions = Object.keys(this.versions);
+    const versions = Object.keys(this.versions());
     if (changes.versions && versions.length) {
       this.form.controls.minecraftVersion.setValue(versions[0] as MinecraftVersion);
     }

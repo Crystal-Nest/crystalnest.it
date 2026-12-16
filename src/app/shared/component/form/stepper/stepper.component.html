@@ -1,5 +1,5 @@
-<mat-stepper #stepper animationDuration="0" [linear]="true" [orientation]="orientation">
-  @for (step of steps; track $index) {
+<mat-stepper #stepper animationDuration="0" [linear]="true" [orientation]="orientation()">
+  @for (step of steps(); track $index) {
     @if (!step.isVisible || step.isVisible()) {
       <mat-step [hasError]="!!step.hasErrors?.()">
         <ng-template matStepLabel>{{ step.label }}</ng-template>
@@ -8,7 +8,7 @@
           @if ((!step.hasBack || step.hasBack()) && $index > 0) {
             <cn-button icon="keyboard_arrow_left" label="Previous" stepperKind="previous"></cn-button>
           }
-          @if ((!step.hasNext || step.hasNext()) && $index < steps.length - 1) {
+          @if ((!step.hasNext || step.hasNext()) && $index < steps().length - 1) {
             <cn-button icon="keyboard_arrow_right" label="Next" stepperKind="next"></cn-button>
           }
         </div>

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, ViewChild, AfterContentChecked, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnChanges, ViewChild, AfterContentChecked, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MarkdownComponent, MarkdownModule } from 'ngx-markdown';
 
@@ -39,8 +39,7 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    * @public
    * @type {!Mod}
    */
-  @Input({ required: true })
-  public mod!: Mod;
+  public readonly mod = input.required<Mod>();
 
   /**
    * Mod side.
@@ -146,19 +145,19 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    */
   public ngOnChanges(changes: TypedChanges<CardComponent>): void {
     if (changes.mod) {
-      this.side = Object.entries(this.mod)
+      this.side = Object.entries(this.mod())
         .filter(([key, value]) => ['client', 'server'].includes(key) && value)
         .map(([key]) => key.charAt(0).toUpperCase() + key.slice(1))
         .join(' & ');
       this.sideIcon = this.side.replace(' & ', '-').toLowerCase();
-      this.picture = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod.name}/${this.mod.name}.png`;
-      this.preview = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod.name}/social-preview.png`;
-      this.github = `https://github.com/crystal-nest/${this.mod.name}`;
-      this.modrinth = `https://modrinth.com/mod/${this.mod.modrinthId}`;
-      this.curseforge = `https://www.curseforge.com/minecraft/mc-mods/${this.mod.name}`;
-      this.wiki = `https://github.com/crystal-nest/${this.mod.name}/wiki`;
-      this.api = `https://github.com/crystal-nest/${this.mod.name}/wiki/Getting-started#add-as-a-dependency`;
-      this.template = `https://github.com/new?template_name=${this.mod.name}&template_owner=Crystal-Nest`;
+      this.picture = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod().name}/${this.mod().name}.png`;
+      this.preview = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod().name}/social-preview.png`;
+      this.github = `https://github.com/crystal-nest/${this.mod().name}`;
+      this.modrinth = `https://modrinth.com/mod/${this.mod().modrinthId}`;
+      this.curseforge = `https://www.curseforge.com/minecraft/mc-mods/${this.mod().name}`;
+      this.wiki = `https://github.com/crystal-nest/${this.mod().name}/wiki`;
+      this.api = `https://github.com/crystal-nest/${this.mod().name}/wiki/Getting-started#add-as-a-dependency`;
+      this.template = `https://github.com/new?template_name=${this.mod().name}&template_owner=Crystal-Nest`;
     }
   }
 

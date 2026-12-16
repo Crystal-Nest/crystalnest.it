@@ -1,6 +1,6 @@
-import {Directive, OnInit, Input, ChangeDetectorRef, AfterViewInit} from '@angular/core';
-import {AbstractControl, ControlValueAccessor, FormGroupDirective, NgControl, NgForm} from '@angular/forms';
-import {ErrorStateMatcher} from '@angular/material/core';
+import { Directive, OnInit, ChangeDetectorRef, AfterViewInit, input, inject } from '@angular/core';
+import { AbstractControl, ControlValueAccessor, FormGroupDirective, NgControl, NgForm } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material/core';
 
 /**
  * Custom error matcher.
@@ -44,14 +44,16 @@ class CnErrorStateMatcher<T> implements ErrorStateMatcher {
  */
 @Directive()
 export abstract class CnControlValueAccessor<T> implements ControlValueAccessor, OnInit, AfterViewInit {
+  private readonly ngControl = inject(NgControl);
+  protected readonly cdr = inject(ChangeDetectorRef);
+
   /**
    * Label.
    *
    * @public
    * @type {string}
    */
-  @Input({required: true})
-  public label!: string;
+  public readonly label = input.required<string>();
 
   /**
    * Whether it's disabled.
@@ -59,8 +61,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
    * @public
    * @type {boolean}
    */
-  @Input()
-  public isDisabled = false;
+  public readonly isDisabled = input(false);
 
   /**
    * Whether it's required.
@@ -68,8 +69,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
    * @public
    * @type {boolean}
    */
-  @Input()
-  public isRequired = false;
+  public readonly isRequired = input(false);
 
   /**
    * Hint.
@@ -77,8 +77,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
    * @public
    * @type {string}
    */
-  @Input()
-  public hint = '';
+  public readonly hint = input('');
 
   /**
    * Custom error matcher.
@@ -141,19 +140,22 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
     return '';
   }
 
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
   /**
    * @constructor
    * @public
    * @param {NgControl} ngControl
    * @param {ChangeDetectorRef} cdr
    */
-  public constructor(private readonly ngControl: NgControl, protected readonly cdr: ChangeDetectorRef) {
+  public constructor() {
     this.ngControl.valueAccessor = this;
   }
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public ngOnInit(): void {
@@ -162,7 +164,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public ngAfterViewInit(): void {
@@ -173,7 +175,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public writeValue(value: T | null): void {
@@ -191,7 +193,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public registerOnChange(fn: (value: T | null) => void): void {
@@ -200,7 +202,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public registerOnTouched(fn: () => void): void {
@@ -209,7 +211,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
 
   /**
    * @inheritdoc
-   * 
+   *
    * @public
    */
   public setDisabledState(isDisabled: boolean): void {

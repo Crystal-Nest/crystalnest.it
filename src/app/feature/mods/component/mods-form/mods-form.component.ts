@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { ModsForm } from '../../model/mods-form.interface';
@@ -35,8 +35,7 @@ export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit
    * @public
    * @type {!Record<MinecraftVersion, MinecraftVersion>}
    */
-  @Input({ required: true })
-  public minecraftVersions!: Record<MinecraftVersion, MinecraftVersion>;
+  public readonly minecraftVersions = input.required<Record<MinecraftVersion, MinecraftVersion>>();
 
   /**
    * Available mod loaders.

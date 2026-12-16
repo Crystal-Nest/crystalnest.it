@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -24,8 +24,7 @@ export class ButtonComponent {
    * @public
    * @type {!string}
    */
-  @Input({ required: true })
-  public label!: string;
+  public readonly label = input.required<string>();
 
   /**
    * Icon.
@@ -33,8 +32,7 @@ export class ButtonComponent {
    * @public
    * @type {!string}
    */
-  @Input({ required: true })
-  public icon!: string;
+  public readonly icon = input.required<string>();
 
   /**
    * Color.
@@ -42,8 +40,7 @@ export class ButtonComponent {
    * @public
    * @type {'primary' | 'accent' | 'warn'}
    */
-  @Input()
-  public color: 'primary' | 'accent' | 'warn' = 'primary';
+  public readonly color = input<'primary' | 'accent' | 'warn'>('primary');
 
   /**
    * Which kind of stepper button it is, if any.
@@ -51,8 +48,7 @@ export class ButtonComponent {
    * @public
    * @type {'next' | 'previous' | ''}
    */
-  @Input()
-  public stepperKind: 'next' | 'previous' | '' = '';
+  public readonly stepperKind = input<'next' | 'previous' | ''>('');
 
   /**
    * Whether it's disabled.
@@ -60,6 +56,5 @@ export class ButtonComponent {
    * @public
    * @type {boolean}
    */
-  @Input()
-  public isDisabled = false;
+  public readonly isDisabled = input(false);
 }

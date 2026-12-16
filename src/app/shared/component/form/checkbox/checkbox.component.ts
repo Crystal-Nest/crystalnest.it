@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
@@ -33,8 +33,7 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
    * @public
    * @type {boolean}
    */
-  @Input()
-  public indeterminate = false;
+  public readonly indeterminate = input(false);
 
   /**
    * Whether the checkbox should automatically use the {@link indeterminate} value to behave as tristate checkbox.
@@ -46,8 +45,7 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
    * @public
    * @type {boolean}
    */
-  @Input()
-  public tristate = false;
+  public readonly tristate = input(false);
 
   /**
    * Emits an event when the checkbox changes state.
@@ -56,8 +54,7 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
    * @readonly
    * @type {EventEmitter<NullableBoolean>}
    */
-  @Output()
-  public readonly checked = new EventEmitter<NullableBoolean>();
+  public readonly checked = output<NullableBoolean>();
 
   /**
    * Handles the checkbox change event.
@@ -67,9 +64,9 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
    */
   public change(event: MatCheckboxChange) {
     let { checked }: { checked: NullableBoolean } = event;
-    if (this.tristate && checked) {
-      this.indeterminate = !this.indeterminate;
-      if (this.indeterminate) {
+    if (this.tristate() && checked) {
+      this.indeterminate = !this.indeterminate();
+      if (this.indeterminate()) {
         this.writeValue(null);
         checked = null;
       }
