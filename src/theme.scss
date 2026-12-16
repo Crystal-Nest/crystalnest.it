@@ -66,9 +66,9 @@ $cn-dark-theme: material.m2-define-dark-theme(
   @include material.menu-theme($cn-dark-theme);
   @include material.divider-theme($cn-dark-theme);
   @include material.snack-bar-theme($cn-dark-theme);
-  --mdc-elevated-card-container-color: #202020;
+  --mat-card-elevated-container-color: #202020;
   --mat-stepper-container-color: #202020;
   --mat-select-panel-background-color: #2b2b2b;
   --mat-menu-container-color: #1e1b33;
-  --mdc-form-field-label-text-color: #e3e3e3;
+  --mat-form-field-label-text-color: #e3e3e3;
 }

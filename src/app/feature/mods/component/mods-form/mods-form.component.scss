@@ -9,9 +9,9 @@
     margin: 2rem;
     margin-bottom: 0;
     min-width: fit-content;
-    border-radius: var(--mdc-elevated-card-container-shape);
-    background-color: var(--mdc-elevated-card-container-color);
-    box-shadow: var(--mdc-elevated-card-container-elevation);
+    border-radius: var(--mat-card-elevated-container-shape);
+    background-color: var(--mat-card-elevated-container-color);
+    box-shadow: var(--mat-card-elevated-container-elevation);
 
     > div {
       display: flex;
