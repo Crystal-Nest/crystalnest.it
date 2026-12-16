@@ -1,15 +1,15 @@
-import {AsyncPipe} from '@angular/common';
-import {Component} from '@angular/core';
-import {Store} from '@ngrx/store';
+import { AsyncPipe } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Store } from '@ngrx/store';
 
-import {GeneratorFormComponent} from './component/generator-form/generator-form.component';
-import {SkeletonForm} from './model/skeleton-form.interface';
-import {generateMod, retrieveTemplateMinecraftVersions} from './redux/actions';
-import {State, generatorFeature} from './redux/feature';
-import {TemplateService} from './service/template.service';
+import { GeneratorFormComponent } from './component/generator-form/generator-form.component';
+import { SkeletonForm } from './model/skeleton-form.interface';
+import { generateMod, retrieveTemplateMinecraftVersions } from './redux/actions';
+import { State, generatorFeature } from './redux/feature';
+import { TemplateService } from './service/template.service';
 
-import {SubscriberComponent} from '~cn/core/abstract/subscriber.component';
-import {SectionComponent} from '~cn/shared/component/text/section/section.component';
+import { SubscriberComponent } from '~cn/core/abstract/subscriber.component';
+import { SectionComponent } from '~cn/shared/component/text/section/section.component';
 
 /**
  * MultiLoader Skeleton Generator.
@@ -20,15 +20,12 @@ import {SectionComponent} from '~cn/shared/component/text/section/section.compon
  * @extends {SubscriberComponent}
  */
 @Component({
-    selector: 'cn-generator',
-    imports: [
-        AsyncPipe,
-        SectionComponent,
-        GeneratorFormComponent
-    ],
-    providers: [TemplateService],
-    templateUrl: './generator.component.html',
-    styleUrl: './generator.component.scss'
+  selector: 'cn-generator',
+  imports: [AsyncPipe, SectionComponent, GeneratorFormComponent],
+  providers: [TemplateService],
+  templateUrl: './generator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './generator.component.scss',
 })
 export class GeneratorComponent extends SubscriberComponent {
   /**

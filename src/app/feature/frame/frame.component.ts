@@ -1,20 +1,20 @@
-import {AsyncPipe} from '@angular/common';
-import {Component} from '@angular/core';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {Title} from '@angular/platform-browser';
-import {NavigationEnd, Router} from '@angular/router';
-import {Store} from '@ngrx/store';
-import {filter} from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Title } from '@angular/platform-browser';
+import { NavigationEnd, Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { filter } from 'rxjs';
 
-import {FooterComponent} from './component/footer/footer.component';
-import {HeaderComponent} from './component/header/header.component';
-import {LoaderComponent} from './component/loader/loader.component';
+import { FooterComponent } from './component/footer/footer.component';
+import { HeaderComponent } from './component/header/header.component';
+import { LoaderComponent } from './component/loader/loader.component';
 
-import {SubscriberComponent} from '~cn/core/abstract/subscriber.component';
-import {ROUTE, isValidRoute} from '~cn/core/model/route.enum';
-import {openIssue} from '~cn/core/redux/actions';
-import {State, coreFeature} from '~cn/core/redux/feature';
-import {SnackBarComponent} from '~cn/shared/component/snack-bar/snack-bar.component';
+import { SubscriberComponent } from '~cn/core/abstract/subscriber.component';
+import { ROUTE, isValidRoute } from '~cn/core/model/route.enum';
+import { openIssue } from '~cn/core/redux/actions';
+import { State, coreFeature } from '~cn/core/redux/feature';
+import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.component';
 
 /**
  * Frame component.
@@ -24,15 +24,11 @@ import {SnackBarComponent} from '~cn/shared/component/snack-bar/snack-bar.compon
  * @typedef {FrameComponent}
  */
 @Component({
-    selector: 'cn-frame',
-    imports: [
-        AsyncPipe,
-        LoaderComponent,
-        HeaderComponent,
-        FooterComponent
-    ],
-    templateUrl: './frame.component.html',
-    styleUrl: './frame.component.scss'
+  selector: 'cn-frame',
+  imports: [AsyncPipe, LoaderComponent, HeaderComponent, FooterComponent],
+  templateUrl: './frame.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './frame.component.scss',
 })
 export class FrameComponent extends SubscriberComponent {
   /**
@@ -87,13 +83,33 @@ export class FrameComponent extends SubscriberComponent {
    * @param {Title} title
    * @param {MatSnackBar} snackBar
    */
-  public constructor(private readonly store$: Store<State>, private readonly router: Router, private readonly title: Title, private readonly snackBar: MatSnackBar) {
+  public constructor(
+    private readonly store$: Store<State>,
+    private readonly router: Router,
+    private readonly title: Title,
+    private readonly snackBar: MatSnackBar,
+  ) {
     super();
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(event => this.setTitle((event as NavigationEnd).urlAfterRedirects.slice(1).split('#')[0]!));
-    this.error$.pipe(filter(error => !!error), this.takeUntil()).subscribe(error => this.snackBar.openFromComponent(SnackBarComponent, {data: error}).onAction().pipe(this.takeUntil()).subscribe(() => this.store$.dispatch(openIssue({
-      title: `${error!.status} HTTP error`,
-      body: `\`\`\`json\n${JSON.stringify(error, null, 2)}\n\`\`\``
-    }))));
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => this.setTitle((event as NavigationEnd).urlAfterRedirects.slice(1).split('#')[0]!));
+    this.error$
+      .pipe(
+        filter((error) => !!error),
+        this.takeUntil(),
+      )
+      .subscribe((error) =>
+        this.snackBar
+          .openFromComponent(SnackBarComponent, { data: error })
+          .onAction()
+          .pipe(this.takeUntil())
+          .subscribe(() =>
+            this.store$.dispatch(
+              openIssue({
+                title: `${error!.status} HTTP error`,
+                body: `\`\`\`json\n${JSON.stringify(error, null, 2)}\n\`\`\``,
+              }),
+            ),
+          ),
+      );
   }
 
   /**
@@ -120,6 +136,6 @@ export class FrameComponent extends SubscriberComponent {
         this.title.setTitle('Not found - Crystal Nest');
         break;
     }
-    this.activeRoute = isValidRoute(route) ? route as ROUTE : ROUTE.HOME;
+    this.activeRoute = isValidRoute(route) ? (route as ROUTE) : ROUTE.HOME;
   }
 }

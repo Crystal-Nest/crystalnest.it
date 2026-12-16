@@ -1,11 +1,11 @@
-import {CommonModule} from '@angular/common';
-import {Component, ContentChildren, Input, QueryList, TemplateRef} from '@angular/core';
-import {MatStepperModule, StepperOrientation} from '@angular/material/stepper';
+import { CommonModule } from '@angular/common';
+import { Component, ContentChildren, Input, QueryList, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { MatStepperModule, StepperOrientation } from '@angular/material/stepper';
 
-import {Step} from './model/step.interface';
-import {ButtonComponent} from '../../button/button/button.component';
+import { Step } from './model/step.interface';
+import { ButtonComponent } from '../../button/button/button.component';
 
-import {StepDirective} from '~cn/shared/component/form/stepper/directive/step.directive';
+import { StepDirective } from '~cn/shared/component/form/stepper/directive/step.directive';
 
 /**
  * Stepper component.
@@ -15,10 +15,11 @@ import {StepDirective} from '~cn/shared/component/form/stepper/directive/step.di
  * @typedef {StepperComponent}
  */
 @Component({
-    selector: 'cn-stepper',
-    imports: [CommonModule, MatStepperModule, ButtonComponent],
-    templateUrl: './stepper.component.html',
-    styleUrl: './stepper.component.scss'
+  selector: 'cn-stepper',
+  imports: [CommonModule, MatStepperModule, ButtonComponent],
+  templateUrl: './stepper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './stepper.component.scss',
 })
 export class StepperComponent {
   /**
@@ -27,7 +28,7 @@ export class StepperComponent {
    * @public
    * @type {StepperOrientation}
    */
-  @Input({transform: (value: StepperOrientation | null) => value || 'horizontal'})
+  @Input({ transform: (value: StepperOrientation | null) => value || 'horizontal' })
   public orientation: StepperOrientation = 'horizontal';
 
   /**
@@ -36,7 +37,7 @@ export class StepperComponent {
    * @public
    * @type {Step[]}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public steps: Step[] = [];
 
   /**
@@ -45,6 +46,6 @@ export class StepperComponent {
    * @public
    * @type {!QueryList<TemplateRef<unknown>>}
    */
-  @ContentChildren(StepDirective, {read: TemplateRef})
+  @ContentChildren(StepDirective, { read: TemplateRef })
   public contents!: QueryList<TemplateRef<unknown>>;
 }

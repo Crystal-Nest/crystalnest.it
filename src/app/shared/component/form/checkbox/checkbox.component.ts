@@ -1,8 +1,8 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {MatCheckboxChange, MatCheckboxModule} from '@angular/material/checkbox';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
-import {CnControlValueAccessor} from '../cva/control-value-accessor';
+import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
 /**
  * Shorthand for nullable boolean.
@@ -20,10 +20,11 @@ type NullableBoolean = boolean | null;
  * @extends {CnControlValueAccessor<boolean>}
  */
 @Component({
-    selector: 'cn-checkbox',
-    imports: [FormsModule, MatCheckboxModule],
-    templateUrl: 'checkbox.component.html',
-    styleUrl: 'checkbox.component.scss'
+  selector: 'cn-checkbox',
+  imports: [FormsModule, MatCheckboxModule],
+  templateUrl: 'checkbox.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: 'checkbox.component.scss',
 })
 export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
   /**
@@ -36,10 +37,10 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
   public indeterminate = false;
 
   /**
-   * Whether the checkbox should automatically use the {@link indeterminate} value to behave as tristate checkbox.  
-   * When this is set to `true`, {@link indeterminate} should not be changed externally as it will be handled internally.  
-   * {@link indeterminate} can be set to a fixed value externally as this will only affect the initial state, but no further changes should be made.  
-   * If you need to check whether the checkbox is in the indeterminate state, you can check whether its value is `null`.  
+   * Whether the checkbox should automatically use the {@link indeterminate} value to behave as tristate checkbox.
+   * When this is set to `true`, {@link indeterminate} should not be changed externally as it will be handled internally.
+   * {@link indeterminate} can be set to a fixed value externally as this will only affect the initial state, but no further changes should be made.
+   * If you need to check whether the checkbox is in the indeterminate state, you can check whether its value is `null`.
    * Similarly, setting the checkbox value to `null` will set {@link indeterminate} to `true`, the opposite happens when setting the checkbox to either `true` or `false`.
    *
    * @public
@@ -65,7 +66,7 @@ export class CheckboxComponent extends CnControlValueAccessor<NullableBoolean> {
    * @param {MatCheckboxChange} event
    */
   public change(event: MatCheckboxChange) {
-    let {checked}: {checked: NullableBoolean} = event;
+    let { checked }: { checked: NullableBoolean } = event;
     if (this.tristate && checked) {
       this.indeterminate = !this.indeterminate;
       if (this.indeterminate) {

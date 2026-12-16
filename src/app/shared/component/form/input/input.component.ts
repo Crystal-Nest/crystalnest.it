@@ -1,10 +1,10 @@
-import {Component, Input, ViewChild, ElementRef, AfterViewInit} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
+import { Component, Input, ViewChild, ElementRef, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 
-import {CharFilterDirective} from '../../../directive/char-filter.directive';
-import {CnControlValueAccessor} from '../cva/control-value-accessor';
+import { CharFilterDirective } from '../../../directive/char-filter.directive';
+import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
 /**
  * Crystal Nest input component.
@@ -15,15 +15,11 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<string>}
  */
 @Component({
-    selector: 'cn-input',
-    imports: [
-        FormsModule,
-        MatInputModule,
-        MatIconModule,
-        CharFilterDirective
-    ],
-    templateUrl: 'input.component.html',
-    styleUrl: 'input.component.scss'
+  selector: 'cn-input',
+  imports: [FormsModule, MatInputModule, MatIconModule, CharFilterDirective],
+  templateUrl: 'input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: 'input.component.scss',
 })
 export class InputComponent extends CnControlValueAccessor<string> implements AfterViewInit {
   /**
@@ -41,7 +37,7 @@ export class InputComponent extends CnControlValueAccessor<string> implements Af
    * @public
    * @type {?ElementRef<HTMLInputElement>}
    */
-  @ViewChild('inputElement', {read: ElementRef<HTMLInputElement>})
+  @ViewChild('inputElement', { read: ElementRef<HTMLInputElement> })
   public inputElement?: ElementRef<HTMLInputElement>;
 
   /**

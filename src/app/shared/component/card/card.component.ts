@@ -1,13 +1,13 @@
-import {Component, Input, OnChanges, ViewChild, AfterContentChecked} from '@angular/core';
-import {MatCardModule} from '@angular/material/card';
-import {MarkdownComponent, MarkdownModule} from 'ngx-markdown';
+import { Component, Input, OnChanges, ViewChild, AfterContentChecked, ChangeDetectionStrategy } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { MarkdownComponent, MarkdownModule } from 'ngx-markdown';
 
-import {LinkButtonComponent} from '../button/link-button/link-button.component';
-import {LabelComponent} from '../text/label/label.component';
+import { LinkButtonComponent } from '../button/link-button/link-button.component';
+import { LabelComponent } from '../text/label/label.component';
 
-import {ModLoader, formatLoader} from '~cn/core/model/mod-loader.type';
-import {TypedChanges} from '~cn/core/model/typed-changes.type';
-import {Mod} from '~cn/feature/mods/model/mod.interface';
+import { ModLoader, formatLoader } from '~cn/core/model/mod-loader.type';
+import { TypedChanges } from '~cn/core/model/typed-changes.type';
+import { Mod } from '~cn/feature/mods/model/mod.interface';
 
 /**
  * Card component.
@@ -17,15 +17,11 @@ import {Mod} from '~cn/feature/mods/model/mod.interface';
  * @typedef {CardComponent}
  */
 @Component({
-    selector: 'cn-card',
-    imports: [
-        MatCardModule,
-        MarkdownModule,
-        LabelComponent,
-        LinkButtonComponent
-    ],
-    templateUrl: './card.component.html',
-    styleUrl: './card.component.scss'
+  selector: 'cn-card',
+  imports: [MatCardModule, MarkdownModule, LabelComponent, LinkButtonComponent],
+  templateUrl: './card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './card.component.scss',
 })
 export class CardComponent implements OnChanges, AfterContentChecked {
   /**
@@ -34,7 +30,7 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    * @public
    * @type {!MarkdownComponent}
    */
-  @ViewChild(MarkdownComponent, {static: true})
+  @ViewChild(MarkdownComponent, { static: true })
   public markdownComponent!: MarkdownComponent;
 
   /**
@@ -43,7 +39,7 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    * @public
    * @type {!Mod}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public mod!: Mod;
 
   /**
@@ -150,7 +146,10 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    */
   public ngOnChanges(changes: TypedChanges<CardComponent>): void {
     if (changes.mod) {
-      this.side = Object.entries(this.mod).filter(([key, value]) => ['client', 'server'].includes(key) && value).map(([key]) => key.charAt(0).toUpperCase() + key.slice(1)).join(' & ');
+      this.side = Object.entries(this.mod)
+        .filter(([key, value]) => ['client', 'server'].includes(key) && value)
+        .map(([key]) => key.charAt(0).toUpperCase() + key.slice(1))
+        .join(' & ');
       this.sideIcon = this.side.replace(' & ', '-').toLowerCase();
       this.picture = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod.name}/${this.mod.name}.png`;
       this.preview = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${this.mod.name}/social-preview.png`;
@@ -170,9 +169,9 @@ export class CardComponent implements OnChanges, AfterContentChecked {
    */
   public ngAfterContentChecked() {
     if (!(this.scrollableTop && this.scrollableBottom)) {
-      const {offsetHeight, scrollHeight, scrollTop} = this.markdownComponent.element.nativeElement;
+      const { offsetHeight, scrollHeight, scrollTop } = this.markdownComponent.element.nativeElement;
       this.scrollableTop = scrollTop > 0;
-      this.scrollableBottom = offsetHeight < scrollHeight && Math.ceil(scrollTop) < (scrollHeight - offsetHeight);
+      this.scrollableBottom = offsetHeight < scrollHeight && Math.ceil(scrollTop) < scrollHeight - offsetHeight;
     }
   }
 
@@ -186,7 +185,7 @@ export class CardComponent implements OnChanges, AfterContentChecked {
     if (event.type === 'scroll' && event.target instanceof HTMLElement) {
       if (event.target.scrollTop === 0) {
         this.scrollableTop = false;
-      } else if (Math.ceil(event.target.scrollTop) >= (event.target.scrollHeight - event.target.offsetHeight)) {
+      } else if (Math.ceil(event.target.scrollTop) >= event.target.scrollHeight - event.target.offsetHeight) {
         this.scrollableBottom = false;
       }
     }

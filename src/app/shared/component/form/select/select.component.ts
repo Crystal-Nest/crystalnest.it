@@ -1,9 +1,9 @@
-import {Component, Input} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {MatIconModule} from '@angular/material/icon';
-import {MatSelectChange, MatSelectModule} from '@angular/material/select';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectChange, MatSelectModule } from '@angular/material/select';
 
-import {CnControlValueAccessor} from '../cva/control-value-accessor';
+import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
 /**
  * Crystal Nest select component.
@@ -14,10 +14,11 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<string>}
  */
 @Component({
-    selector: 'cn-select',
-    imports: [FormsModule, MatSelectModule, MatIconModule],
-    templateUrl: 'select.component.html',
-    styleUrl: 'select.component.scss'
+  selector: 'cn-select',
+  imports: [FormsModule, MatSelectModule, MatIconModule],
+  templateUrl: 'select.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: 'select.component.scss',
 })
 export class SelectComponent extends CnControlValueAccessor<string | string[]> {
   /**
@@ -26,7 +27,7 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
    * @public
    * @type {Record<string, string>}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public options: Record<string, string> = {};
 
   /**
@@ -48,7 +49,7 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
   public multiple = false;
 
   /**
-   * List of selectable choices. 
+   * List of selectable choices.
    *
    * @public
    * @readonly

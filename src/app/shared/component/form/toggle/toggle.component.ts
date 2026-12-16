@@ -1,8 +1,8 @@
-import {Component, EventEmitter, Output} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {MatSlideToggleChange, MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
 
-import {CnControlValueAccessor} from '../cva/control-value-accessor';
+import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
 /**
  * Crystal Nest toggle component.
@@ -13,10 +13,11 @@ import {CnControlValueAccessor} from '../cva/control-value-accessor';
  * @extends {CnControlValueAccessor<boolean>}
  */
 @Component({
-    selector: 'cn-toggle',
-    imports: [FormsModule, MatSlideToggleModule],
-    templateUrl: 'toggle.component.html',
-    styleUrl: 'toggle.component.scss'
+  selector: 'cn-toggle',
+  imports: [FormsModule, MatSlideToggleModule],
+  templateUrl: 'toggle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: 'toggle.component.scss',
 })
 export class ToggleComponent extends CnControlValueAccessor<boolean> {
   /**
@@ -36,7 +37,7 @@ export class ToggleComponent extends CnControlValueAccessor<boolean> {
    * @param {MatSlideToggleChange} event
    */
   public change(event: MatSlideToggleChange) {
-    const {checked} = event;
+    const { checked } = event;
     this.checked.emit(checked);
     this.onChange(checked);
     this.onTouched();

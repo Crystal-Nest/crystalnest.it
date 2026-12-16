@@ -1,5 +1,5 @@
-import {Component, Input} from '@angular/core';
-import {MatProgressBarModule, ProgressBarMode} from '@angular/material/progress-bar';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { MatProgressBarModule, ProgressBarMode } from '@angular/material/progress-bar';
 
 /**
  * Loader component.
@@ -9,10 +9,11 @@ import {MatProgressBarModule, ProgressBarMode} from '@angular/material/progress-
  * @typedef {LoaderComponent}
  */
 @Component({
-    selector: 'cn-loader',
-    imports: [MatProgressBarModule],
-    templateUrl: './loader.component.html',
-    styleUrl: './loader.component.scss'
+  selector: 'cn-loader',
+  imports: [MatProgressBarModule],
+  templateUrl: './loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './loader.component.scss',
 })
 export class LoaderComponent {
   /**
@@ -21,7 +22,7 @@ export class LoaderComponent {
    * @public
    * @type {!(boolean | null)}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public loading!: boolean | null;
 
   /**
@@ -30,7 +31,7 @@ export class LoaderComponent {
    * @public
    * @type {ProgressBarMode}
    */
-  @Input({transform: (value: ProgressBarMode | null) => value ?? 'indeterminate'})
+  @Input({ transform: (value: ProgressBarMode | null) => value ?? 'indeterminate' })
   public progressMode: ProgressBarMode = 'indeterminate';
 
   /**
@@ -39,6 +40,6 @@ export class LoaderComponent {
    * @public
    * @type {number}
    */
-  @Input({transform: (value: number | null) => value ?? -1})
+  @Input({ transform: (value: number | null) => value ?? -1 })
   public progress = -1;
 }

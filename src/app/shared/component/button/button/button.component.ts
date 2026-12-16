@@ -1,7 +1,7 @@
-import {Component, Input} from '@angular/core';
-import {MatButtonModule} from '@angular/material/button';
-import {MatIconModule} from '@angular/material/icon';
-import {MatStepperModule} from '@angular/material/stepper';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatStepperModule } from '@angular/material/stepper';
 
 /**
  * Button component.
@@ -11,10 +11,11 @@ import {MatStepperModule} from '@angular/material/stepper';
  * @typedef {ButtonComponent}
  */
 @Component({
-    selector: 'cn-button',
-    imports: [MatIconModule, MatButtonModule, MatStepperModule],
-    templateUrl: './button.component.html',
-    styleUrl: './button.component.scss'
+  selector: 'cn-button',
+  imports: [MatIconModule, MatButtonModule, MatStepperModule],
+  templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
   /**
@@ -23,7 +24,7 @@ export class ButtonComponent {
    * @public
    * @type {!string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public label!: string;
 
   /**
@@ -32,7 +33,7 @@ export class ButtonComponent {
    * @public
    * @type {!string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public icon!: string;
 
   /**

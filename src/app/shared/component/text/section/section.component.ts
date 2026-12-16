@@ -1,9 +1,9 @@
-import {Component, Input} from '@angular/core';
-import {MatDividerModule} from '@angular/material/divider';
-import {MatIconModule} from '@angular/material/icon';
-import {RouterModule} from '@angular/router';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
-import {ROUTE} from '~cn/core/model/route.enum';
+import { ROUTE } from '~cn/core/model/route.enum';
 
 /**
  * Section component.
@@ -13,10 +13,11 @@ import {ROUTE} from '~cn/core/model/route.enum';
  * @typedef {SectionComponent}
  */
 @Component({
-    selector: 'cn-section',
-    imports: [RouterModule, MatIconModule, MatDividerModule],
-    templateUrl: './section.component.html',
-    styleUrl: './section.component.scss'
+  selector: 'cn-section',
+  imports: [RouterModule, MatIconModule, MatDividerModule],
+  templateUrl: './section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './section.component.scss',
 })
 export class SectionComponent {
   /**
@@ -25,7 +26,7 @@ export class SectionComponent {
    * @public
    * @type {!`${ROUTE}`}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public route!: `${ROUTE}`;
 
   /**
@@ -34,7 +35,7 @@ export class SectionComponent {
    * @public
    * @type {string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public fragment = '';
 
   /**
@@ -43,6 +44,6 @@ export class SectionComponent {
    * @public
    * @type {string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public title = '';
 }

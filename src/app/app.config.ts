@@ -1,21 +1,21 @@
-import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
-import {HashLocationStrategy, LocationStrategy} from '@angular/common';
-import {HTTP_INTERCEPTORS, provideHttpClient} from '@angular/common/http';
-import {ApplicationConfig} from '@angular/core';
-import {MAT_RIPPLE_GLOBAL_OPTIONS} from '@angular/material/core';
-import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/form-field';
-import {MAT_SNACK_BAR_DEFAULT_OPTIONS} from '@angular/material/snack-bar';
-import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
-import {provideRouter, withInMemoryScrolling} from '@angular/router';
-import {provideEffects} from '@ngrx/effects';
-import {provideState, provideStore} from '@ngrx/store';
-import {MARKED_OPTIONS, provideMarkdown} from 'ngx-markdown';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { HTTP_INTERCEPTORS, provideHttpClient, withXhr } from '@angular/common/http';
+import { ApplicationConfig } from '@angular/core';
+import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideEffects } from '@ngrx/effects';
+import { provideState, provideStore } from '@ngrx/store';
+import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
 
-import {ROOT_ROUTES} from './app.routes';
-import {CoreEffects} from './core/redux/effects';
-import {coreFeature} from './core/redux/feature';
-import {Interceptor} from './core/service/interceptor.service';
-import {SCROLL_TO_TOP_OPTIONS} from './shared/component/scroll-to-top/model/scroll-to-top-options.const';
+import { ROOT_ROUTES } from './app.routes';
+import { CoreEffects } from './core/redux/effects';
+import { coreFeature } from './core/redux/feature';
+import { Interceptor } from './core/service/interceptor.service';
+import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/scroll-to-top-options.const';
 
 /**
  * Application configuration.
@@ -24,23 +24,26 @@ import {SCROLL_TO_TOP_OPTIONS} from './shared/component/scroll-to-top/model/scro
  */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideStore(),
     provideState(coreFeature),
     provideEffects(CoreEffects),
-    provideRouter(ROOT_ROUTES, withInMemoryScrolling({
-      scrollPositionRestoration: 'top',
-      anchorScrolling: 'enabled'
-    })),
+    provideRouter(
+      ROOT_ROUTES,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+        anchorScrolling: 'enabled',
+      }),
+    ),
     provideAnimationsAsync(),
     provideMarkdown({
       markedOptions: {
         provide: MARKED_OPTIONS,
         useValue: {
           gfm: true,
-          breaks: false
-        }
-      }
+          breaks: false,
+        },
+      },
     }),
     {
       provide: MAT_RIPPLE_GLOBAL_OPTIONS,
@@ -48,17 +51,17 @@ export const appConfig: ApplicationConfig = {
         disabled: true,
         animation: {
           enterDuration: 0,
-          exitDuration: 0
-        }
-      }
+          exitDuration: 0,
+        },
+      },
     },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
-      useValue: {subscriptSizing: 'dynamic'}
+      useValue: { subscriptSizing: 'dynamic' },
     },
     {
       provide: STEPPER_GLOBAL_OPTIONS,
-      useValue: {showError: true}
+      useValue: { showError: true },
     },
     {
       provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
@@ -66,24 +69,24 @@ export const appConfig: ApplicationConfig = {
         politeness: 'assertive',
         horizontalPosition: 'right',
         verticalPosition: 'top',
-        panelClass: 'cn-snack-bar'
-      }
+        panelClass: 'cn-snack-bar',
+      },
     },
     {
       provide: SCROLL_TO_TOP_OPTIONS,
       useValue: {
         minPageHeight: 2048,
-        minScrollHeight: 384
-      }
+        minScrollHeight: 384,
+      },
     },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: Interceptor,
-      multi: true
+      multi: true,
     },
     {
       provide: LocationStrategy,
-      useClass: HashLocationStrategy
-    }
-  ]
+      useClass: HashLocationStrategy,
+    },
+  ],
 };

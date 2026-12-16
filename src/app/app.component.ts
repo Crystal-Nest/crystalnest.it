@@ -1,10 +1,10 @@
-import {ViewportScroller} from '@angular/common';
-import {Component} from '@angular/core';
-import {MatIconRegistry} from '@angular/material/icon';
-import {DomSanitizer} from '@angular/platform-browser';
-import {RouterOutlet} from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
+import { RouterOutlet } from '@angular/router';
 
-import {FrameComponent} from '~cn/feature/frame/frame.component';
+import { FrameComponent } from '~cn/feature/frame/frame.component';
 
 /**
  * App component.
@@ -14,10 +14,11 @@ import {FrameComponent} from '~cn/feature/frame/frame.component';
  * @typedef {AppComponent}
  */
 @Component({
-    selector: 'cn-root',
-    imports: [RouterOutlet, FrameComponent],
-    templateUrl: './app.component.html',
-    styleUrl: './app.component.scss'
+  selector: 'cn-root',
+  imports: [RouterOutlet, FrameComponent],
+  templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
   /**
@@ -36,7 +37,11 @@ export class AppComponent {
    * @param {MatIconRegistry} matIconRegistry
    * @param {DomSanitizer} sanitizer
    */
-  public constructor(private readonly viewport: ViewportScroller, private readonly matIconRegistry: MatIconRegistry, private readonly sanitizer: DomSanitizer) {
+  public constructor(
+    private readonly viewport: ViewportScroller,
+    private readonly matIconRegistry: MatIconRegistry,
+    private readonly sanitizer: DomSanitizer,
+  ) {
     this.viewport.setOffset(() => [0, this.headerHeight * parseFloat(getComputedStyle(document.documentElement).fontSize)]);
     this.registerSvgIcon('client');
     this.registerSvgIcon('server');

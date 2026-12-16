@@ -1,5 +1,5 @@
-import {Component, Input} from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 
 /**
  * Label value.
@@ -37,10 +37,11 @@ interface DisplayValue {
  * @typedef {LabelComponent}
  */
 @Component({
-    selector: 'cn-label',
-    imports: [MatIconModule],
-    templateUrl: './label.component.html',
-    styleUrl: './label.component.scss'
+  selector: 'cn-label',
+  imports: [MatIconModule],
+  templateUrl: './label.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './label.component.scss',
 })
 export class LabelComponent {
   /**
@@ -49,7 +50,7 @@ export class LabelComponent {
    * @public
    * @type {!string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public label!: string;
 
   /**
@@ -58,11 +59,11 @@ export class LabelComponent {
    * @public
    * @type {!(Value[] | Value)}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public value!: Value[] | Value;
 
   /**
-   * List of icons, paired with the corresponding value.  
+   * List of icons, paired with the corresponding value.
    * If a single icon is provided as a `string` instead of a `string[]`, the icon will be used for all values.
    *
    * @public
@@ -93,7 +94,7 @@ export class LabelComponent {
   private buildItem(value: Value, index = 0): DisplayValue {
     return {
       value: value ?? '-',
-      icon: typeof this.icons === 'string' ? this.icons : this.icons[index]
+      icon: typeof this.icons === 'string' ? this.icons : this.icons[index],
     };
   }
 }

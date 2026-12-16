@@ -1,8 +1,8 @@
-import {Component, HostBinding, Inject} from '@angular/core';
-import {MatButtonModule} from '@angular/material/button';
-import {MatIconModule} from '@angular/material/icon';
+import { Component, HostBinding, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
-import {SCROLL_TO_TOP_OPTIONS, ScrollToTopOptions} from './model/scroll-to-top-options.const';
+import { SCROLL_TO_TOP_OPTIONS, ScrollToTopOptions } from './model/scroll-to-top-options.const';
 
 /**
  * Scroll-to-top component.
@@ -12,10 +12,11 @@ import {SCROLL_TO_TOP_OPTIONS, ScrollToTopOptions} from './model/scroll-to-top-o
  * @typedef {ScrollToTopComponent}
  */
 @Component({
-    selector: 'cn-scroll-to-top',
-    imports: [MatButtonModule, MatIconModule],
-    templateUrl: './scroll-to-top.component.html',
-    styleUrl: './scroll-to-top.component.scss'
+  selector: 'cn-scroll-to-top',
+  imports: [MatButtonModule, MatIconModule],
+  templateUrl: './scroll-to-top.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './scroll-to-top.component.scss',
 })
 export class ScrollToTopComponent {
   /**
@@ -44,7 +45,7 @@ export class ScrollToTopComponent {
   public scroll() {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   }
 }

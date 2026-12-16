@@ -1,10 +1,10 @@
-import {Component, Input} from '@angular/core';
-import {MatDividerModule} from '@angular/material/divider';
-import {MatIconModule} from '@angular/material/icon';
-import {MatMenuModule} from '@angular/material/menu';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
-import {ROUTE} from '~cn/core/model/route.enum';
-import {LinkButtonComponent} from '~cn/shared/component/button/link-button/link-button.component';
+import { ROUTE } from '~cn/core/model/route.enum';
+import { LinkButtonComponent } from '~cn/shared/component/button/link-button/link-button.component';
 
 /**
  * Header component.
@@ -14,15 +14,11 @@ import {LinkButtonComponent} from '~cn/shared/component/button/link-button/link-
  * @typedef {HeaderComponent}
  */
 @Component({
-    selector: 'cn-header',
-    imports: [
-        MatMenuModule,
-        MatIconModule,
-        MatDividerModule,
-        LinkButtonComponent
-    ],
-    templateUrl: './header.component.html',
-    styleUrl: './header.component.scss'
+  selector: 'cn-header',
+  imports: [MatMenuModule, MatIconModule, MatDividerModule, LinkButtonComponent],
+  templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
   /**
@@ -31,7 +27,7 @@ export class HeaderComponent {
    * @public
    * @type {!ROUTE}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public activeRoute!: ROUTE;
 
   /**

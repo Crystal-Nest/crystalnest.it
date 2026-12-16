@@ -1,12 +1,12 @@
-import {CdkTextareaAutosize} from '@angular/cdk/text-field';
-import {ChangeDetectorRef, Component, Input, NgZone, ViewChild} from '@angular/core';
-import {FormsModule, NgControl} from '@angular/forms';
-import {MatInputModule} from '@angular/material/input';
-import {take} from 'rxjs';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { ChangeDetectorRef, Component, Input, NgZone, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule, NgControl } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { take } from 'rxjs';
 
-import {CnControlValueAccessor} from '../cva/control-value-accessor';
+import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
-import {CharFilterDirective} from '~cn/shared/directive/char-filter.directive';
+import { CharFilterDirective } from '~cn/shared/directive/char-filter.directive';
 
 /**
  * Crystal Nest textarea component.
@@ -16,10 +16,11 @@ import {CharFilterDirective} from '~cn/shared/directive/char-filter.directive';
  * @typedef {TextareaComponent}
  */
 @Component({
-    selector: 'cn-textarea',
-    imports: [FormsModule, MatInputModule, CharFilterDirective],
-    templateUrl: './textarea.component.html',
-    styleUrl: './textarea.component.scss'
+  selector: 'cn-textarea',
+  imports: [FormsModule, MatInputModule, CharFilterDirective],
+  templateUrl: './textarea.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './textarea.component.scss',
 })
 export class TextareaComponent extends CnControlValueAccessor<string> {
   /**
@@ -47,7 +48,11 @@ export class TextareaComponent extends CnControlValueAccessor<string> {
    * @param {NgControl} ngControl
    * @param {ChangeDetectorRef} cdr
    */
-  public constructor(private readonly ngZone: NgZone, ngControl: NgControl, cdr: ChangeDetectorRef) {
+  public constructor(
+    private readonly ngZone: NgZone,
+    ngControl: NgControl,
+    cdr: ChangeDetectorRef,
+  ) {
     super(ngControl, cdr);
   }
 

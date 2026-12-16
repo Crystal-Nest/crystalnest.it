@@ -1,5 +1,5 @@
-import {Component, Input} from '@angular/core';
-import {RouterModule} from '@angular/router';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 /**
  * Link button component.
@@ -9,10 +9,11 @@ import {RouterModule} from '@angular/router';
  * @typedef {LinkButtonComponent}
  */
 @Component({
-    selector: 'cn-link-button',
-    imports: [RouterModule],
-    templateUrl: './link-button.component.html',
-    styleUrl: './link-button.component.scss'
+  selector: 'cn-link-button',
+  imports: [RouterModule],
+  templateUrl: './link-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './link-button.component.scss',
 })
 export class LinkButtonComponent {
   /**
@@ -21,11 +22,11 @@ export class LinkButtonComponent {
    * @public
    * @type {string}
    */
-  @Input({required: true})
+  @Input({ required: true })
   public link = '';
 
   /**
-   * Optional image.  
+   * Optional image.
    * At least one of {@link icon} and {@link text} must be set.
    *
    * @public
@@ -35,7 +36,7 @@ export class LinkButtonComponent {
   public icon = '';
 
   /**
-   * Optional text.  
+   * Optional text.
    * At least one of {@link icon} and {@link text} must be set.
    *
    * @public

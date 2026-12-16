@@ -1,19 +1,19 @@
-import {AsyncPipe} from '@angular/common';
-import {Component} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {filter, first} from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { filter, first } from 'rxjs';
 
-import {ModsFormComponent} from './component/mods-form/mods-form.component';
-import {Mod} from './model/mod.interface';
-import {ModsForm} from './model/mods-form.interface';
-import {filterMods, retrieveMods} from './redux/actions';
-import {State, modsFeature} from './redux/feature';
-import {ModsService} from './service/mods.service';
+import { ModsFormComponent } from './component/mods-form/mods-form.component';
+import { Mod } from './model/mod.interface';
+import { ModsForm } from './model/mods-form.interface';
+import { filterMods, retrieveMods } from './redux/actions';
+import { State, modsFeature } from './redux/feature';
+import { ModsService } from './service/mods.service';
 
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
-import {CardComponent} from '~cn/shared/component/card/card.component';
-import {ScrollToTopComponent} from '~cn/shared/component/scroll-to-top/scroll-to-top.component';
-import {compareMinecraftVersions} from '~cn/shared/function/minecraft-version.function';
+import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
+import { CardComponent } from '~cn/shared/component/card/card.component';
+import { ScrollToTopComponent } from '~cn/shared/component/scroll-to-top/scroll-to-top.component';
+import { compareMinecraftVersions } from '~cn/shared/function/minecraft-version.function';
 
 /**
  * Mods showcase.
@@ -23,16 +23,12 @@ import {compareMinecraftVersions} from '~cn/shared/function/minecraft-version.fu
  * @typedef {ModsComponent}
  */
 @Component({
-    selector: 'cn-mods',
-    imports: [
-        AsyncPipe,
-        ModsFormComponent,
-        CardComponent,
-        ScrollToTopComponent
-    ],
-    providers: [ModsService],
-    templateUrl: './mods.component.html',
-    styleUrl: './mods.component.scss'
+  selector: 'cn-mods',
+  imports: [AsyncPipe, ModsFormComponent, CardComponent, ScrollToTopComponent],
+  providers: [ModsService],
+  templateUrl: './mods.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './mods.component.scss',
 })
 export class ModsComponent {
   /**
@@ -68,7 +64,12 @@ export class ModsComponent {
    */
   public constructor(private readonly store$: Store<State>) {
     this.store$.dispatch(retrieveMods());
-    this.mods$.pipe(filter(mods => !!mods), first()).subscribe(mods => (this.minecraftVersions = this.extractMinecraftVersions(mods)));
+    this.mods$
+      .pipe(
+        filter((mods) => !!mods),
+        first(),
+      )
+      .subscribe((mods) => (this.minecraftVersions = this.extractMinecraftVersions(mods)));
   }
 
   /**
@@ -90,7 +91,7 @@ export class ModsComponent {
    */
   public extractMinecraftVersions(mods: Mod[] | null) {
     const minecraftVersions: Record<MinecraftVersion, MinecraftVersion> = {};
-    for (const {versions} of mods || []) {
+    for (const { versions } of mods || []) {
       if (versions?.length) {
         for (const version of versions) {
           if (!(version in minecraftVersions)) {
@@ -99,9 +100,14 @@ export class ModsComponent {
         }
       }
     }
-    return Object.keys(minecraftVersions).sort(compareMinecraftVersions).reduce((prev, curr) => ({
-      ...prev,
-      [curr]: minecraftVersions[curr as MinecraftVersion]
-    }), {});
+    return Object.keys(minecraftVersions)
+      .sort(compareMinecraftVersions)
+      .reduce(
+        (prev, curr) => ({
+          ...prev,
+          [curr]: minecraftVersions[curr as MinecraftVersion],
+        }),
+        {},
+      );
   }
 }

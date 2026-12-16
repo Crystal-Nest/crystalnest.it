@@ -1,33 +1,33 @@
-import {BreakpointObserver} from '@angular/cdk/layout';
-import {StepperOrientation} from '@angular/cdk/stepper';
-import {CommonModule} from '@angular/common';
-import {Component, Input, OnChanges, OnInit} from '@angular/core';
-import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
-import {MatIconModule} from '@angular/material/icon';
-import {Observable, map} from 'rxjs';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { StepperOrientation } from '@angular/cdk/stepper';
+import { CommonModule } from '@angular/common';
+import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { Observable, map } from 'rxjs';
 
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
-import {MOD_LOADERS, ModLoader} from '~cn/core/model/mod-loader.type';
-import {GeneratorValidators} from '../../class/generator-validators.class';
-import {uses26Template} from '../../function/template-version.function';
-import {License} from '../../model/license.type';
-import {ModIdSpecialChar} from '../../model/mod-id-special-char.type';
-import {Platform} from '../../model/platform.type';
-import {SkeletonForm} from '../../model/skeleton-form.interface';
-import {LICENSES, NEOFORGE_TEMPLATE_MINOR, TEMPLATE_AUTHORS, TEMPLATE_GITHUB_USER, TEMPLATE_GROUP} from '../../model/template.const';
+import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
+import { MOD_LOADERS, ModLoader } from '~cn/core/model/mod-loader.type';
+import { GeneratorValidators } from '../../class/generator-validators.class';
+import { uses26Template } from '../../function/template-version.function';
+import { License } from '../../model/license.type';
+import { ModIdSpecialChar } from '../../model/mod-id-special-char.type';
+import { Platform } from '../../model/platform.type';
+import { SkeletonForm } from '../../model/skeleton-form.interface';
+import { LICENSES, NEOFORGE_TEMPLATE_MINOR, TEMPLATE_AUTHORS, TEMPLATE_GITHUB_USER, TEMPLATE_GROUP } from '../../model/template.const';
 
-import {FormComponent} from '~cn/core/abstract/form-component';
-import {FormType} from '~cn/core/model/form-type.type';
-import {TypedChanges} from '~cn/core/model/typed-changes.type';
-import {ButtonComponent} from '~cn/shared/component/button/button/button.component';
-import {CheckboxComponent} from '~cn/shared/component/form/checkbox/checkbox.component';
-import {InputComponent} from '~cn/shared/component/form/input/input.component';
-import {SelectComponent} from '~cn/shared/component/form/select/select.component';
-import {StepDirective} from '~cn/shared/component/form/stepper/directive/step.directive';
-import {Step} from '~cn/shared/component/form/stepper/model/step.interface';
-import {StepperComponent} from '~cn/shared/component/form/stepper/stepper.component';
-import {TextareaComponent} from '~cn/shared/component/form/textarea/textarea.component';
-import {ToggleComponent} from '~cn/shared/component/form/toggle/toggle.component';
+import { FormComponent } from '~cn/core/abstract/form-component';
+import { FormType } from '~cn/core/model/form-type.type';
+import { TypedChanges } from '~cn/core/model/typed-changes.type';
+import { ButtonComponent } from '~cn/shared/component/button/button/button.component';
+import { CheckboxComponent } from '~cn/shared/component/form/checkbox/checkbox.component';
+import { InputComponent } from '~cn/shared/component/form/input/input.component';
+import { SelectComponent } from '~cn/shared/component/form/select/select.component';
+import { StepDirective } from '~cn/shared/component/form/stepper/directive/step.directive';
+import { Step } from '~cn/shared/component/form/stepper/model/step.interface';
+import { StepperComponent } from '~cn/shared/component/form/stepper/stepper.component';
+import { TextareaComponent } from '~cn/shared/component/form/textarea/textarea.component';
+import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.component';
 
 /**
  * Generator form.
@@ -39,22 +39,11 @@ import {ToggleComponent} from '~cn/shared/component/form/toggle/toggle.component
  * @implements {OnInit}
  */
 @Component({
-    selector: 'cn-generator-form',
-    imports: [
-        CommonModule,
-        StepDirective,
-        MatIconModule,
-        ReactiveFormsModule,
-        InputComponent,
-        CheckboxComponent,
-        StepperComponent,
-        ToggleComponent,
-        SelectComponent,
-        ButtonComponent,
-        TextareaComponent
-    ],
-    templateUrl: './generator-form.component.html',
-    styleUrl: './generator-form.component.scss'
+  selector: 'cn-generator-form',
+  imports: [CommonModule, StepDirective, MatIconModule, ReactiveFormsModule, InputComponent, CheckboxComponent, StepperComponent, ToggleComponent, SelectComponent, ButtonComponent, TextareaComponent],
+  templateUrl: './generator-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './generator-form.component.scss',
 })
 export class GeneratorFormComponent extends FormComponent<SkeletonForm> implements OnInit, OnChanges {
   /**
@@ -65,7 +54,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    */
   @Input({
     required: true,
-    transform: (value: Record<MinecraftVersion, MinecraftVersion> | null) => value || {}
+    transform: (value: Record<MinecraftVersion, MinecraftVersion> | null) => value || {},
   })
   public versions!: Record<MinecraftVersion, MinecraftVersion>;
 
@@ -75,7 +64,10 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    * @type {Observable<StepperOrientation>}
    */
-  public stepperOrientation$: Observable<StepperOrientation> = this.breakpointObserver.observe('(min-width: 46.25rem)').pipe(map(({matches}) => matches ? 'horizontal' : 'vertical'), this.takeUntil());
+  public stepperOrientation$: Observable<StepperOrientation> = this.breakpointObserver.observe('(min-width: 46.25rem)').pipe(
+    map(({ matches }) => (matches ? 'horizontal' : 'vertical')),
+    this.takeUntil(),
+  );
 
   /**
    * List of form steps.
@@ -87,22 +79,22 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
   public readonly steps: Step[] = [
     {
       label: 'Minecraft and loaders',
-      hasErrors: () => this.form.controls.minecraftVersion.invalid || this.form.controls.loaders.invalid || this.form.controls.platforms.invalid
+      hasErrors: () => this.form.controls.minecraftVersion.invalid || this.form.controls.loaders.invalid || this.form.controls.platforms.invalid,
     },
     {
       label: 'Project details',
-      hasErrors: () => this.form.controls.modTitle.invalid || this.form.controls.modId.invalid || this.form.controls.modIdKebab.invalid
+      hasErrors: () => this.form.controls.modTitle.invalid || this.form.controls.modId.invalid || this.form.controls.modIdKebab.invalid,
     },
     {
       label: 'Project description',
       hasErrors: () => this.form.controls.description.invalid,
-      hasNext: () => !this.form.controls.crystalNestMod.value
+      hasNext: () => !this.form.controls.crystalNestMod.value,
     },
     {
       label: 'Ownership',
       hasErrors: () => this.form.controls.group.invalid || this.form.controls.authors.invalid || this.form.controls.githubUser.invalid || this.form.controls.license.invalid,
-      isVisible: () => !this.form.controls.crystalNestMod.value
-    }
+      isVisible: () => !this.form.controls.crystalNestMod.value,
+    },
   ];
 
   /**
@@ -124,7 +116,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
     maven: 'Maven',
     github: 'GitHub',
     modrinth: 'Modrinth',
-    curseforge: 'CurseForge'
+    curseforge: 'CurseForge',
   };
 
   /**
@@ -133,7 +125,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    * @type {Partial<Record<Lowercase<ModLoader>, ModLoader>>}
    */
-  public loaders: Partial<Record<Lowercase<ModLoader>, ModLoader>> = {...MOD_LOADERS};
+  public loaders: Partial<Record<Lowercase<ModLoader>, ModLoader>> = { ...MOD_LOADERS };
 
   /**
    * Reports whether the selected template includes a configuration example.
@@ -173,26 +165,30 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    */
   public ngOnInit(): void {
-    this.valueChanges('minecraftVersion', value => {
-      const [major = 1, minor = 0, patch = 0] = value.split('.').map(version => +version);
-      if (major > 1 || minor > NEOFORGE_TEMPLATE_MINOR) {
-        this.loaders = {...MOD_LOADERS};
-        this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('forge')]);
-        delete this.loaders.forge;
-      } else if (minor < NEOFORGE_TEMPLATE_MINOR || (minor === NEOFORGE_TEMPLATE_MINOR && patch === 1)) {
-        this.loaders = {...MOD_LOADERS};
-        this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('neoforge')]);
-        delete this.loaders.neoforge;
-      } else {
-        this.loaders = {...MOD_LOADERS};
-        this.form.controls.loaders.setValidators(Validators.required);
-      }
-      const available = Object.keys(this.loaders) as Lowercase<ModLoader>[];
-      const selected = this.form.controls.loaders.value.filter(loader => available.includes(loader));
-      this.form.controls.loaders.setValue(selected.length ? selected : available);
-      this.form.controls.loaders.updateValueAndValidity();
-    }, value => !!value);
-    this.valueChanges('autogenModId', value => {
+    this.valueChanges(
+      'minecraftVersion',
+      (value) => {
+        const [major = 1, minor = 0, patch = 0] = value.split('.').map((version) => +version);
+        if (major > 1 || minor > NEOFORGE_TEMPLATE_MINOR) {
+          this.loaders = { ...MOD_LOADERS };
+          this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('forge')]);
+          delete this.loaders.forge;
+        } else if (minor < NEOFORGE_TEMPLATE_MINOR || (minor === NEOFORGE_TEMPLATE_MINOR && patch === 1)) {
+          this.loaders = { ...MOD_LOADERS };
+          this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('neoforge')]);
+          delete this.loaders.neoforge;
+        } else {
+          this.loaders = { ...MOD_LOADERS };
+          this.form.controls.loaders.setValidators(Validators.required);
+        }
+        const available = Object.keys(this.loaders) as Lowercase<ModLoader>[];
+        const selected = this.form.controls.loaders.value.filter((loader) => available.includes(loader));
+        this.form.controls.loaders.setValue(selected.length ? selected : available);
+        this.form.controls.loaders.updateValueAndValidity();
+      },
+      (value) => !!value,
+    );
+    this.valueChanges('autogenModId', (value) => {
       if (value) {
         this.form.controls.modId.disable();
         this.form.controls.modIdKebab.disable();
@@ -204,10 +200,10 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
     });
     this.valueChanges(
       'modTitle',
-      value => this.updateModId(value),
-      value => (value ?? 0) === value && this.form.controls.autogenModId.value
+      (value) => this.updateModId(value),
+      (value) => (value ?? 0) === value && this.form.controls.autogenModId.value,
     );
-    this.valueChanges('crystalNestMod', value => {
+    this.valueChanges('crystalNestMod', (value) => {
       if (value) {
         this.form.controls.group.disable();
         this.form.controls.authors.disable();
@@ -228,29 +224,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
         this.form.controls.authors.setValue('');
         this.form.controls.githubUser.setValue('');
         this.form.controls.license.setValue('CNCLv1');
-        this.form.controls.group.setValidators([
-          Validators.required,
-          GeneratorValidators.notInclude(
-            TEMPLATE_GROUP,
-            '.idea',
-            'common',
-            'fabric',
-            'forge',
-            'neoforge',
-            'gradle',
-            'wrapper',
-            'src',
-            'main',
-            'java',
-            'resources',
-            'mixin',
-            'platform',
-            'model',
-            'services',
-            'META-INF'
-          ),
-          Validators.pattern('^([a-z]+(\.|_))*[a-z]+$')
-        ]);
+        this.form.controls.group.setValidators([Validators.required, GeneratorValidators.notInclude(TEMPLATE_GROUP, '.idea', 'common', 'fabric', 'forge', 'neoforge', 'gradle', 'wrapper', 'src', 'main', 'java', 'resources', 'mixin', 'platform', 'model', 'services', 'META-INF'), Validators.pattern('^([a-z]+(.|_))*[a-z]+$')]);
         this.form.controls.authors.setValidators([Validators.required, GeneratorValidators.notInclude(...TEMPLATE_AUTHORS)]);
         this.form.controls.githubUser.setValidators([Validators.required, GeneratorValidators.notMatch(TEMPLATE_GITHUB_USER)]);
       }
@@ -293,68 +267,60 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
     return {
       minecraftVersion: new FormControl('' as MinecraftVersion, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       group: new FormControl(TEMPLATE_GROUP, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       authors: new FormControl(TEMPLATE_AUTHORS.join(', '), {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       modTitle: new FormControl('Cobweb Mod Skeleton', {
         nonNullable: true,
-        validators: GeneratorValidators.modTitle
+        validators: GeneratorValidators.modTitle,
       }),
       modId: new FormControl('cobweb_mod_skeleton', {
         nonNullable: true,
-        validators: GeneratorValidators.modId('_')
+        validators: GeneratorValidators.modId('_'),
       }),
       modIdKebab: new FormControl('cobweb-mod-template', {
         nonNullable: true,
-        validators: GeneratorValidators.modId('-')
+        validators: GeneratorValidators.modId('-'),
       }),
       loaders: new FormControl(['fabric', 'forge', 'neoforge'], {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
-      platforms: new FormControl(
-        [
-          'maven',
-          'github',
-          'modrinth',
-          'curseforge'
-        ],
-        {
-          nonNullable: true,
-          validators: Validators.required
-        }
-      ),
+      platforms: new FormControl(['maven', 'github', 'modrinth', 'curseforge'], {
+        nonNullable: true,
+        validators: Validators.required,
+      }),
       githubUser: new FormControl(TEMPLATE_GITHUB_USER, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       description: new FormControl('MultiLoader Mod Skeleton!', {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       crystalNestMod: new FormControl(false, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       autogenModId: new FormControl(true, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       includeConfig: new FormControl(true, {
         nonNullable: true,
-        validators: Validators.required
+        validators: Validators.required,
       }),
       license: new FormControl('CNCLv1', {
         nonNullable: true,
-        validators: Validators.required
-      })
+        validators: Validators.required,
+      }),
     };
   }
 
@@ -378,6 +344,10 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @returns {string}
    */
   private parseModTitle(value: string, char: ModIdSpecialChar) {
-    return value.toLowerCase().replaceAll(/[^0-9a-z]/g, ' ').trim().replaceAll(' ', char);
+    return value
+      .toLowerCase()
+      .replaceAll(/[^0-9a-z]/g, ' ')
+      .trim()
+      .replaceAll(' ', char);
   }
 }
