@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 .mat-mdc-card-header {
   padding: 1rem !important;
@@ -15,7 +15,7 @@
 .mat-mdc-card-title {
   font-size: 2rem !important;
 
-  @media (max-width: $mobile-small) {
+  @media (max-width: variables.$mobile-small) {
     font-size: 1.25rem !important;
   }
 }

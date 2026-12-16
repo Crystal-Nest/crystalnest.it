@@ -1,7 +1,7 @@
-@import "variables";
+@use "variables";
 
 :host {
-  color: $cn-color-400;
+  color: variables.$cn-color-400;
 
   > a {
     display: flex;
@@ -13,7 +13,7 @@
     color: inherit;
 
     &:hover {
-      filter: $hover-filter;
+      filter: variables.$hover-filter;
 
       > mat-icon {
         visibility: visible;
@@ -22,7 +22,7 @@
 
     > mat-icon {
       visibility: hidden;
-      min-width: $icon-min-width;
+      min-width: variables.$icon-min-width;
     }
 
     > h1 {
@@ -32,6 +32,6 @@
   }
 
   > mat-divider {
-    margin: $divider-margin;
+    margin: variables.$divider-margin;
   }
 }

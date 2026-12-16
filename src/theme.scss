@@ -1,31 +1,31 @@
 @use "@angular/material" as material;
-@import "variables";
+@use "variables";
 
 @include material.elevation-classes();
 @include material.app-background();
 
 $cn-color-palette: (
-  50: $cn-color-50,
-  100: $cn-color-100,
-  200: $cn-color-200,
-  300: $cn-color-300,
-  400: $cn-color-400,
-  500: $cn-color-500,
-  600: $cn-color-600,
-  700: $cn-color-700,
-  800: $cn-color-800,
-  900: $cn-color-900,
+  50: variables.$cn-color-50,
+  100: variables.$cn-color-100,
+  200: variables.$cn-color-200,
+  300: variables.$cn-color-300,
+  400: variables.$cn-color-400,
+  500: variables.$cn-color-500,
+  600: variables.$cn-color-600,
+  700: variables.$cn-color-700,
+  800: variables.$cn-color-800,
+  900: variables.$cn-color-900,
   contrast: (
-    50: $cn-color-a50,
-    100: $cn-color-a100,
-    200: $cn-color-a200,
-    300: $cn-color-a300,
-    400: $cn-color-a400,
-    500: $cn-color-a500,
-    600: $cn-color-a600,
-    700: $cn-color-a700,
-    800: $cn-color-a800,
-    900: $cn-color-a900,
+    50: variables.$cn-color-a50,
+    100: variables.$cn-color-a100,
+    200: variables.$cn-color-a200,
+    300: variables.$cn-color-a300,
+    400: variables.$cn-color-a400,
+    500: variables.$cn-color-a500,
+    600: variables.$cn-color-a600,
+    700: variables.$cn-color-a700,
+    800: variables.$cn-color-a800,
+    900: variables.$cn-color-a900,
   ),
 );
 

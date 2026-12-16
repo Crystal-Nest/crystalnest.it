@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   display: flex;
@@ -17,7 +17,7 @@
     align-items: center;
     justify-content: center;
     padding: 4rem;
-    min-width: $mobile;
+    min-width: variables.$mobile;
     max-width: 60rem;
 
     > img {
@@ -35,8 +35,8 @@
       margin-bottom: 2rem;
       -webkit-background-clip: text;
       background-clip: text;
-      background-color: $cn-color-300;
-      background-image: linear-gradient(180deg, $cn-color-300 50%, $cn-color-600 100%);
+      background-color: variables.$cn-color-300;
+      background-image: linear-gradient(180deg, variables.$cn-color-300 50%, variables.$cn-color-600 100%);
       background-size: 100%;
       -webkit-text-fill-color: transparent;
       -moz-text-fill-color: transparent;
@@ -47,7 +47,7 @@
     > .subtitle {
       font-size: 2rem;
       font-weight: 400;
-      color: $cn-color-400;
+      color: variables.$cn-color-400;
       margin-bottom: 2rem;
     }
 
@@ -66,7 +66,7 @@
       }
     }
 
-    @media (max-width: $desktop-tiny) {
+    @media (max-width: variables.$desktop-tiny) {
       padding: 2rem;
       min-width: 0;
 
@@ -87,7 +87,7 @@
       }
     }
 
-    @media (max-width: $mobile) {
+    @media (max-width: variables.$mobile) {
       > img {
         height: 10rem;
       }

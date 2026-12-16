@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   display: flex;
@@ -6,7 +6,7 @@
   width: 100%;
 
   .cn-main-content {
-    min-height: calc(100vh - ($footer-height - $header-height));
+    min-height: calc(100vh - (variables.$footer-height - variables.$header-height));
     height: fit-content;
     display: flex;
     flex-direction: column;

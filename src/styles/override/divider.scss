@@ -1,9 +1,9 @@
-@import "variables";
+@use "variables";
 
 .mat-divider {
   border-top-width: 2px !important;
-  border-color: $cn-color-a700 !important;
-  border-radius: $separator-border-radius;
+  border-color: variables.$cn-color-a700 !important;
+  border-radius: variables.$separator-border-radius;
 
   &.mat-divider-vertical {
     border-top-width: 0 !important;

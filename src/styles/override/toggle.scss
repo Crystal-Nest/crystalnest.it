@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 .mdc-switch__ripple {
   display: none !important;
@@ -13,17 +13,17 @@
 }
 
 .mdc-switch.mdc-switch--selected:enabled .mdc-switch__icon {
-  fill: $cn-color-a500 !important;
+  fill: variables.$cn-color-a500 !important;
 }
 
 .mat-mdc-slide-toggle .mdc-label {
-  color: $cn-color-400 !important;
-  margin-left: $label-gap !important;
+  color: variables.$cn-color-400 !important;
+  margin-left: variables.$label-gap !important;
 }
 
 .mdc-switch.mdc-switch--unselected:hover,
 .mdc-switch.mdc-switch--unselected + .mdc-label:hover,
 .mdc-switch.mdc-switch--selected.mdc-switch--checked:hover {
   background-color: inherit !important;
-  filter: $hover-filter !important;
+  filter: variables.$hover-filter !important;
 }

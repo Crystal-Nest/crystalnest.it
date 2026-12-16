@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   form {
@@ -38,17 +38,17 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 
-        @media (min-width: $desktop-small) {
+        @media (min-width: variables.$desktop-small) {
           grid-template-columns: repeat(3, 1fr);
         }
 
-        @media (min-width: $desktop-large) {
+        @media (min-width: variables.$desktop-large) {
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
         }
       }
     }
 
-    @media (max-width: $desktop-tiny) {
+    @media (max-width: variables.$desktop-tiny) {
       margin: 1rem;
       margin-bottom: 0;
     }

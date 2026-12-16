@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   position: sticky;
@@ -7,9 +7,9 @@
 
   header {
     display: flex;
-    background-color: $cn-color-700;
-    color: $cn-color-400;
-    height: $header-height;
+    background-color: variables.$cn-color-700;
+    color: variables.$cn-color-400;
+    height: variables.$header-height;
     padding: 1rem;
 
     nav {
@@ -28,7 +28,7 @@
 
           > li {
             transition-duration: 0.2s;
-            border-bottom: 0 solid $cn-color-a700;
+            border-bottom: 0 solid variables.$cn-color-a700;
             border-radius: 0.25rem;
             white-space: nowrap;
 
@@ -67,7 +67,7 @@
           font-size: 1rem;
         }
 
-        @media (max-width: $desktop) {
+        @media (max-width: variables.$desktop) {
           &.support {
             display: grid;
             align-content: center;
@@ -75,7 +75,7 @@
             grid-column-end: span 1;
             grid-template-columns: 1fr 1fr 1fr;
             grid-template-rows: 1fr 1fr;
-            gap: $grid-gap-tiny;
+            gap: variables.$grid-gap-tiny;
             width: 6rem;
 
             > li {
@@ -96,7 +96,7 @@
           }
         }
 
-        @media (max-width: $desktop-small) {
+        @media (max-width: variables.$desktop-small) {
           &.support {
             display: none;
           }
@@ -109,7 +109,7 @@
           }
         }
 
-        @media (max-width: $desktop-tiny) {
+        @media (max-width: variables.$desktop-tiny) {
           &.navigation > li {
             &:not(:first-child) {
               display: none;
@@ -127,7 +127,7 @@
                 font-size: 2.75rem;
 
                 &:hover {
-                  filter: $hover-filter;
+                  filter: variables.$hover-filter;
                 }
 
                 &:active {
@@ -138,7 +138,7 @@
           }
         }
 
-        @media (max-width: $mobile-small) {
+        @media (max-width: variables.$mobile-small) {
           &.navigation > li {
             &:first-child {
               height: 2.5rem;
@@ -172,7 +172,7 @@
   align-items: start;
   gap: 0.5rem;
   font-size: 1.25rem;
-  color: $cn-color-400;
+  color: variables.$cn-color-400;
 
   > * {
     width: 100%;
@@ -182,11 +182,11 @@
     }
 
     &:not(:last-child) {
-      border-bottom: 1px solid $cn-color-a700;
+      border-bottom: 1px solid variables.$cn-color-a700;
       padding-bottom: 0.5rem;
     }
 
-    @media (max-width: $mobile-small) {
+    @media (max-width: variables.$mobile-small) {
       &:first-child {
         display: list-item;
       }

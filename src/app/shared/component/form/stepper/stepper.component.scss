@@ -1,10 +1,10 @@
-@import "variables";
+@use "variables";
 
 :host {
   .cn-stepper-footer {
     display: grid;
     grid-auto-flow: column;
-    margin-top: $stepper-margin-top;
+    margin-top: variables.$stepper-margin-top;
 
     > cn-button[stepperkind="previous"] {
       justify-self: flex-start;

@@ -1,8 +1,8 @@
-@import "variables";
+@use "variables";
 
 :host {
   display: flex;
-  gap: $label-gap;
+  gap: variables.$label-gap;
   align-items: center;
 
   > span {
@@ -11,17 +11,17 @@
 
   > div {
     display: flex;
-    gap: $label-gap;
+    gap: variables.$label-gap;
     flex-wrap: wrap;
 
     > span {
       display: flex;
-      gap: $label-gap;
+      gap: variables.$label-gap;
       align-items: center;
 
       > mat-icon {
-        width: $label-icon-size;
-        height: $label-icon-size;
+        width: variables.$label-icon-size;
+        height: variables.$label-icon-size;
       }
 
       > strong {

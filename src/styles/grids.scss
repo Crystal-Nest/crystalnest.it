@@ -1,16 +1,18 @@
-@import "@material/layout-grid/mdc-layout-grid";
-@import "variables";
+@use "@material/layout-grid/mdc-layout-grid";
+@use "variables";
+@use "@material/layout-grid/mixins";
+
 
 // Property grid-gap is overridden forcibly to workaround this known bug: https://github.com/material-components/material-components-web/issues/1879
 
 .cn-grid {
-  @include mdc-layout-grid-inner(desktop, 0, $grid-gap);
-  grid-gap: $grid-gap !important;
+  @include mixins.inner(desktop, 0, variables.$grid-gap);
+  grid-gap: variables.$grid-gap !important;
 
   > .cn-cell {
     @for $i from 1 to 13 {
       &-#{$i} {
-        @include mdc-layout-grid-cell(desktop, $i, $grid-gap);
+        @include mixins.cell(desktop, $i, variables.$grid-gap);
 
         &.align-self-start {
           justify-self: flex-start;
@@ -29,13 +31,13 @@
 }
 
 .cn-grid-small {
-  @include mdc-layout-grid-inner(desktop, 0, $grid-gap-small);
-  grid-gap: $grid-gap-small !important;
+  @include mixins.inner(desktop, 0, variables.$grid-gap-small);
+  grid-gap: variables.$grid-gap-small !important;
 
   > .cn-cell {
     @for $i from 1 to 13 {
       &-#{$i} {
-        @include mdc-layout-grid-cell(desktop, $i, $grid-gap-small);
+        @include mixins.cell(desktop, $i, variables.$grid-gap-small);
 
         &.align-self-start {
           justify-self: flex-start;
@@ -54,13 +56,13 @@
 }
 
 .cn-grid-tiny {
-  @include mdc-layout-grid-inner(desktop, 0, $grid-gap-tiny);
-  grid-gap: $grid-gap-tiny !important;
+  @include mixins.inner(desktop, 0, variables.$grid-gap-tiny);
+  grid-gap: variables.$grid-gap-tiny !important;
 
   > .cn-cell {
     @for $i from 1 to 13 {
       &-#{$i} {
-        @include mdc-layout-grid-cell(desktop, $i, $grid-gap-tiny);
+        @include mixins.cell(desktop, $i, variables.$grid-gap-tiny);
 
         &.align-self-start {
           justify-self: flex-start;

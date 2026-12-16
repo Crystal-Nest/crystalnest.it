@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   -webkit-user-select: none;
@@ -20,7 +20,7 @@
   }
 
   a:hover {
-    filter: $hover-filter;
+    filter: variables.$hover-filter;
   }
 
   a:active {

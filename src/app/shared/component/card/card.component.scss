@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   mat-card {
@@ -30,7 +30,7 @@
           display: flex;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: $grid-gap-tiny;
+          gap: variables.$grid-gap-tiny;
         }
       }
     }

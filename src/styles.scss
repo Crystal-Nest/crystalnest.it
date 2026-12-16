@@ -1,6 +1,17 @@
 @use "@angular/material" as material;
-@import "variables", "grids";
-@import "override/button", "override/card", "override/checkbox", "override/divider", "override/input", "override/markdown", "override/menu", "override/select", "override/snackbar", "override/stepper", "override/toggle";
+@use "variables";
+@use "grids";
+@use "override/button";
+@use "override/card";
+@use "override/checkbox";
+@use "override/divider";
+@use "override/input";
+@use "override/markdown";
+@use "override/menu";
+@use "override/select";
+@use "override/snackbar";
+@use "override/stepper";
+@use "override/toggle";
 
 * {
   box-sizing: border-box;
@@ -10,12 +21,12 @@
 
 html {
   height: 100%;
-  min-width: $min-width;
+  min-width: variables.$min-width;
 }
 
 body {
   min-height: 100%;
-  min-width: $min-width;
+  min-width: variables.$min-width;
   display: flex;
   flex-direction: column;
 }

@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 :host {
   margin-top: auto;
@@ -6,7 +6,7 @@
   footer {
     display: flex;
     justify-content: center;
-    height: $footer-height;
+    height: variables.$footer-height;
     padding: 1rem;
     background-color: #0c0c0c;
     color: #b7bec5;
@@ -25,18 +25,18 @@
             height: 2.75rem;
             font-size: 1.75rem;
             white-space: nowrap;
-            color: $cn-color-400;
+            color: variables.$cn-color-400;
           }
         }
       }
 
       &.links > li {
-        height: calc(($footer-height - 2rem - $grid-gap-small) / 2);
+        height: calc((variables.$footer-height - 2rem - variables.$grid-gap-small) / 2);
         width: fit-content;
       }
 
       &.banner > li {
-        height: calc($footer-height - 2rem);
+        height: calc(variables.$footer-height - 2rem);
         width: fit-content;
         align-self: center;
         margin: 0 1.5rem 0 1.25rem;
@@ -44,7 +44,7 @@
     }
   }
 
-  @media (max-width: $desktop-small) {
+  @media (max-width: variables.$desktop-small) {
     footer {
       height: fit-content;
       gap: 1rem;
@@ -70,7 +70,7 @@
     }
   }
 
-  @media (max-width: $mobile) {
+  @media (max-width: variables.$mobile) {
     footer {
       justify-content: center;
 

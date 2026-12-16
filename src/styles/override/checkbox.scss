@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables";
 
 .mdc-checkbox__ripple {
   display: none !important;
@@ -6,13 +6,13 @@
 
 .mdc-checkbox .mdc-checkbox__native-control:enabled:focus:focus:not(:checked):not(:indeterminate) ~ .mdc-checkbox__background,
 .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate) ~ .mdc-checkbox__background {
-  border-color: $cn-color-400 !important;
+  border-color: variables.$cn-color-400 !important;
 }
 
 .mdc-form-field:has(.mdc-checkbox) {
-  color: $cn-color-400 !important;
+  color: variables.$cn-color-400 !important;
 
   &:hover {
-    filter: $hover-filter !important;
+    filter: variables.$hover-filter !important;
   }
 }

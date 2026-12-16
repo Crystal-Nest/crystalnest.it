@@ -1,8 +1,8 @@
-@import "variables";
+@use "variables";
 
 :host {
   form {
-    min-width: $mobile - 4rem - 2rem;
+    min-width: variables.$mobile - 4rem - 2rem;
     padding-top: 1rem;
 
     cn-checkbox {
