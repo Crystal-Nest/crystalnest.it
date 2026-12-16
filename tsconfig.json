@@ -22,14 +22,23 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "target": "ES2022",
     "module": "ES2022",
-    "lib": ["ES2022", "dom"],
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
     "paths": {
-      "~cn/core/*": ["app/core/*"],
-      "~cn/feature/*": ["app/feature/*"],
-      "~cn/shared/*": ["app/shared/*"]
+      "~cn/core/*": [
+        "app/core/*"
+      ],
+      "~cn/feature/*": [
+        "app/feature/*"
+      ],
+      "~cn/shared/*": [
+        "app/shared/*"
+      ]
     }
   },
   "angularCompilerOptions": {
