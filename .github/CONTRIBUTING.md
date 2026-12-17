@@ -16,7 +16,7 @@ Search for existing PRs and fill in the [PR template](pull_request_template.md).
 
 ## Tracking progress
 
-An acknowledgment confirms that a new report or contribution is queued for vetting. Check the linked Project for its status and priority.
+An acknowledgment confirms that a new report or contribution is queued for vetting. Check the linked Project for its status. Issues also show their Priority in the sidebar.
 
 | Status | Meaning |
 | --- | --- |
@@ -36,7 +36,7 @@ An acknowledgment confirms that a new report or contribution is queued for vetti
 | Field | Meaning |
 | --- | --- |
 | Type | The issue's purpose. Maintainers use Task for internal work. |
-| Priority | The review priority for issues and PRs. It starts blank and can be set to Highest, High, Medium, Low, or None. None means the maintainer has reviewed and deliberately set the work aside. |
+| Priority | The public priority in the issue sidebar. It starts blank and can be set to Highest, High, Medium, Low, or None. None means the maintainer has reviewed and deliberately set the issue aside. |
 | Affected loaders, Usage, and Side | Organization-wide fields for mod issues. Website forms leave these blank. |
 | Title and Repository | Identify the item and its repository. |
 | Status and Labels | Track progress and record the reason an item is waiting or closed. |
