@@ -5,9 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 dependencies:
-  '@angular/animations':
-    specifier: ^22.3.4
-    version: 22.3.4(@angular/core@22.3.4)
   '@angular/cdk':
     specifier: 22.3.4
     version: 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)(@angular/forms@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
@@ -31,7 +28,7 @@ dependencies:
     version: 22.3.4(@angular/cdk@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)(@angular/forms@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
   '@angular/platform-browser':
     specifier: ^22.3.4
-    version: 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+    version: 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
   '@angular/platform-server':
     specifier: ^22.3.4
     version: 22.3.4(@angular/common@22.3.4)(@angular/compiler@22.3.4)(@angular/core@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
@@ -262,15 +259,6 @@ packages:
       typescript: 6.0.3
     dev: true
 
-  /@angular/animations@22.3.4(@angular/core@22.3.4):
-    resolution: {integrity: sha512-zXDnb43jm4v7CHFwJ7fZJnwgtmMBzE+lhrUbBvTIR6V9jrLA0l1/FlC4Dk2d5J+jVR8GAuTMraWS6Duchrj4Ow==}
-    engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
-    peerDependencies:
-      '@angular/core': 22.3.4
-    dependencies:
-      '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      tslib: 2.9.1
-
   /@angular/build@22.3.2(@angular/compiler-cli@22.3.4)(@angular/compiler@22.3.4)(@angular/core@22.3.4)(@angular/localize@22.3.4)(@angular/platform-browser@22.3.4)(@angular/platform-server@22.3.4)(@angular/ssr@22.3.2)(postcss@8.5.35)(tslib@2.9.1)(typescript@6.0.3):
     resolution: {integrity: sha512-K23zzJaXbW9+4xNd/oax5D82yfELwOe/Wbz1vtZqqMugBveVoZ0oqVwsDjogL3BazNa8ULeKgCDBx83elcUdPg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
@@ -329,7 +317,7 @@ packages:
       '@angular/compiler-cli': 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@angular/localize': 22.3.4(@angular/compiler-cli@22.3.4)(@angular/compiler@22.3.4)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       '@angular/platform-server': 22.3.4(@angular/common@22.3.4)(@angular/compiler@22.3.4)(@angular/core@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
       '@angular/ssr': 22.3.2(@angular/common@22.3.4)(@angular/core@22.3.4)(@angular/platform-server@22.3.4)(@angular/router@22.3.4)
       '@babel/core': 8.1.0
@@ -395,7 +383,7 @@ packages:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@angular/forms': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       parse5: 8.1.1
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -493,7 +481,7 @@ packages:
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       '@standard-schema/spec': 1.1.0
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -528,12 +516,12 @@ packages:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@angular/forms': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)(@angular/platform-browser@22.3.4)(rxjs@7.8.2)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       rxjs: 7.8.2
       tslib: 2.9.1
     dev: false
 
-  /@angular/platform-browser@22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4):
+  /@angular/platform-browser@22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4):
     resolution: {integrity: sha512-TUjE3rK+EgT1CGTRGcRtoQuFoge/SSdqWFUa/eAje4HU7I5bap8GdSaHlDB5ja2TeB/AqcJ/o2+tofAQD588Tw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
@@ -544,7 +532,6 @@ packages:
       '@angular/animations':
         optional: true
     dependencies:
-      '@angular/animations': 22.3.4(@angular/core@22.3.4)
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       tslib: 2.9.1
@@ -562,7 +549,7 @@ packages:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/compiler': 22.3.4
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       rxjs: 7.8.2
       tslib: 2.9.1
       xhr2: 0.2.1
@@ -578,7 +565,7 @@ packages:
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       rxjs: 7.8.2
       tslib: 2.9.1
 
@@ -3708,7 +3695,7 @@ packages:
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4)(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 22.3.4(@angular/animations@22.3.4)(@angular/common@22.3.4)(@angular/core@22.3.4)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4)(@angular/core@22.3.4)
       marked: 18.4.2
       rxjs: 7.8.2
       tslib: 2.9.1

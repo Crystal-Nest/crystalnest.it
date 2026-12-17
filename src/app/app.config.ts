@@ -5,7 +5,6 @@ import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideClientHydration, withI18nSupport, withNoHttpTransferCache } from '@angular/platform-browser';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideDispatcher } from '@ngrx/signals/events';
 import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
@@ -33,7 +32,6 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
       }),
     ),
-    provideAnimationsAsync(),
     provideMarkdown({
       markedOptions: {
         provide: MARKED_OPTIONS,

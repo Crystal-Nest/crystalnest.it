@@ -39,7 +39,6 @@
     "eslint:fix": "pnpm lint --fix"
   },
   "dependencies": {
-    "@angular/animations": "^22.3.4",
     "@angular/cdk": "22.3.4",
     "@angular/common": "^22.3.4",
     "@angular/compiler": "^22.3.4",
