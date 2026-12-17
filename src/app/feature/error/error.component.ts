@@ -1,9 +1,6 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { Store } from '@ngrx/store';
-
-import { openIssue } from '~cn/core/redux/actions';
-import { State } from '~cn/core/redux/feature';
+import { CoreStore } from '~cn/core/store/core.store';
 import { ButtonComponent } from '~cn/shared/component/button/button/button.component';
 
 /**
@@ -21,7 +18,7 @@ import { ButtonComponent } from '~cn/shared/component/button/button/button.compo
   styleUrl: './error.component.scss',
 })
 export class ErrorComponent {
-  private readonly store$ = inject<Store<State>>(Store);
+  private readonly store = inject(CoreStore);
   private readonly router = inject(Router);
 
   /**
@@ -41,11 +38,9 @@ export class ErrorComponent {
    * @public
    */
   public openIssue() {
-    this.store$.dispatch(
-      openIssue({
-        title: '404 navigation error',
-        body: `\`\`\`json\n${JSON.stringify({ route: this.route }, null, 2)}\n\`\`\``,
-      }),
-    );
+    this.store.openIssue({
+      title: '404 navigation error',
+      body: `\`\`\`json\n${JSON.stringify({ route: this.route }, null, 2)}\n\`\`\``,
+    });
   }
 }

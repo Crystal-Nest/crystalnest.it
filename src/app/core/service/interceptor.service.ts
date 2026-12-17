@@ -1,53 +1,28 @@
-import { HttpEvent, HttpEventType, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Observable, catchError, filter, of, tap } from 'rxjs';
+import { HttpEventType, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { finalize, tap } from 'rxjs';
 
-import { decrementCallCounter, incrementCallCounter, saveError, saveLoadingType, saveProgress } from '../redux/actions';
-import { State } from '../redux/feature';
+import { CoreStore } from '../store/core.store';
 
-/**
- * HTTP interceptor.
- *
- * @export
- * @class Interceptor
- * @typedef {Interceptor}
- * @implements {HttpInterceptor}
- */
-@Injectable()
-export class Interceptor implements HttpInterceptor {
-  private readonly store$ = inject<Store<State>>(Store);
-
-  /**
-   * Intercepts any HTTP call and handles loading and errors.
-   *
-   * @public
-   * @param {HttpRequest<unknown>} request
-   * @param {HttpHandler} next
-   * @returns {Observable<HttpEvent<unknown>>}
-   */
-  public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    this.store$.dispatch(incrementCallCounter());
-    return next.handle(request).pipe(
-      tap<HttpEvent<unknown>>((event) => {
+export const trackHttpRequests: HttpInterceptorFn = (request, next) => {
+  const store = inject(CoreStore);
+  store.startOperation();
+  return next(request).pipe(
+    tap({
+      next: (event) => {
         switch (event.type) {
           case HttpEventType.Sent:
-            this.store$.dispatch(saveLoadingType({ loadingType: 'indeterminate' }));
+            store.setLoadingType({ loadingType: 'indeterminate' });
             break;
           case HttpEventType.UploadProgress:
           case HttpEventType.DownloadProgress:
-            this.store$.dispatch(saveLoadingType({ loadingType: event.total ? 'determinate' : 'indeterminate' }));
-            this.store$.dispatch(saveProgress({ progress: event.total ? (event.loaded / event.total) * 100 : -1 }));
+            store.setLoadingType({ loadingType: event.total ? 'determinate' : 'indeterminate' });
+            store.setProgress(event.total ? (event.loaded / event.total) * 100 : -1);
             break;
         }
-      }),
-      filter((event) => event.type === HttpEventType.Response),
-      tap<HttpEvent<unknown>>(() => this.store$.dispatch(decrementCallCounter())),
-      catchError((error) => {
-        this.store$.dispatch(decrementCallCounter());
-        this.store$.dispatch(saveError({ error }));
-        return of();
-      }),
-    );
-  }
-}
+      },
+      error: (error: unknown) => store.reportError(error),
+    }),
+    finalize(store.finishOperation),
+  );
+};

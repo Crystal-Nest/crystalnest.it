@@ -1,8 +1,8 @@
 <div class="content">
   <mat-icon fontIcon="error" />
   <div class="text">
-    <span class="title" matSnackBarLabel>Network error</span>
-    <span class="message" matSnackBarLabel>{{ data.status }} - {{ data.error.message || data.statusText }}</span>
+    <span class="title" matSnackBarLabel>{{ data.title }}</span>
+    <span class="message" matSnackBarLabel>{{ data.message }}</span>
   </div>
   <button class="close" mat-button matSnackBarAction (click)="snackBarRef.dismiss()"><mat-icon fontIcon="close" /></button>
 </div>

@@ -1,11 +1,9 @@
-import {Store} from '@ngrx/store';
 import {JSZipObject} from '@progress/jszip-esm';
 
 import {TemplateProcessor} from './template-processor.class';
 import {Change} from '../model/change.type';
 import {Platform} from '../model/platform.type';
 import {SkeletonForm} from '../model/skeleton-form.interface';
-import {State} from '../redux/feature';
 
 import {ModLoader} from '~cn/core/model/mod-loader.type';
 
@@ -30,12 +28,12 @@ export abstract class TemplateProcessorLegacy extends TemplateProcessor {
 
   /**
    * @constructor
-   * @param {Store<State>} store$ progress dispatcher.
+   * @param {(progress: number) => void} reportProgress receives completion percentages.
    * @param {string} licenseText selected license text.
    * @param {SkeletonForm} form project settings.
    */
-  public constructor(store$: Store<State>, licenseText: string, form: SkeletonForm) {
-    super(store$, licenseText, form);
+  public constructor(reportProgress: (progress: number) => void, licenseText: string, form: SkeletonForm) {
+    super(reportProgress, licenseText, form);
     this.noConfig = !form.includeConfig;
     this.fcapChange = [/.*f(orge-)?c(onfig-)?a(pi-)?p(ort)?.*\n/g, '', this.noConfig];
     this.loaderChanges = this.loadersChanges(this.excludedLoaders);

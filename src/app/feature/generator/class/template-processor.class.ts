@@ -1,4 +1,3 @@
-import {Store} from '@ngrx/store';
 import JSZip, {JSZipObject} from '@progress/jszip-esm';
 
 import {Change} from '../model/change.type';
@@ -6,10 +5,8 @@ import {License} from '../model/license.type';
 import {Platform} from '../model/platform.type';
 import {SkeletonForm} from '../model/skeleton-form.interface';
 import {LICENSES, TEMPLATE_BANNER_LINK, TEMPLATE_GROUP, TEMPLATE_GROUP_PATH, TEMPLATE_LOADERS, TEMPLATE_MOD_ID, TEMPLATE_MOD_ID_KEBAB, TEMPLATE_MOD_TITLE, TEMPLATE_PLATFORMS, TEMPLATE_SUPPORT_SECTION} from '../model/template.const';
-import {State} from '../redux/feature';
 
 import {ModLoader} from '~cn/core/model/mod-loader.type';
-import {incrementProgress, saveLoadingType, saveProgress} from '~cn/core/redux/actions';
 
 /**
  * Radix used by Java-properties Unicode escape digits.
@@ -112,11 +109,11 @@ export abstract class TemplateProcessor {
 
   /**
    * @constructor
-   * @param {Store<State>} store$ progress dispatcher.
+   * @param {(progress: number) => void} reportProgress receives completion percentages.
    * @param {string} licenseText selected license text.
    * @param {SkeletonForm} form project settings.
    */
-  public constructor(private readonly store$: Store<State>, private readonly licenseText: string, protected readonly form: SkeletonForm) {
+  public constructor(private readonly reportProgress: (progress: number) => void, private readonly licenseText: string, protected readonly form: SkeletonForm) {
     this.authors = form.authors;
     this.description = form.description;
     this.githubUser = form.githubUser;
@@ -143,17 +140,14 @@ export abstract class TemplateProcessor {
    * @returns {JSZip} generated archive with asynchronous entry contents.
    */
   public processTemplate(template: JSZip): JSZip {
-    const paths = Object.keys(template.files);
-    const increment = 100 / paths.length;
+    const entryCount = Object.keys(template.files).length;
+    let processed = 0;
     template.forEach((path, entry) => {
       if (this.includeFile(path)) {
         this.processEntry(path, entry);
       }
-      this.store$.dispatch(incrementProgress({increment}));
+      this.reportProgress((++processed / entryCount) * 100);
     });
-    this.store$.dispatch(saveProgress({progress: 100}));
-    this.store$.dispatch(saveLoadingType({loadingType: 'indeterminate',
-      force: true}));
     for (const directory of this.zip.filter((_path, entry) => entry.dir).map(entry => entry.name).sort((a, b) => b.length - a.length)) {
       if (!this.zip.filter((path, entry) => !entry.dir && path.startsWith(directory)).length) {
         this.zip.remove(directory);

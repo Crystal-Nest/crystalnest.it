@@ -4,7 +4,7 @@
   <span>The default license is <a href="https://github.com/Crystal-Nest/.github/blob/main/LICENSE" target="_blank">CNCLv1</a>, Crystal Nest's custom (and suggested) license designed to enable open-source mod development while retaining full rights to monetization.</span>
   <span class="eop">There are a couple of other licenses available, but you are free to use any license that better suits your needs.</span>
   <span class="eop">Check the toggle below <strong>only</strong> if you are a Crystal Nest member, otherwise fill in the <strong>Ownership</strong> step.</span>
-  <cn-generator-form [formData]="form$ | async" [versions]="versions$ | async" (onSubmit)="buildSkeleton($event)" />
+  <cn-generator-form [formData]="store.form()" [versions]="store.minecraftVersions()" (onSubmit)="store.generate($event)" />
   <span class="cn-no-form-message"><strong>Increase the window size or go to a larger device to use the mod generator!</strong></span>
 </cn-section>
 <cn-section fragment="assumptions" route="generator" title="Assumptions">

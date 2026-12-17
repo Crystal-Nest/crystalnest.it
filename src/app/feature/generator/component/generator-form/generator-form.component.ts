@@ -141,9 +141,13 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
   public override ngOnChanges(changes: SimpleChanges<GeneratorFormComponent>): void {
     super.ngOnChanges(changes);
     if (changes.versions) {
-      const [version] = Object.keys(changes.versions.currentValue) as MinecraftVersion[];
-      if (version) {
-        this.form.controls.minecraftVersion.setValue(version);
+      const versions = changes.versions.currentValue;
+      const control = this.form.controls.minecraftVersion;
+      if (!Object.hasOwn(versions, control.value)) {
+        const [version] = Object.keys(versions) as MinecraftVersion[];
+        if (version) {
+          control.setValue(version);
+        }
       }
     }
   }

@@ -1,20 +1,17 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
-import { HTTP_INTERCEPTORS, provideHttpClient, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
 import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
-import { provideEffects } from '@ngrx/effects';
-import { provideState, provideStore } from '@ngrx/store';
+import { provideDispatcher } from '@ngrx/signals/events';
 import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
 
 import { ROOT_ROUTES } from './app.routes';
-import { CoreEffects } from './core/redux/effects';
-import { coreFeature } from './core/redux/feature';
-import { Interceptor } from './core/service/interceptor.service';
+import { trackHttpRequests } from './core/service/interceptor.service';
 import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/scroll-to-top-options.const';
 
 /**
@@ -24,10 +21,8 @@ import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/sc
  */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(withXhr()),
-    provideStore(),
-    provideState(coreFeature),
-    provideEffects(CoreEffects),
+    provideHttpClient(withXhr(), withInterceptors([trackHttpRequests])),
+    provideDispatcher(),
     provideRouter(
       ROOT_ROUTES,
       withInMemoryScrolling({
@@ -78,11 +73,6 @@ export const appConfig: ApplicationConfig = {
         minPageHeight: 2048,
         minScrollHeight: 384,
       },
-    },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: Interceptor,
-      multi: true,
     },
     {
       provide: LocationStrategy,

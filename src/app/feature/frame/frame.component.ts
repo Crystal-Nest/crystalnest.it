@@ -1,10 +1,9 @@
-import { AsyncPipe } from '@angular/common';
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
-import { Store } from '@ngrx/store';
-import { filter } from 'rxjs';
+import { Events } from '@ngrx/signals/events';
+import { filter, switchMap, tap } from 'rxjs';
 
 import { FooterComponent } from './component/footer/footer.component';
 import { HeaderComponent } from './component/header/header.component';
@@ -12,8 +11,7 @@ import { LoaderComponent } from './component/loader/loader.component';
 
 import { SubscriberComponent } from '~cn/core/abstract/subscriber.component';
 import { ROUTE, isValidRoute } from '~cn/core/model/route.enum';
-import { openIssue } from '~cn/core/redux/actions';
-import { State, coreFeature } from '~cn/core/redux/feature';
+import { CoreStore, coreEvents } from '~cn/core/store/core.store';
 import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.component';
 
 /**
@@ -25,52 +23,16 @@ import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.comp
  */
 @Component({
   selector: 'cn-frame',
-  imports: [AsyncPipe, LoaderComponent, HeaderComponent, FooterComponent],
+  imports: [LoaderComponent, HeaderComponent, FooterComponent],
   templateUrl: './frame.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './frame.component.scss',
 })
 export class FrameComponent extends SubscriberComponent {
-  private readonly store$ = inject<Store<State>>(Store);
+  protected readonly store = inject(CoreStore);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
   private readonly snackBar = inject(MatSnackBar);
-
-  /**
-   * Whether the website is loading.
-   *
-   * @public
-   * @readonly
-   * @type {Observable<boolean>}
-   */
-  public readonly loading$ = this.store$.select(coreFeature.selectLoading);
-
-  /**
-   * Which kind of loading is being performed.
-   *
-   * @public
-   * @readonly
-   * @type {Observable<ProgressBarMode>}
-   */
-  public readonly loadingType$ = this.store$.select(coreFeature.selectLoadingType);
-
-  /**
-   * Loading progress.
-   *
-   * @public
-   * @readonly
-   * @type {Observable<number>}
-   */
-  public readonly progress$ = this.store$.select(coreFeature.selectProgress);
-
-  /**
-   * Latest HTTP error.
-   *
-   * @private
-   * @readonly
-   * @type {Observable<HttpErrorResponse | null>}
-   */
-  private readonly error$ = this.store$.select(coreFeature.selectError);
 
   /**
    * Active route.
@@ -86,26 +48,21 @@ export class FrameComponent extends SubscriberComponent {
    */
   public constructor() {
     super();
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => this.setTitle((event as NavigationEnd).urlAfterRedirects.slice(1).split('#')[0]!));
-    this.error$
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), this.takeUntil()).subscribe((event) => this.setTitle(event.urlAfterRedirects.slice(1).split('#')[0]!));
+    inject(Events)
+      .on(coreEvents.errorReported)
       .pipe(
-        filter((error) => !!error),
+        switchMap(({ payload }) =>
+          this.snackBar.openFromComponent(SnackBarComponent, { data: payload }).onAction().pipe(
+            tap(() => this.store.openIssue({
+              title: payload.issueTitle,
+              body: `\`\`\`json\n${JSON.stringify(payload.details, null, 2)}\n\`\`\``,
+            })),
+          ),
+        ),
         this.takeUntil(),
       )
-      .subscribe((error) =>
-        this.snackBar
-          .openFromComponent(SnackBarComponent, { data: error })
-          .onAction()
-          .pipe(this.takeUntil())
-          .subscribe(() =>
-            this.store$.dispatch(
-              openIssue({
-                title: `${error!.status} HTTP error`,
-                body: `\`\`\`json\n${JSON.stringify(error, null, 2)}\n\`\`\``,
-              }),
-            ),
-          ),
-      );
+      .subscribe();
   }
 
   /**

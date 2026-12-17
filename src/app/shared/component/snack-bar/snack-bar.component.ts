@@ -1,8 +1,9 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MAT_SNACK_BAR_DATA, MatSnackBarModule, MatSnackBarRef } from '@angular/material/snack-bar';
+
+import type { AppError } from '~cn/core/store/core.store';
 
 /**
  * Crystal Nest snackbar component.
@@ -19,7 +20,7 @@ import { MAT_SNACK_BAR_DATA, MatSnackBarModule, MatSnackBarRef } from '@angular/
   styleUrl: './snack-bar.component.scss',
 })
 export class SnackBarComponent {
-  public readonly data = inject<HttpErrorResponse>(MAT_SNACK_BAR_DATA);
+  public readonly data = inject<AppError>(MAT_SNACK_BAR_DATA);
 
   /**
    * Snack Bar reference.

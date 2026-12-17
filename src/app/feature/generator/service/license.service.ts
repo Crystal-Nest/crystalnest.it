@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
+import { Observable, of, tap } from 'rxjs';
 
 import { License } from '../model/license.type';
-import { LICENSES } from '../model/template.const';
 
 import { Service } from '~cn/core/service/service.service';
 
 /**
- * Handles HTTP calls regarding the mod template.
+ * Loads and caches license text for generated archives.
  *
  * @export
  * @class LicenseService
@@ -15,38 +15,12 @@ import { Service } from '~cn/core/service/service.service';
  */
 @Injectable()
 export class LicenseService extends Service {
-  private readonly licenses: Record<License, string> = { ...LICENSES };
+  private readonly licenses = new Map<License, string>();
 
-  /**
-   * @constructor
-   * @public
-   */
-  public constructor() {
-    super();
-    this.preload();
-  }
-
-  /**
-   * Returns the full text of the specified license.
-   *
-   * @public
-   * @param {License} id
-   * @returns {string}
-   */
-  public getLicense(id: License): string {
-    return this.licenses[id];
-  }
-
-  /**
-   * Preloads all available licenses.
-   *
-   * @private
-   */
-  private preload(): void {
-    for (const license in this.licenses) {
-      if (this.licenses.hasOwnProperty(license)) {
-        this.get(`assets/licenses/LICENSE-${license}`, { responseType: 'text' }).subscribe((text) => (this.licenses[license as License] = text));
-      }
-    }
+  public getLicense(id: License): Observable<string> {
+    const cached = this.licenses.get(id);
+    return cached === undefined
+      ? this.get(`assets/licenses/LICENSE-${id}`, { responseType: 'text' }).pipe(tap((text) => this.licenses.set(id, text)))
+      : of(cached);
   }
 }
