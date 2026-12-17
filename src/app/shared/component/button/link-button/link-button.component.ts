@@ -17,6 +17,7 @@ import { RouterModule } from '@angular/router';
 })
 export class LinkButtonComponent {
   public readonly link = input.required<string>();
+  public readonly fragment = input<string>();
 
   /** Optional image; either {@link icon} or {@link text} must be set. */
   public readonly icon = input('');

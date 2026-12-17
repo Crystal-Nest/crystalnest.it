@@ -8,7 +8,8 @@ export enum ROUTE {
   HOME = '',
   GENERATOR = 'generator',
   VERSIONING = 'versioning',
-  MODS = 'mods'
+  MODS = 'mods',
+  WIKI = 'wiki',
 }
 
 /**

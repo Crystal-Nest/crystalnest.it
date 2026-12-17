@@ -1,0 +1,193 @@
+[
+  {
+    "id": "cobweb",
+    "title": "Cobweb",
+    "editions": [
+      {
+        "id": "2.2.0",
+        "title": "2.2.0",
+        "source": "eae2d82b45bf1502d2c3ee7b9242dc180c2f8993",
+        "pages": [
+          "home",
+          "getting-started",
+          "registration",
+          "resource-packs",
+          "utilities"
+        ]
+      },
+      {
+        "id": "2.2.0-mc26.4",
+        "title": "2.2.0 (Minecraft 26.4)",
+        "source": "32284999ef2de0699e2abc177e803cf5865b8279",
+        "pages": [
+          "home",
+          "getting-started",
+          "registration",
+          "resource-packs",
+          "utilities"
+        ]
+      },
+      {
+        "id": "2.1.0",
+        "title": "2.1.0",
+        "archived": true,
+        "source": "ce7126e77046f39b249e3cd39fce80e20c2dee99",
+        "pages": [
+          "home",
+          "getting-started",
+          "registration",
+          "resource-packs",
+          "utilities"
+        ]
+      },
+      {
+        "id": "1.3.0",
+        "title": "1.3.0",
+        "archived": true,
+        "source": "eb1fff89b5be055c7638e5d061c3551d3c6e05a5",
+        "pages": [
+          "home",
+          "getting-started",
+          "common-api",
+          "fabric-api",
+          "neoforge-api",
+          "forge-api"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fancy-entity-renderer",
+    "title": "Fancy Entity Renderer",
+    "editions": [
+      {
+        "id": "0.2.0",
+        "title": "0.2.0",
+        "source": "f4611ca8b310e8258fa18c87b1d4763d74d43536",
+        "pages": [
+          "home",
+          "getting-started"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harvest-with-ease",
+    "title": "Harvest with Ease",
+    "editions": [
+      {
+        "id": "9.4.0",
+        "title": "9.4.0",
+        "source": "e4bbc416c07f64e0b3f41d4bae4a8f0eb369bf78",
+        "pages": [
+          "home",
+          "getting-started",
+          "end-user-configuration",
+          "common-api",
+          "fabric-events",
+          "neoforge-events"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leathered-boots",
+    "title": "Leathered Boots",
+    "editions": [
+      {
+        "id": "6.0.2",
+        "title": "6.0.2",
+        "source": "2b04d076bdd1e5afd56dfaf06a7c73e05fbff65d",
+        "pages": [
+          "home",
+          "getting-started",
+          "api-usage",
+          "client-resources",
+          "server-resources",
+          "detail-armor-bar-compatibility"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prometheus",
+    "title": "Prometheus",
+    "editions": [
+      {
+        "id": "1.2.5",
+        "title": "1.2.5",
+        "source": "cb2c3fb452730b0138bfd338a7eb2ae61ac5a1c2",
+        "pages": [
+          "home",
+          "getting-started",
+          "fire",
+          "fire-registration",
+          "fire-components",
+          "client-resources",
+          "server-resources",
+          "data-driven-fires",
+          "using-the-api"
+        ]
+      },
+      {
+        "id": "1.2.0",
+        "title": "1.2.0",
+        "archived": true,
+        "source": "0ec25f1d0c566f8a756eab0abb296a7f41ca9f32",
+        "pages": [
+          "home",
+          "getting-started",
+          "fire",
+          "fire-registration",
+          "fire-components",
+          "client-resources",
+          "server-resources",
+          "data-driven-fires",
+          "using-the-api"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "server-sided-portals",
+    "title": "Server Sided Portals",
+    "editions": [
+      {
+        "id": "2.2.0",
+        "title": "2.2.0",
+        "source": "632110567f84475108282fab6d2f967a71e0324b",
+        "pages": [
+          "home",
+          "getting-started",
+          "datapack-usage",
+          "working-examples",
+          "api-usage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soul-fire-d",
+    "title": "Soul Fire'd",
+    "editions": [
+      {
+        "id": "pre-6.0.0",
+        "title": "< 6.0.0",
+        "archived": true,
+        "source": "7fdb7adf0e0d0ec3e5555f7cfe096bc7bd049613",
+        "pages": [
+          "home",
+          "getting-started",
+          "porting-to-prometheus",
+          "fire",
+          "fire-registration",
+          "fire-components",
+          "client-resources",
+          "server-resources",
+          "data-driven-fires",
+          "using-the-api"
+        ]
+      }
+    ]
+  }
+]

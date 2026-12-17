@@ -24,7 +24,7 @@ export class TemplateService extends Service {
    */
   public getMinecraftVersions() {
     return this.get<Branch[]>(
-      'https://api.github.com/repos/crystal-nest/cobweb-mod-template/branches',
+      'https://api.github.com/repos/crystal-nest/cobweb-mod-template/branches?per_page=100',
       {headers: {'X-GitHub-Api-Version': '2022-11-28'} }
     );
   }

@@ -3,39 +3,36 @@
     <cn-stepper [orientation]="orientation" [steps]="steps">
       <ng-template step>
         <div class="cn-grid">
-          <cn-select formControlName="minecraftVersion" hint="Target Minecraft version" label="Minecraft version" [ngClass]="getCellSpan(orientation, supportsConfiguration ? 6 : 12)" [options]="versions()" />
-          @if (supportsConfiguration) {
-            <cn-checkbox formControlName="includeConfig" label="Include configuration" [ngClass]="getCellSpan(orientation, 6) + ' ' + orientation" />
-          }
-          <cn-select formControlName="loaders" hint="Mod loaders to support" label="Loaders" [multiple]="true" [ngClass]="getCellSpan(orientation, 6)" [options]="loaders" />
-          <cn-select formControlName="platforms" hint="Platforms to publish on" label="Platforms" [multiple]="true" [ngClass]="getCellSpan(orientation, 6)" [options]="platforms" />
+          <cn-select formControlName="minecraftVersion" i18n-hint hint="Target Minecraft version" i18n-label label="Minecraft version" [ngClass]="getCellSpan(orientation, 12)" [options]="versions()" />
+          <cn-select formControlName="loaders" i18n-hint hint="Mod loaders to support" i18n-label label="Loaders" [multiple]="true" [ngClass]="getCellSpan(orientation, 6)" [options]="loaders" />
+          <cn-select formControlName="platforms" i18n-hint hint="Platforms to publish on" i18n-label label="Platforms" [multiple]="true" [ngClass]="getCellSpan(orientation, 6)" [options]="platforms" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-grid">
-          <cn-input formControlName="modTitle" hint="Mod name" label="Mod title" [ngClass]="getCellSpan(orientation, 6)" />
-          <cn-checkbox formControlName="autogenModId" label="Autogenerate IDs" [ngClass]="getCellSpan(orientation, 6) + ' ' + orientation" />
-          <cn-input formControlName="modId" hint="Mod unique identifier" label="Mod ID" regex="^[a-z0-9_]+$" [ngClass]="getCellSpan(orientation, 6)" />
-          <cn-input formControlName="modIdKebab" hint="Mod ID for URLs and packages" label="Mod ID kebab-case" regex="^[a-z0-9-]+$" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-input formControlName="modTitle" i18n-hint hint="Mod name" i18n-label label="Mod title" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-checkbox formControlName="autogenModId" i18n-label label="Autogenerate IDs" [ngClass]="getCellSpan(orientation, 6) + ' ' + orientation" />
+          <cn-input formControlName="modId" i18n-hint hint="Mod unique identifier" i18n-label label="Mod ID" regex="^[a-z0-9_]+$" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-input formControlName="modIdKebab" i18n-hint hint="Mod ID for URLs and packages" i18n-label label="Mod ID kebab-case" regex="^[a-z0-9-]+$" [ngClass]="getCellSpan(orientation, 6)" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-grid" [class.short-step]="orientation === 'horizontal'">
-          <cn-textarea class="cn-cell-12" formControlName="description" hint="Allows for multiline text" label="Mod description" />
+          <cn-textarea class="cn-cell-12" formControlName="description" i18n-hint hint="Allows for multiline text" i18n-label label="Mod description" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-grid" [class.short-step]="orientation === 'horizontal'">
-          <cn-input formControlName="group" hint="Java group" label="Java group" [ngClass]="getCellSpan(orientation, 6)" />
-          <cn-input formControlName="authors" hint="List of authors" label="Mod authors" [ngClass]="getCellSpan(orientation, 6)" />
-          <cn-input formControlName="githubUser" hint="GitHub name" label="GitHub owner" [ngClass]="getCellSpan(orientation, 6)" />
-          <cn-select formControlName="license" hint="Project's license" label="License" [ngClass]="getCellSpan(orientation, 6)" [options]="licenses" />
+          <cn-input formControlName="group" i18n-hint hint="Java group" i18n-label label="Java group" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-input formControlName="authors" i18n-hint hint="List of authors" i18n-label label="Mod authors" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-input formControlName="githubUser" i18n-hint hint="GitHub name" i18n-label label="GitHub owner" [ngClass]="getCellSpan(orientation, 6)" />
+          <cn-select formControlName="license" i18n-hint hint="Project's license" i18n-label label="License" [ngClass]="getCellSpan(orientation, 6)" [options]="licenses" />
         </div>
       </ng-template>
     </cn-stepper>
   }
   <div class="cn-grid form-footer">
-    <cn-toggle class="cn-cell-8" formControlName="crystalNestMod" label="I'm a Crystal Nest member" />
-    <cn-button class="cn-cell-4 align-self-end" icon="download" label="Download" [isDisabled]="!validity" (click)="emitSubmit()" />
+    <cn-toggle class="cn-cell-8" formControlName="crystalNestMod" i18n-label label="I'm a Crystal Nest member" />
+    <cn-button class="cn-cell-4 align-self-end" icon="download" i18n-label label="Download" [isDisabled]="!validity" (click)="emitSubmit()" />
   </div>
 </form>

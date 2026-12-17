@@ -1,14 +1,7 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import {License} from './license.type';
 import {Platform} from './platform.type';
 import {ModLoader} from '../../../core/model/mod-loader.type';
 
-/**
- * First Minecraft minor version (indicating a major version in the old format) supporting NeoForge.
- *
- * @type {20}
- */
-export const NEOFORGE_TEMPLATE_MINOR = 20;
 /**
  * First Minecraft major version using the configuration-free template family.
  *
@@ -74,7 +67,7 @@ export const TEMPLATE_SUPPORT_SECTION = /^##[^\n]*\*\*Support (?:us|the Nest)\*\
  *
  * @type {Lowercase<ModLoader>[]}
  */
-export const TEMPLATE_LOADERS: Lowercase<ModLoader>[] = ['fabric', 'forge', 'neoforge'];
+export const TEMPLATE_LOADERS: Lowercase<ModLoader>[] = ['fabric', 'neoforge'];
 /**
  * Template supported publishing platforms.
  *

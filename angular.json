@@ -13,17 +13,21 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": { "code": "en", "subPath": "" },
+        "locales": { "it": "src/locale/messages.it.json" }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": {
-              "base": "docs",
-              "browser": ""
-            },
+            "outputPath": "dist/crystalnest",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "server": "src/main.server.ts",
+            "outputMode": "static",
+            "define": { "CN_ENABLE_LANGUAGE_SWITCH": "false" },
+            "polyfills": ["zone.js", "@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets", "src/CNAME"],
@@ -37,6 +41,9 @@
           },
           "configurations": {
             "production": {
+              "localize": true,
+              "define": { "CN_ENABLE_LANGUAGE_SWITCH": "true" },
+              "i18nMissingTranslation": "error",
               "budgets": [
                 {
                   "type": "initial",
@@ -53,13 +60,13 @@
             },
             "development": {
               "optimization": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "prerender": false,
+              "ssr": false,
+              "server": false
             },
-            "testing": {
-              "aot": false,
-              "optimization": false,
-              "assets": ["src/favicon.ico", "src/assets"],
-              "polyfills": ["zone.js", "zone.js/testing"]
+            "italian": {
+              "localize": ["it"]
             }
           },
           "defaultConfiguration": "production"
@@ -72,24 +79,22 @@
             },
             "development": {
               "buildTarget": "crystalnest:build:development"
+            },
+            "italian": {
+              "buildTarget": "crystalnest:build:development,italian"
             }
           },
           "options": {
-            "proxyConfig": "src/proxy.conf.json"
+            "proxyConfig": "src/proxy.conf.json",
+            "define": { "CN_ENABLE_LANGUAGE_SWITCH": "false" }
           },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n",
           "options": {
-            "buildTarget": "crystalnest:build"
-          }
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "buildTarget": ":build:testing",
-            "runner": "vitest"
+            "buildTarget": "crystalnest:build:development",
+            "format": "json"
           }
         }
       }

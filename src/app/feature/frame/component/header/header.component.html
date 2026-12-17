@@ -5,17 +5,27 @@
         <cn-link-button icon="/assets/images/home-round.png" link="" text="Crystal Nest" [disabled]="true" [matMenuTriggerFor]="menu" (menuClosed)="onMenuClose()" (menuOpened)="onMenuOpen()" />
         <cn-link-button icon="/assets/images/home-round.png" link="" text="Crystal Nest" />
       </li>
-      <li [class.active]="activeRoute() === 'generator'"><cn-link-button link="/generator" text="Mod generator" /></li>
-      <li [class.active]="activeRoute() === 'versioning'"><cn-link-button link="/versioning" text="Mod versioning" /></li>
-      <li [class.active]="activeRoute() === 'mods'"><cn-link-button link="/mods" text="Browse mods" /></li>
+      <li [class.active]="activeRoute() === 'generator'"><cn-link-button link="/generator" i18n-text text="Mod generator" /></li>
+      <li [class.active]="activeRoute() === 'versioning'"><cn-link-button link="/versioning" i18n-text text="Mod versioning" /></li>
+      <li [class.active]="activeRoute() === 'mods'"><cn-link-button link="/mods" i18n-text text="Browse mods" /></li>
+      <li [class.active]="activeRoute() === 'wiki'"><cn-link-button link="/wiki" i18n-text text="Mod wikis" /></li>
+      @if (showLanguageSwitch) {
+        <li class="language">
+          <a [href]="alternatePath()" [hreflang]="alternateLanguage" [lang]="alternateLanguage">{{ alternateLanguage === 'it' ? 'Italiano' : 'English' }}</a>
+        </li>
+      }
       <li class="menu">
         <mat-icon [fontIcon]="menuOpen() ? 'expand_less' : 'expand_more'" [matMenuTriggerFor]="menu" (menuClosed)="onMenuClose()" (menuOpened)="onMenuOpen()" />
         <mat-menu #menu="matMenu" class="cn-nav-menu">
           <div class="menu-content">
-            <cn-link-button link="" text="Home" />
-            <cn-link-button link="/generator" text="Mod generator" />
-            <cn-link-button link="/versioning" text="Mod versioning" />
-            <cn-link-button link="/mods" text="Browse mods" />
+            <cn-link-button link="" i18n-text text="Home" />
+            <cn-link-button link="/generator" i18n-text text="Mod generator" />
+            <cn-link-button link="/versioning" i18n-text text="Mod versioning" />
+            <cn-link-button link="/mods" i18n-text text="Browse mods" />
+            <cn-link-button link="/wiki" i18n-text text="Mod wikis" />
+            @if (showLanguageSwitch) {
+              <a [href]="alternatePath()" [hreflang]="alternateLanguage" [lang]="alternateLanguage">{{ alternateLanguage === 'it' ? 'Italiano' : 'English' }}</a>
+            }
           </div>
         </mat-menu>
       </li>

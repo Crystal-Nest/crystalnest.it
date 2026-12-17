@@ -7,6 +7,7 @@ import { LabelComponent } from '../text/label/label.component';
 
 import { formatLoader } from '~cn/core/model/mod-loader.type';
 import { Mod } from '~cn/feature/mods/model/mod.interface';
+import { projectWiki } from '~cn/feature/wiki/wiki-catalog';
 
 /**
  * Card component.
@@ -28,20 +29,21 @@ export class CardComponent {
 
   protected readonly details = computed(() => {
     const { name, client, server, modrinthId, loaders } = this.mod();
-    const side = [client && 'Client', server && 'Server'].filter(Boolean).join(' & ');
+    const sideIcon = [client && 'client', server && 'server'].filter(Boolean).join('-');
+    const side = [client && $localize`:@@client:Client`, server && $localize`:@@server:Server`].filter(Boolean).join(' & ');
     const assets = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${name}`;
     const github = `https://github.com/crystal-nest/${name}`;
     return {
       side,
-      sideIcon: side.replace(' & ', '-').toLowerCase(),
+      sideIcon,
       loaders: loaders.map(formatLoader),
       picture: `${assets}/${name}.png`,
       preview: `${assets}/social-preview.png`,
       github,
       modrinth: `https://modrinth.com/mod/${modrinthId}`,
       curseforge: `https://www.curseforge.com/minecraft/mc-mods/${name}`,
-      wiki: `${github}/wiki`,
-      api: `${github}/wiki/Getting-started#add-as-a-dependency`,
+      wiki: projectWiki(name) ?? `${github}/wiki`,
+      api: projectWiki(name, 'getting-started') ?? `${github}/wiki/Getting-started`,
       template: `https://github.com/new?template_name=${name}&template_owner=Crystal-Nest`,
     };
   });

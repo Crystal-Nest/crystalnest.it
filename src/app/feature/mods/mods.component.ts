@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, afterNextRender, inject } from '@angular/core';
 
 import { ModsFormComponent } from './component/mods-form/mods-form.component';
 import { ModsStore } from './store/mods.store';
@@ -28,6 +28,6 @@ export class ModsComponent {
    * @public
    */
   public constructor() {
-    this.store.load();
+    afterNextRender(() => this.store.load());
   }
 }

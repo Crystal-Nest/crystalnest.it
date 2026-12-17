@@ -11,12 +11,12 @@
     <markdown class="description" [class.scrollable-bottom]="scrollableBottom()" [class.scrollable-top]="scrollableTop()" [data]="item.description" (ready)="updateScrollState()" (scroll)="updateScrollState()" />
     <div class="cn-grid-tiny details">
       <cn-label class="cn-cell-12" label="Minecraft" [value]="item.versions" />
-      <cn-label class="cn-cell-12" label="Loader" [icons]="item.loaders" [value]="info.loaders" />
-      <cn-label class="cn-cell-12" label="Side" [icons]="info.sideIcon" [value]="info.side" />
+      <cn-label class="cn-cell-12" i18n-label label="Loader" [icons]="item.loaders" [value]="info.loaders" />
+      <cn-label class="cn-cell-12" i18n-label label="Side" [icons]="info.sideIcon" [value]="info.side" />
       <div class="cn-cell-12 releases">
-        <cn-label label="Release" [value]="item.stable" />
+        <cn-label i18n-label label="Release" [value]="item.stable" />
         @if (item.stable !== item.latest) {
-          <cn-label label="Prerelease" [value]="item.latest" />
+          <cn-label i18n-label label="Prerelease" [value]="item.latest" />
         }
       </div>
     </div>
@@ -27,7 +27,7 @@
         <li><cn-link-button icon="/assets/images/template.png" [link]="info.template" /></li>
       }
       @if (item.isApi) {
-        <li><cn-link-button icon="/assets/images/api.png" [link]="info.api" /></li>
+        <li><cn-link-button icon="/assets/images/api.png" [link]="info.api" fragment="add-as-a-dependency" /></li>
       }
       @if (item.hasWiki) {
         <li><cn-link-button icon="/assets/images/wiki.png" [link]="info.wiki" /></li>

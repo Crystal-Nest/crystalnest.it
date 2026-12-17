@@ -24,7 +24,7 @@
         list-style: none;
 
         &.navigation {
-          gap: min(1rem, 4%);
+          gap: min(0.75rem, 2%);
 
           > li {
             transition-duration: 0.2s;
@@ -35,7 +35,7 @@
             &:first-child {
               height: 3rem;
               font-size: 2rem;
-              margin-right: 2rem;
+              margin-right: 0.75rem;
 
               > :first-child {
                 display: none;
@@ -109,7 +109,7 @@
           }
         }
 
-        @media (max-width: variables.$desktop-tiny) {
+        @media (max-width: variables.$desktop-small) {
           &.navigation > li {
             &:not(:first-child) {
               display: none;

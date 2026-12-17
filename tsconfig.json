@@ -21,6 +21,7 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
+    "types": ["@angular/localize"],
     "moduleResolution": "bundler",
     "target": "ES2022",
     "module": "ES2022",

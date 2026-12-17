@@ -129,7 +129,6 @@ export abstract class TemplateProcessor {
     this.modTitleChange = [TEMPLATE_MOD_TITLE, form.modTitle.trim()];
     this.groupChange = [new RegExp(`${TEMPLATE_GROUP.replaceAll('.', '\\.')}(?=\\.${TEMPLATE_MOD_ID}\\b)`, 'g'), form.group, this.othersMod];
     this.groupPathChange = [`${TEMPLATE_GROUP_PATH}/${TEMPLATE_MOD_ID}`, `${form.group.replaceAll('.', '/')}/${TEMPLATE_MOD_ID}`, this.othersMod];
-    // eslint-disable-next-line no-template-curly-in-string
     this.licenseChange = ['https://spdx.org/licenses/${license}.html', 'https://github.com/Crystal-Nest/.github/blob/main/LICENSE', this.licenseId === 'CNCLv1'];
   }
 
@@ -277,7 +276,6 @@ export abstract class TemplateProcessor {
    * @returns {string} homepage containing Gradle expansion placeholders.
    */
   protected homepage(): string {
-    // eslint-disable-next-line no-template-curly-in-string
     const slug = '${mod_id_kebab}';
     if (this.platforms.includes('modrinth')) {
       return `https://modrinth.com/mod/${slug}`;

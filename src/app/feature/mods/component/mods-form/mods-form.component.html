@@ -1,20 +1,20 @@
 <form [formGroup]="form">
   <div [class.no-space]="!form.controls.advanced.value">
-    <cn-input formControlName="query" label="Search" />
-    <cn-toggle formControlName="advanced" label="More" />
+    <cn-input formControlName="query" i18n-label label="Search" />
+    <cn-toggle formControlName="advanced" i18n-label label="More" />
   </div>
   @if (form.controls.advanced.value) {
     <div>
-      <cn-select formControlName="versions" label="Minecraft versions" [multiple]="true" [options]="minecraftVersions()" />
-      <cn-select formControlName="loaders" label="Mod loaders" [multiple]="true" [options]="loaders" />
+      <cn-select formControlName="versions" i18n-label label="Minecraft versions" [multiple]="true" [options]="minecraftVersions()" />
+      <cn-select formControlName="loaders" i18n-label label="Mod loaders" [multiple]="true" [options]="loaders" />
     </div>
     <div class="checks no-space">
-      <cn-checkbox formControlName="client" label="Client-side" [tristate]="true" />
-      <cn-checkbox formControlName="server" label="Server-side" [tristate]="true" />
-      <cn-checkbox formControlName="stable" label="Is stable" />
-      <cn-checkbox formControlName="api" label="Provides API" />
-      <cn-checkbox formControlName="wiki" label="Has wiki" />
-      <cn-checkbox formControlName="template" label="Is template" />
+      <cn-checkbox formControlName="client" i18n-label label="Client-side" [tristate]="true" />
+      <cn-checkbox formControlName="server" i18n-label label="Server-side" [tristate]="true" />
+      <cn-checkbox formControlName="stable" i18n-label label="Is stable" />
+      <cn-checkbox formControlName="api" i18n-label label="Provides API" />
+      <cn-checkbox formControlName="wiki" i18n-label label="Has wiki" />
+      <cn-checkbox formControlName="template" i18n-label label="Is template" />
     </div>
   }
 </form>

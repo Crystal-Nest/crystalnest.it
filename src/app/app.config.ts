@@ -1,12 +1,12 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
-import { ApplicationConfig } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
+import { provideClientHydration, withI18nSupport, withNoHttpTransferCache } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideDispatcher } from '@ngrx/signals/events';
 import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
 
@@ -21,10 +21,13 @@ import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/sc
  */
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideZoneChangeDetection(),
+    provideClientHydration(withI18nSupport(), withNoHttpTransferCache()),
     provideHttpClient(withXhr(), withInterceptors([trackHttpRequests])),
     provideDispatcher(),
     provideRouter(
       ROOT_ROUTES,
+      withComponentInputBinding(),
       withInMemoryScrolling({
         scrollPositionRestoration: 'top',
         anchorScrolling: 'enabled',
@@ -73,10 +76,6 @@ export const appConfig: ApplicationConfig = {
         minPageHeight: 2048,
         minScrollHeight: 384,
       },
-    },
-    {
-      provide: LocationStrategy,
-      useClass: HashLocationStrategy,
     },
   ],
 };

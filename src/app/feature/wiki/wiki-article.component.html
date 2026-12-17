@@ -1,0 +1,61 @@
+@if (article(); as entry) {
+  <div class="wiki">
+    <div class="wiki-toolbar">
+      <nav aria-label="Breadcrumb" i18n-aria-label><a routerLink="/wiki" i18n="@@wiki">Mod wikis</a> / {{ entry.project.title }}</nav>
+      <label>
+        <span i18n>Documentation version</span>
+        <select (change)="changeEdition($event)">
+          @for (edition of entry.project.editions; track edition.id) {
+            <option [value]="edition.id" [selected]="edition.id === entry.edition.id">{{ edition.title }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="wiki-layout">
+      <nav class="wiki-pages" aria-label="Wiki pages" i18n-aria-label>
+        <ul>
+          @for (page of entry.edition.pages; track page.id) {
+            <li>
+              <a [routerLink]="wikiPath(entry.project.id, entry.edition.id, page.id)" routerLinkActive="current" ariaCurrentWhenActive="page">
+                @if (page.id === 'home') { <ng-container i18n>Overview</ng-container> } @else { <span lang="en">{{ page.title }}</span> }
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <article>
+        <h1 lang="en">{{ entry.page.title }}</h1>
+        @if (showLanguageNote) {
+          <p i18n>The guide is available in English.</p>
+        }
+        @if (entry.edition.archived) {
+          <p class="archive" i18n>Archived documentation for {{ entry.edition.title }}.</p>
+        }
+        @for (section of sections(); track section.heading?.id ?? $index) {
+          @if (section.heading; as heading) {
+            <div class="wiki-heading" role="heading" [attr.aria-level]="heading.depth" [id]="heading.id">
+              <span lang="en">{{ heading.label }}</span>
+              <a [routerLink]="route()" [fragment]="heading.id" aria-label="Link to this section" i18n-aria-label>#</a>
+            </div>
+          }
+          <div class="wiki-markdown" lang="en" [innerHTML]="section.html"></div>
+        }
+        <button type="button" class="report-docs" (click)="reportArticle()" i18n>Report a documentation issue on GitHub</button>
+      </article>
+      @if (sections()?.length && sections()!.length > 2) {
+        <nav class="wiki-outline" aria-label="On this page" i18n-aria-label>
+          <strong i18n>On this page</strong>
+          <ul>
+            @for (section of sections(); track section.heading?.id ?? $index) {
+              @if (section.heading?.depth === 2) {
+                <li><a lang="en" [routerLink]="route()" [fragment]="section.heading?.id">{{ section.heading?.label }}</a></li>
+              }
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+  </div>
+} @else {
+  <cn-error />
+}

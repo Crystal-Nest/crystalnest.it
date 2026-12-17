@@ -1,6 +1,6 @@
 @let url = link();
 @if (url.startsWith("http")) {
-  <a target="_blank" [href]="disabled() ? '#' : url">
+  <a target="_blank" rel="noopener noreferrer" [href]="disabled() ? '#' : url + (fragment() ? '#' + fragment() : '')">
     @if (icon(); as image) {
       <img [src]="image" />
     }
@@ -9,7 +9,7 @@
     }
   </a>
 } @else {
-  <a [routerLink]="disabled() ? null : url">
+  <a [routerLink]="disabled() ? null : url" [fragment]="fragment()">
     @if (icon(); as image) {
       <img [src]="image" />
     }

@@ -1,5 +1,3 @@
-import {MinecraftVersion} from '../../../core/model/minecraft-version.type';
-
 /**
  * Commit data.
  *
@@ -38,9 +36,9 @@ export interface Branch {
   /**
    * Branch name.
    *
-   * @type {MinecraftVersion}
+   * @type {string}
    */
-  name: MinecraftVersion;
+  name: string;
   /**
    * Whether the branch is protected.
    *

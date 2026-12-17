@@ -9,12 +9,11 @@ import { Observable, map } from 'rxjs';
 import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
 import { MOD_LOADERS, ModLoader } from '~cn/core/model/mod-loader.type';
 import { GeneratorValidators } from '../../class/generator-validators.class';
-import { uses26Template } from '../../function/template-version.function';
 import { License } from '../../model/license.type';
 import { ModIdSpecialChar } from '../../model/mod-id-special-char.type';
 import { Platform } from '../../model/platform.type';
 import { SkeletonForm } from '../../model/skeleton-form.interface';
-import { LICENSES, NEOFORGE_TEMPLATE_MINOR, TEMPLATE_AUTHORS, TEMPLATE_GITHUB_USER, TEMPLATE_GROUP } from '../../model/template.const';
+import { LICENSES, TEMPLATE_AUTHORS, TEMPLATE_GITHUB_USER, TEMPLATE_GROUP } from '../../model/template.const';
 
 import { FormComponent } from '~cn/core/abstract/form-component';
 import { FormType } from '~cn/core/model/form-type.type';
@@ -74,20 +73,20 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    */
   public readonly steps: Step[] = [
     {
-      label: 'Minecraft and loaders',
+      label: $localize`:@@stepMinecraft:Minecraft and loaders`,
       hasErrors: () => this.form.controls.minecraftVersion.invalid || this.form.controls.loaders.invalid || this.form.controls.platforms.invalid,
     },
     {
-      label: 'Project details',
+      label: $localize`:@@stepDetails:Project details`,
       hasErrors: () => this.form.controls.modTitle.invalid || this.form.controls.modId.invalid || this.form.controls.modIdKebab.invalid,
     },
     {
-      label: 'Project description',
+      label: $localize`:@@stepDescription:Project description`,
       hasErrors: () => this.form.controls.description.invalid,
       hasNext: () => !this.form.controls.crystalNestMod.value,
     },
     {
-      label: 'Ownership',
+      label: $localize`:@@stepOwnership:Ownership`,
       hasErrors: () => this.form.controls.group.invalid || this.form.controls.authors.invalid || this.form.controls.githubUser.invalid || this.form.controls.license.invalid,
       isVisible: () => !this.form.controls.crystalNestMod.value,
     },
@@ -121,16 +120,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    * @type {Partial<Record<Lowercase<ModLoader>, ModLoader>>}
    */
-  public loaders: Partial<Record<Lowercase<ModLoader>, ModLoader>> = { ...MOD_LOADERS };
-
-  /**
-   * Reports whether the selected template includes a configuration example.
-   *
-   * @returns {boolean} whether to show the legacy configuration choice.
-   */
-  public get supportsConfiguration(): boolean {
-    return !uses26Template(this.form.controls.minecraftVersion.value);
-  }
+  public readonly loaders: Record<Lowercase<ModLoader>, ModLoader> = MOD_LOADERS;
 
   /**
    * @inheritdoc
@@ -158,29 +148,6 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    */
   public ngOnInit(): void {
-    this.valueChanges(
-      'minecraftVersion',
-      (value) => {
-        const [major = 1, minor = 0, patch = 0] = value.split('.').map((version) => +version);
-        if (major > 1 || minor > NEOFORGE_TEMPLATE_MINOR) {
-          this.loaders = { ...MOD_LOADERS };
-          this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('forge')]);
-          delete this.loaders.forge;
-        } else if (minor < NEOFORGE_TEMPLATE_MINOR || (minor === NEOFORGE_TEMPLATE_MINOR && patch === 1)) {
-          this.loaders = { ...MOD_LOADERS };
-          this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('neoforge')]);
-          delete this.loaders.neoforge;
-        } else {
-          this.loaders = { ...MOD_LOADERS };
-          this.form.controls.loaders.setValidators(Validators.required);
-        }
-        const available = Object.keys(this.loaders) as Lowercase<ModLoader>[];
-        const selected = this.form.controls.loaders.value.filter((loader) => available.includes(loader));
-        this.form.controls.loaders.setValue(selected.length ? selected : available);
-        this.form.controls.loaders.updateValueAndValidity();
-      },
-      (value) => !!value,
-    );
     this.valueChanges('autogenModId', (value) => {
       if (value) {
         this.form.controls.modId.disable();
@@ -282,7 +249,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
         nonNullable: true,
         validators: GeneratorValidators.modId('-'),
       }),
-      loaders: new FormControl(['fabric', 'forge', 'neoforge'], {
+      loaders: new FormControl(['fabric', 'neoforge'], {
         nonNullable: true,
         validators: Validators.required,
       }),
@@ -303,10 +270,6 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
         validators: Validators.required,
       }),
       autogenModId: new FormControl(true, {
-        nonNullable: true,
-        validators: Validators.required,
-      }),
-      includeConfig: new FormControl(true, {
         nonNullable: true,
         validators: Validators.required,
       }),

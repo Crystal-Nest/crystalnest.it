@@ -11,6 +11,7 @@ body:
     - label: I have searched for existing issues
       required: true
 - type: textarea
+  id: behavior
   attributes:
     label: Current behavior
     description: A concise description of what you're experiencing.
@@ -20,8 +21,6 @@ body:
   attributes:
     label: Expected behavior
     description: A concise description of what you expected to happen.
-  validations:
-    required: true
 - type: textarea
   attributes:
     label: Steps to reproduce
@@ -32,14 +31,23 @@ body:
       3. Click there...
       4. Bug happens...
 - type: input
+  id: page
   attributes:
-    label: Operating System
+    label: Affected page
+    description: The URL or name of the affected page.
+- type: input
+  id: os
+  attributes:
+    label: Browser, OS, and device
     description: |
-      OS you're using.
+      The browser, operating system, and device you're using.
     placeholder: |
-      E.g. Windows 10/11, macOS 14, Android 14, etc.
-  validations:
-    required: true
+      E.g. Firefox on a Windows 11 desktop or Safari on an iPhone.
+- type: input
+  id: error
+  attributes:
+    label: Error
+    description: A short status code or diagnostic summary, if available.
 - type: textarea
   attributes:
     label: Additional context

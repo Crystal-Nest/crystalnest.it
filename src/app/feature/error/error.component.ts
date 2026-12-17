@@ -40,7 +40,8 @@ export class ErrorComponent {
   public openIssue() {
     this.store.openIssue({
       title: '404 navigation error',
-      body: `\`\`\`json\n${JSON.stringify({ route: this.route }, null, 2)}\n\`\`\``,
+      behavior: 'The requested page could not be found.',
+      error: '404 Not Found',
     });
   }
 }

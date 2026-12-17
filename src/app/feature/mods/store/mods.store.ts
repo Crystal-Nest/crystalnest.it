@@ -10,7 +10,7 @@ import { ModsQuery } from '../model/mods-query.interface';
 import { ModsService } from '../service/mods.service';
 
 import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
-import { ModLoader } from '~cn/core/model/mod-loader.type';
+import { MOD_LOADERS, ModLoader } from '~cn/core/model/mod-loader.type';
 import { ModVersion } from '~cn/core/model/mod-version.type';
 import { CoreStore } from '~cn/core/store/core.store';
 import { compareMinecraftVersions } from '~cn/shared/function/minecraft-version.function';
@@ -21,7 +21,7 @@ interface ModsState {
 }
 
 const initialState: ModsState = { mods: null, form: null };
-const loaderTopics = ['fabric', 'forge', 'neoforge'].map((loader) => `minecraft-${loader}-mod`);
+const supportedLoaders = Object.keys(MOD_LOADERS) as Lowercase<ModLoader>[];
 
 const modsEvents = eventGroup({
   source: 'Mods',
@@ -66,18 +66,22 @@ export const ModsStore = signalStore(
 
 function parseMods(response: ModsQuery): Mod[] {
   return response.data.organization.repositories.nodes
-    .filter((repository) => repository.isTemplate || (repository.releases.totalCount && repository.repositoryTopics.nodes.some((topic) => topic.topic.name === 'minecraft-mod')))
+    .filter((repository) => {
+      const topics = repository.repositoryTopics.nodes.map(({ topic }) => topic.name);
+      return repository.isTemplate || Boolean(repository.releases.totalCount && topics.includes('minecraft-mod') &&
+        supportedLoaders.some((loader) => topics.includes(`minecraft-${loader}-mod`)));
+    })
     .map((repository) => ({
       name: repository.name,
       title: repository.object.text.match(/!\[(.*) banner\]/)?.[1] || repository.name,
       subtitle: repository.description,
-      description: repository.object.text.match(/Description\*\*\n*((.*\n)*?)##/)?.[1]?.trim() || 'Surely an awesome mod, but the description is missing!',
+      description: repository.object.text.match(/Description\*\*\n*((.*\n)*?)##/)?.[1]?.trim() || $localize`:@@missingDescription:No description available.`,
       hasWiki: repository.hasWikiEnabled,
       isApi: repository.repositoryTopics.nodes.some((topic) => topic.topic.name === 'mod-api'),
       isTemplate: repository.isTemplate,
       stable: (repository.latestRelease?.name.split('-')[1] as ModVersion) || null,
       latest: (repository.releases.nodes[0]?.name.split('-').slice(1).join('-') as ModVersion) || null,
-      loaders: repository.repositoryTopics.nodes.filter((topic) => loaderTopics.includes(topic.topic.name)).map((topic) => topic.topic.name.split('-')[1]) as Lowercase<ModLoader>[],
+      loaders: supportedLoaders.filter((loader) => repository.repositoryTopics.nodes.some(({ topic }) => topic.name === `minecraft-${loader}-mod`)),
       versions: (repository.object.text.match(/\[!\[[0-9]+\.[0-9]+(\.[0-9x]+)?\]\(.*?\)\]\(.*?\)/g) ?? [])
         .map((match) => match.match(/([0-9]+\.[0-9]+(\.[0-9x]+)?)/)?.[0] as MinecraftVersion),
       client: checkSide(repository.object.text, 'client'),

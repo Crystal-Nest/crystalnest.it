@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { ProgressBarMode } from '@angular/material/progress-bar';
@@ -6,11 +7,14 @@ import { Events, eventGroup, injectDispatch, on, withEventHandlers, withReducer 
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { EMPTY, ignoreElements, tap } from 'rxjs';
 
+import { IssueReport, issueUrl } from '../function/issue-url';
+
 export interface AppError {
   title: string;
   message: string;
   issueTitle: string;
-  details: object;
+  behavior: string;
+  diagnostic: string;
 }
 
 interface CoreState {
@@ -37,7 +41,7 @@ export const coreEvents = eventGroup({
     progressChanged: type<number>(),
     errorReported: type<AppError>(),
     downloadRequested: type<{ file: Blob; id: string }>(),
-    issueRequested: type<{ title: string; body: string }>(),
+    issueRequested: type<IssueReport>(),
   },
 });
 
@@ -59,7 +63,7 @@ export const CoreStore = signalStore(
     on(coreEvents.progressChanged, ({ payload }) => ({ progress: payload })),
     on(coreEvents.errorReported, ({ payload }) => ({ error: payload })),
   ),
-  withEventHandlers((_, events = inject(Events), device = inject(DeviceDetectorService)) => ({
+  withEventHandlers((_, events = inject(Events), device = inject(DeviceDetectorService), document = inject(DOCUMENT)) => ({
     download$: events.on(coreEvents.downloadRequested).pipe(
       tap(({ payload: { file, id } }) => {
         const url = URL.createObjectURL(file);
@@ -75,10 +79,11 @@ export const CoreStore = signalStore(
       ignoreElements(),
     ),
     openIssue$: events.on(coreEvents.issueRequested).pipe(
-      tap(({ payload: { title, body } }) => {
+      tap(({ payload }) => {
         const { os, os_version: osVersion, browser, browser_version: browserVersion } = device.deviceInfo();
-        const deviceInfo = encodeURIComponent(`${device.deviceType()} - ${os} ${osVersion}, ${browser} ${browserVersion}`);
-        window.open(`https://github.com/Crystal-Nest/crystalnest.it/issues/new?assignees=Crystal-Spider&labels=bug%2Cmedium+priority&projects=&title=${encodeURIComponent(title)}&error=${encodeURIComponent(body)}&os=${deviceInfo}&template=error_report.yml`, '_blank');
+        const deviceInfo = `${browser} ${browserVersion}, ${os} ${osVersion}, ${device.deviceType()}`;
+        const { origin, pathname, hash } = document.location;
+        document.defaultView?.open(issueUrl(payload, `${origin}${pathname}${hash}`, deviceInfo), '_blank', 'noopener,noreferrer');
       }),
       ignoreElements(),
     ),
@@ -109,12 +114,19 @@ function toAppError(error: unknown): AppError {
   if (error instanceof HttpErrorResponse) {
     const message = error.error?.message;
     return {
-      title: 'Network error',
+      title: $localize`:@@networkError:Network error`,
       message: `${error.status} - ${typeof message === 'string' && message ? message : error.statusText}`,
       issueTitle: `${error.status} HTTP error`,
-      details: error,
+      behavior: 'A network request failed while using the website.',
+      diagnostic: `HTTP ${error.status} ${error.statusText}`.trim(),
     };
   }
   const { name, message } = error instanceof Error ? error : { name: 'Error', message: String(error) };
-  return { title: 'Unexpected error', message, issueTitle: name, details: { name, message } };
+  return {
+    title: $localize`:@@unexpectedError:Unexpected error`,
+    message,
+    issueTitle: name,
+    behavior: 'An unexpected error occurred while using the website.',
+    diagnostic: name,
+  };
 }

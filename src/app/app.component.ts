@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, afterNextRender, inject } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
@@ -39,12 +39,11 @@ export class AppComponent {
    * @public
    */
   public constructor() {
-    this.viewport.setOffset(() => [0, this.headerHeight * parseFloat(getComputedStyle(document.documentElement).fontSize)]);
+    afterNextRender(() => this.viewport.setOffset(() => [0, this.headerHeight * parseFloat(getComputedStyle(document.documentElement).fontSize)]));
     this.registerSvgIcon('client');
     this.registerSvgIcon('server');
     this.registerSvgIcon('client-server');
     this.registerSvgIcon('fabric');
-    this.registerSvgIcon('forge');
     this.registerSvgIcon('neoforge');
   }
 

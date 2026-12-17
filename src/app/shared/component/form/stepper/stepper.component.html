@@ -7,10 +7,10 @@
         <ng-container [ngTemplateOutlet]="contents()[$index] ?? null"></ng-container>
         <div class="cn-stepper-footer">
           @if ((!step.hasBack || step.hasBack()) && $index > 0) {
-            <cn-button icon="keyboard_arrow_left" label="Previous" stepperKind="previous"></cn-button>
+            <cn-button icon="keyboard_arrow_left" i18n-label label="Previous" stepperKind="previous"></cn-button>
           }
           @if ((!step.hasNext || step.hasNext()) && $index < allSteps.length - 1) {
-            <cn-button icon="keyboard_arrow_right" label="Next" stepperKind="next"></cn-button>
+            <cn-button icon="keyboard_arrow_right" i18n-label label="Next" stepperKind="next"></cn-button>
           }
         </div>
       </mat-step>

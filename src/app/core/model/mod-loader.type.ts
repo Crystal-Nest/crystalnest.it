@@ -4,7 +4,7 @@
  * @export
  * @typedef {ModLoader}
  */
-export type ModLoader = 'Fabric' | 'Forge' | 'NeoForge';
+export type ModLoader = 'Fabric' | 'NeoForge';
 
 /**
  * All supported mod loaders.
@@ -13,7 +13,6 @@ export type ModLoader = 'Fabric' | 'Forge' | 'NeoForge';
  */
 export const MOD_LOADERS: Record<Lowercase<ModLoader>, ModLoader> = {
   fabric: 'Fabric',
-  forge: 'Forge',
   neoforge: 'NeoForge'
 };
 
