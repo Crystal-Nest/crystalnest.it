@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
@@ -21,6 +21,10 @@ import { FrameComponent } from '~cn/feature/frame/frame.component';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  private readonly viewport = inject(ViewportScroller);
+  private readonly matIconRegistry = inject(MatIconRegistry);
+  private readonly sanitizer = inject(DomSanitizer);
+
   /**
    * Header height in rem units.
    *
@@ -33,15 +37,8 @@ export class AppComponent {
   /**
    * @constructor
    * @public
-   * @param {ViewportScroller} viewport
-   * @param {MatIconRegistry} matIconRegistry
-   * @param {DomSanitizer} sanitizer
    */
-  public constructor(
-    private readonly viewport: ViewportScroller,
-    private readonly matIconRegistry: MatIconRegistry,
-    private readonly sanitizer: DomSanitizer,
-  ) {
+  public constructor() {
     this.viewport.setOffset(() => [0, this.headerHeight * parseFloat(getComputedStyle(document.documentElement).fontSize)]);
     this.registerSvgIcon('client');
     this.registerSvgIcon('server');

@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { filter, first } from 'rxjs';
 
@@ -31,6 +31,8 @@ import { compareMinecraftVersions } from '~cn/shared/function/minecraft-version.
   styleUrl: './mods.component.scss',
 })
 export class ModsComponent {
+  private readonly store$ = inject<Store<State>>(Store);
+
   /**
    * List of mods.
    *
@@ -60,9 +62,8 @@ export class ModsComponent {
   /**
    * @constructor
    * @public
-   * @param {Store<State>} store$
    */
-  public constructor(private readonly store$: Store<State>) {
+  public constructor() {
     this.store$.dispatch(retrieveMods());
     this.mods$
       .pipe(

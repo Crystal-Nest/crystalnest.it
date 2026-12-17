@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 
@@ -21,6 +21,9 @@ import { ButtonComponent } from '~cn/shared/component/button/button/button.compo
   styleUrl: './error.component.scss',
 })
 export class ErrorComponent {
+  private readonly store$ = inject<Store<State>>(Store);
+  private readonly router = inject(Router);
+
   /**
    * Current route.
    *
@@ -31,17 +34,6 @@ export class ErrorComponent {
   public get route() {
     return this.router.url.slice(1);
   }
-
-  /**
-   * @constructor
-   * @public
-   * @param {Store<State>} store$
-   * @param {Router} router
-   */
-  public constructor(
-    private readonly store$: Store<State>,
-    private readonly router: Router,
-  ) {}
 
   /**
    * Opens a new GitHub issue for the missing route.

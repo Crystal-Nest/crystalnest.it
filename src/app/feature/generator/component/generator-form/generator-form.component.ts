@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { StepperOrientation } from '@angular/cdk/stepper';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { Observable, map } from 'rxjs';
@@ -46,6 +46,8 @@ import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.compone
   styleUrl: './generator-form.component.scss',
 })
 export class GeneratorFormComponent extends FormComponent<SkeletonForm> implements OnInit, OnChanges {
+  private readonly breakpointObserver = inject(BreakpointObserver);
+
   /**
    * Available Minecraft versions.
    *
@@ -134,15 +136,6 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    */
   public get supportsConfiguration(): boolean {
     return !uses26Template(this.form.controls.minecraftVersion.value);
-  }
-
-  /**
-   * @constructor
-   * @public
-   * @param {BreakpointObserver} breakpointObserver
-   */
-  public constructor(private readonly breakpointObserver: BreakpointObserver) {
-    super();
   }
 
   /**
