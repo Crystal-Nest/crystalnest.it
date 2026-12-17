@@ -1,10 +1,8 @@
-name: Update issue and pull request triage
+name: Update issue triage
 
 on:
   issues:
     types: [closed, unlabeled]
-  pull_request_target:
-    types: [unlabeled]
 
 jobs:
   triage:
