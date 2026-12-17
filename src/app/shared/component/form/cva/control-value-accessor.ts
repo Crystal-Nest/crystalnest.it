@@ -55,6 +55,9 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
   private readonly disabledByForm = signal(false);
   protected readonly disabled = computed(() => this.isDisabled() || this.disabledByForm());
 
+  /** Only the host value accessor registers with the parent form. */
+  protected readonly ngModelOptions = { standalone: true };
+
   /**
    * Custom error matcher.
    *
