@@ -24,7 +24,7 @@ An acknowledgment confirms that a new report or contribution is queued for vetti
 | Todo | The item is available to work on. |
 | Pending | Work is waiting on a reply or other dependency. |
 | In Progress | Work is underway. |
-| Done | The issue or PR is closed, or the PR has been merged. Check the item for its outcome. |
+| Done | Triage or work on the card has ended. Check the item itself for its closure or merge outcome. |
 
 | Label | Meaning |
 | --- | --- |
@@ -33,7 +33,17 @@ An acknowledgment confirms that a new report or contribution is queued for vetti
 | `works as intended` | The reported behavior is expected. |
 | `stale` | A waiting item received a reminder and its closure grace period has started. |
 
-The Project shows the item title, status, assignees, labels, and linked pull requests. Issue **Type** describes the purpose of the report. **Priority** is shared by issues and PRs. It starts blank and can be set to **Highest**, **High**, **Medium**, **Low**, or **None** during vetting. **None** means the maintainer has reviewed and deliberately set the work aside.
+| Field | Meaning |
+| --- | --- |
+| Type | The issue's purpose. Maintainers use Task for internal work. |
+| Priority | The review priority for issues and PRs. It starts blank and can be set to Highest, High, Medium, Low, or None. None means the maintainer has reviewed and deliberately set the work aside. |
+| Affected loaders, Usage, and Side | Organization-wide fields for mod issues. Website forms leave these blank. |
+| Title and Repository | Identify the item and its repository. |
+| Status and Labels | Track progress and record the reason an item is waiting or closed. |
+| Assignees and Reviewers | Show who is assigned to the work and who has been asked to review a PR. |
+| Linked pull requests | Show PRs linked to the issue. |
+| Parent issue and Sub-issues progress | Show where the issue belongs in a larger task and how its sub-issues are progressing. |
+| Created, Updated, and Closed | Show the item's dates. |
 
 ## Project setup
 
