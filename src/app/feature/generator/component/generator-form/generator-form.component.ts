@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { StepperOrientation } from '@angular/cdk/stepper';
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { Observable, map } from 'rxjs';
@@ -18,7 +18,6 @@ import { LICENSES, NEOFORGE_TEMPLATE_MINOR, TEMPLATE_AUTHORS, TEMPLATE_GITHUB_US
 
 import { FormComponent } from '~cn/core/abstract/form-component';
 import { FormType } from '~cn/core/model/form-type.type';
-import { TypedChanges } from '~cn/core/model/typed-changes.type';
 import { ButtonComponent } from '~cn/shared/component/button/button/button.component';
 import { CheckboxComponent } from '~cn/shared/component/form/checkbox/checkbox.component';
 import { InputComponent } from '~cn/shared/component/form/input/input.component';
@@ -50,15 +49,10 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
 
   /**
    * Available Minecraft versions.
-   *
-   * @public
-   * @type {!(Record<MinecraftVersion, MinecraftVersion> | null)}
    */
-  @Input({
-    required: true,
-    transform: (value: Record<MinecraftVersion, MinecraftVersion> | null) => value || {},
-  })
-  public versions!: Record<MinecraftVersion, MinecraftVersion>;
+  public readonly versions = input.required<Record<MinecraftVersion, MinecraftVersion>, Record<MinecraftVersion, MinecraftVersion> | null>({
+    transform: (value) => value ?? {},
+  });
 
   /**
    * Stepper orientation.
@@ -142,13 +136,15 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @inheritdoc
    *
    * @public
-   * @param {TypedChanges<GeneratorFormComponent>} changes
+   * @param {SimpleChanges<GeneratorFormComponent>} changes
    */
-  public override ngOnChanges(changes: TypedChanges<GeneratorFormComponent>): void {
+  public override ngOnChanges(changes: SimpleChanges<GeneratorFormComponent>): void {
     super.ngOnChanges(changes);
-    const versions = Object.keys(this.versions);
-    if (changes.versions && versions.length) {
-      this.form.controls.minecraftVersion.setValue(versions[0] as MinecraftVersion);
+    if (changes.versions) {
+      const [version] = Object.keys(changes.versions.currentValue) as MinecraftVersion[];
+      if (version) {
+        this.form.controls.minecraftVersion.setValue(version);
+      }
     }
   }
 

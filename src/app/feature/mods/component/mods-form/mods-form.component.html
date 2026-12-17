@@ -5,7 +5,7 @@
   </div>
   @if (form.controls.advanced.value) {
     <div>
-      <cn-select formControlName="versions" label="Minecraft versions" [multiple]="true" [options]="minecraftVersions" />
+      <cn-select formControlName="versions" label="Minecraft versions" [multiple]="true" [options]="minecraftVersions()" />
       <cn-select formControlName="loaders" label="Mod loaders" [multiple]="true" [options]="loaders" />
     </div>
     <div class="checks no-space">

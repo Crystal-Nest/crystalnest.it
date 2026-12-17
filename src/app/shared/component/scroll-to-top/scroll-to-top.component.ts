@@ -1,4 +1,4 @@
-import { Component, HostBinding, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -17,25 +17,19 @@ import { SCROLL_TO_TOP_OPTIONS } from './model/scroll-to-top-options.const';
   templateUrl: './scroll-to-top.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './scroll-to-top.component.scss',
+  host: {
+    '[class.visible]': 'visible()',
+    '(window:scroll)': 'updateVisibility()',
+  },
 })
 export class ScrollToTopComponent {
   private readonly scrollToTopOptions = inject(SCROLL_TO_TOP_OPTIONS);
 
-  /**
-   * Whether the component is visible.
-   *
-   * @public
-   * @type {boolean}
-   */
-  @HostBinding('class.visible')
-  public visible = false;
+  protected readonly visible = signal(false);
 
-  /**
-   * @constructor
-   * @public
-   */
-  public constructor() {
-    window.addEventListener('scroll', () => (this.visible = window.scrollY > this.scrollToTopOptions.minScrollHeight && document.body.scrollHeight > this.scrollToTopOptions.minPageHeight));
+  protected updateVisibility(): void {
+    const { minScrollHeight, minPageHeight } = this.scrollToTopOptions;
+    this.visible.set(window.scrollY > minScrollHeight && document.body.scrollHeight > minPageHeight);
   }
 
   /**

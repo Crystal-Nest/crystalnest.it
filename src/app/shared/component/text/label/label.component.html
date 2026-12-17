@@ -1,13 +1,11 @@
-<span>{{ label }}:</span>
+<span>{{ label() }}:</span>
 <div>
-  @if (values) {
-    @for (item of values; track item.value; let last = $last) {
-      <span>
-        @if (item.icon) {
-          <mat-icon [svgIcon]="item.icon" />
-        }
-        <strong>{{ item.value + (last ? "" : ", ") }}</strong>
-      </span>
-    }
+  @for (item of values(); track item.value; let last = $last) {
+    <span>
+      @if (item.icon) {
+        <mat-icon [svgIcon]="item.icon" />
+      }
+      <strong>{{ item.value + (last ? "" : ", ") }}</strong>
+    </span>
   }
 </div>

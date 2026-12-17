@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
@@ -22,28 +22,13 @@ import { ROUTE } from '~cn/core/model/route.enum';
 export class SectionComponent {
   /**
    * Current page route.
-   *
-   * @public
-   * @type {!`${ROUTE}`}
    */
-  @Input({ required: true })
-  public route!: `${ROUTE}`;
+  public readonly route = input.required<`${ROUTE}`>();
 
   /**
    * Title fragment for link navigation.
-   *
-   * @public
-   * @type {string}
    */
-  @Input({ required: true })
-  public fragment = '';
+  public readonly fragment = input.required<string>();
 
-  /**
-   * Title display text.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input({ required: true })
-  public title = '';
+  public readonly title = input.required<string>();
 }

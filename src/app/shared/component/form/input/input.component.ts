@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy, input, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -21,24 +21,11 @@ import { CnControlValueAccessor } from '../cva/control-value-accessor';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: 'input.component.scss',
 })
-export class InputComponent extends CnControlValueAccessor<string> implements AfterViewInit {
-  /**
-   * Regex to filter the user input.
-   *
-   * @public
-   * @type {(string | RegExp)}
-   */
-  @Input()
-  public regex: string | RegExp = /.*/;
+export class InputComponent extends CnControlValueAccessor<string> {
+  /** Regex to filter the user input. */
+  public readonly regex = input<string | RegExp>(/.*/);
 
-  /**
-   * `HTMLInputElement` child element.
-   *
-   * @public
-   * @type {?ElementRef<HTMLInputElement>}
-   */
-  @ViewChild('inputElement', { read: ElementRef<HTMLInputElement> })
-  public inputElement?: ElementRef<HTMLInputElement>;
+  private readonly inputElement = viewChild.required<ElementRef<HTMLInputElement>>('inputElement');
 
   /**
    * Handles the `blur` event.
@@ -68,7 +55,7 @@ export class InputComponent extends CnControlValueAccessor<string> implements Af
     event.stopPropagation();
     if (this.value) {
       this.writeValue('');
-      this.inputElement?.nativeElement.focus();
+      this.inputElement().nativeElement.focus();
     }
   }
 }

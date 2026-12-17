@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 /**
@@ -16,41 +16,13 @@ import { RouterModule } from '@angular/router';
   styleUrl: './link-button.component.scss',
 })
 export class LinkButtonComponent {
-  /**
-   * Link.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input({ required: true })
-  public link = '';
+  public readonly link = input.required<string>();
 
-  /**
-   * Optional image.
-   * At least one of {@link icon} and {@link text} must be set.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input()
-  public icon = '';
+  /** Optional image; either {@link icon} or {@link text} must be set. */
+  public readonly icon = input('');
 
-  /**
-   * Optional text.
-   * At least one of {@link icon} and {@link text} must be set.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input()
-  public text = '';
+  /** Optional text; either {@link icon} or {@link text} must be set. */
+  public readonly text = input('');
 
-  /**
-   * Whether to disable navigation.
-   *
-   * @public
-   * @type {boolean}
-   */
-  @Input()
-  public disabled = false;
+  public readonly disabled = input(false);
 }

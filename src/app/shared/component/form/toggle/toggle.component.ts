@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
 
@@ -20,15 +20,7 @@ import { CnControlValueAccessor } from '../cva/control-value-accessor';
   styleUrl: 'toggle.component.scss',
 })
 export class ToggleComponent extends CnControlValueAccessor<boolean> {
-  /**
-   * Emits an event when the toggle changes state.
-   *
-   * @public
-   * @readonly
-   * @type {EventEmitter<boolean>}
-   */
-  @Output()
-  public readonly checked: EventEmitter<boolean> = new EventEmitter();
+  public readonly checked = output<boolean>();
 
   /**
    * Handles the toggle change event.

@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -18,48 +18,11 @@ import { MatStepperModule } from '@angular/material/stepper';
   styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
-  /**
-   * Label.
-   *
-   * @public
-   * @type {!string}
-   */
-  @Input({ required: true })
-  public label!: string;
+  public readonly label = input.required<string>();
+  public readonly icon = input.required<string>();
+  public readonly color = input<'primary' | 'accent' | 'warn'>('primary');
 
-  /**
-   * Icon.
-   *
-   * @public
-   * @type {!string}
-   */
-  @Input({ required: true })
-  public icon!: string;
-
-  /**
-   * Color.
-   *
-   * @public
-   * @type {'primary' | 'accent' | 'warn'}
-   */
-  @Input()
-  public color: 'primary' | 'accent' | 'warn' = 'primary';
-
-  /**
-   * Which kind of stepper button it is, if any.
-   *
-   * @public
-   * @type {'next' | 'previous' | ''}
-   */
-  @Input()
-  public stepperKind: 'next' | 'previous' | '' = '';
-
-  /**
-   * Whether it's disabled.
-   *
-   * @public
-   * @type {boolean}
-   */
-  @Input()
-  public isDisabled = false;
+  /** Which kind of stepper button it is, if any. */
+  public readonly stepperKind = input<'next' | 'previous' | ''>('');
+  public readonly isDisabled = input(false);
 }

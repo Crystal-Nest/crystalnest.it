@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, signal } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -21,22 +21,12 @@ import { LinkButtonComponent } from '~cn/shared/component/button/link-button/lin
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  /**
-   * Active route.
-   *
-   * @public
-   * @type {!ROUTE}
-   */
-  @Input({ required: true })
-  public activeRoute!: ROUTE;
+  public readonly activeRoute = input.required<ROUTE>();
 
   /**
    * Whether the navigation floating menu is open.
-   *
-   * @public
-   * @type {boolean}
    */
-  public menuOpen = false;
+  protected readonly menuOpen = signal(false);
 
   /**
    * Update the tracking of the floating menu's open state.
@@ -44,7 +34,7 @@ export class HeaderComponent {
    * @public
    */
   public onMenuOpen() {
-    this.menuOpen = true;
+    this.menuOpen.set(true);
   }
 
   /**
@@ -53,6 +43,6 @@ export class HeaderComponent {
    * @public
    */
   public onMenuClose() {
-    this.menuOpen = false;
+    this.menuOpen.set(false);
   }
 }

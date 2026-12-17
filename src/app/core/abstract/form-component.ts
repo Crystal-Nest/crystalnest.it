@@ -1,10 +1,9 @@
-import {Directive, EventEmitter, Input, OnChanges, Output} from '@angular/core';
+import {Directive, OnChanges, SimpleChanges, input, output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Observable, OperatorFunction, debounceTime, distinctUntilChanged, filter, pairwise, startWith} from 'rxjs';
 
 import {SubscriberComponent} from './subscriber.component';
 import {FormType} from '../model/form-type.type';
-import {TypedChanges} from '../model/typed-changes.type';
 
 /**
  * Value being used to call `patchValue` of a {@link FormGroup}.  
@@ -27,24 +26,10 @@ type PatchingValue<T> = Parameters<FormGroup<FormType<T>>['patchValue']>[0];
  */
 @Directive()
 export abstract class FormComponent<T> extends SubscriberComponent implements OnChanges {
-  /**
-   * Optional form data to persist.
-   *
-   * @public
-   * @type {?(Partial<T> | null)}
-   */
-  @Input()
-  public formData?: Partial<T> | null;
+  /** Optional form data to restore. */
+  public readonly formData = input<Partial<T> | null>();
 
-  /**
-   * Emitter for the `submit` event.
-   *
-   * @public
-   * @readonly
-   * @type {EventEmitter<T>}
-   */
-  @Output()
-  public readonly onSubmit: EventEmitter<T> = new EventEmitter();
+  public readonly onSubmit = output<T>();
 
   /**
    * Form.
@@ -70,9 +55,10 @@ export abstract class FormComponent<T> extends SubscriberComponent implements On
    * 
    * @public
    */
-  public ngOnChanges(changes: TypedChanges<FormComponent<T>>): void {
-    if (changes.formData && this.formData) {
-      this.form.patchValue(this.formData as PatchingValue<T>);
+  public ngOnChanges(changes: SimpleChanges<FormComponent<T>>): void {
+    const formData = changes.formData?.currentValue;
+    if (formData) {
+      this.form.patchValue(formData as PatchingValue<T>);
       this.form.markAsPristine();
       this.form.markAsUntouched();
     }

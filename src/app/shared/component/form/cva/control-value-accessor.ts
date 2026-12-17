@@ -1,4 +1,4 @@
-import { Directive, OnInit, Input, ChangeDetectorRef, AfterViewInit, inject } from '@angular/core';
+import { Directive, OnInit, ChangeDetectorRef, AfterViewInit, computed, inject, input, signal } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormGroupDirective, NgControl, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 
@@ -47,41 +47,13 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
   private readonly ngControl = inject(NgControl);
   protected readonly cdr = inject(ChangeDetectorRef);
 
-  /**
-   * Label.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input({ required: true })
-  public label!: string;
+  public readonly label = input.required<string>();
+  public readonly isDisabled = input(false);
+  public readonly isRequired = input(false);
+  public readonly hint = input('');
 
-  /**
-   * Whether it's disabled.
-   *
-   * @public
-   * @type {boolean}
-   */
-  @Input()
-  public isDisabled = false;
-
-  /**
-   * Whether it's required.
-   *
-   * @public
-   * @type {boolean}
-   */
-  @Input()
-  public isRequired = false;
-
-  /**
-   * Hint.
-   *
-   * @public
-   * @type {string}
-   */
-  @Input()
-  public hint = '';
+  private readonly disabledByForm = signal(false);
+  protected readonly disabled = computed(() => this.isDisabled() || this.disabledByForm());
 
   /**
    * Custom error matcher.
@@ -214,7 +186,7 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
    * @public
    */
   public setDisabledState(isDisabled: boolean): void {
-    this.isDisabled = isDisabled;
+    this.disabledByForm.set(isDisabled);
   }
 
   /**

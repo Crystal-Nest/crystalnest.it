@@ -1,19 +1,20 @@
-@if (link.startsWith("http")) {
-  <a target="_blank" [href]="disabled ? '#' : link">
-    @if (icon) {
-      <img [src]="icon" />
+@let url = link();
+@if (url.startsWith("http")) {
+  <a target="_blank" [href]="disabled() ? '#' : url">
+    @if (icon(); as image) {
+      <img [src]="image" />
     }
-    @if (text) {
-      <span>{{ text }}</span>
+    @if (text(); as label) {
+      <span>{{ label }}</span>
     }
   </a>
 } @else {
-  <a [routerLink]="disabled ? null : link">
-    @if (icon) {
-      <img [src]="icon" />
+  <a [routerLink]="disabled() ? null : url">
+    @if (icon(); as image) {
+      <img [src]="image" />
     }
-    @if (text) {
-      <span>{{ text }}</span>
+    @if (text(); as label) {
+      <span>{{ label }}</span>
     }
   </a>
 }

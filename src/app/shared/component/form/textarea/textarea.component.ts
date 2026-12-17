@@ -1,8 +1,7 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { Component, Input, NgZone, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
-import { take } from 'rxjs';
 
 import { CnControlValueAccessor } from '../cva/control-value-accessor';
 
@@ -17,31 +16,14 @@ import { CharFilterDirective } from '~cn/shared/directive/char-filter.directive'
  */
 @Component({
   selector: 'cn-textarea',
-  imports: [FormsModule, MatInputModule, CharFilterDirective],
+  imports: [FormsModule, MatInputModule, CharFilterDirective, CdkTextareaAutosize],
   templateUrl: './textarea.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './textarea.component.scss',
 })
 export class TextareaComponent extends CnControlValueAccessor<string> {
-  private readonly ngZone = inject(NgZone);
-
-  /**
-   * Regex to filter the user input.
-   *
-   * @public
-   * @type {(string | RegExp)}
-   */
-  @Input()
-  public regex: string | RegExp = /(.|\n)*/;
-
-  /**
-   * `CdkTextareaAutosize` child element.
-   *
-   * @public
-   * @type {!CdkTextareaAutosize}
-   */
-  @ViewChild(CdkTextareaAutosize)
-  public textarea!: CdkTextareaAutosize;
+  /** Regex to filter the user input. */
+  public readonly regex = input<string | RegExp>(/(.|\n)*/);
 
   /**
    * Handles the `blur` event.
@@ -59,14 +41,5 @@ export class TextareaComponent extends CnControlValueAccessor<string> {
    */
   public input(): void {
     this.writeValue(this.value);
-  }
-
-  /**
-   * Waits for changes to be applied, then triggers textarea resize.
-   *
-   * @public
-   */
-  public resize() {
-    this.ngZone.onStable.pipe(take(1)).subscribe(() => this.textarea.resizeToFitContent(true));
   }
 }

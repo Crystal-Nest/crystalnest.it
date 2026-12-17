@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Input, inject } from '@angular/core';
+import { Directive, ElementRef, inject, input } from '@angular/core';
 
 /**
  * Special keyboard keys that should never be prevented.
@@ -16,31 +16,31 @@ const specialKeys: string[] = ['Backspace', 'Tab', 'End', 'Home', 'ArrowLeft', '
  */
 @Directive({
   selector: '[charFilter]',
-  standalone: true,
+  host: { '(keydown)': 'onKeyDown($event)' },
 })
 export class CharFilterDirective {
-  private readonly input = inject<ElementRef<HTMLInputElement>>(ElementRef);
+  private readonly element = inject<ElementRef<HTMLInputElement | HTMLTextAreaElement>>(ElementRef);
 
   /**
    * The {@link RegExp Regular Expression} used to check whether a given string is allowed.
-   *
-   * @public
-   * @type {(string | RegExp)}
    */
-  @Input()
-  public regex!: string | RegExp;
+  public readonly regex = input<string | RegExp>();
 
   /**
    * Prevents inserting not-allowed characters.
    *
-   * @public
+   * @protected
    * @param {KeyboardEvent} event
    */
-  @HostListener('keydown', ['$event'])
-  public onKeyDown(event: KeyboardEvent) {
-    const { value, selectionStart, selectionEnd } = this.input.nativeElement,
+  protected onKeyDown(event: KeyboardEvent): void {
+    const regex = this.regex();
+    if (regex === undefined || specialKeys.includes(event.key)) {
+      return;
+    }
+
+    const { value, selectionStart, selectionEnd } = this.element.nativeElement,
       nextValue = `${value.slice(0, selectionStart!)}${event.key}${value.slice(selectionEnd!)}`;
-    if (!(specialKeys.includes(event.key) || new RegExp(this.regex).test(nextValue))) {
+    if (!new RegExp(regex).test(nextValue)) {
       event.preventDefault();
     }
   }
