@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -28,7 +28,8 @@ export class InputComponent extends CnControlValueAccessor<string> implements Af
    * @public
    * @type {(string | RegExp)}
    */
-  public readonly regex = input<string | RegExp>(/.*/);
+  @Input()
+  public regex: string | RegExp = /.*/;
 
   /**
    * `HTMLInputElement` child element.

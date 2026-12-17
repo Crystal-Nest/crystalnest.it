@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
@@ -27,7 +27,8 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
    * @public
    * @type {Record<string, string>}
    */
-  public readonly options = input.required<Record<string, string>>();
+  @Input({ required: true })
+  public options: Record<string, string> = {};
 
   /**
    * Whether to display a blank option.
@@ -35,7 +36,8 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
    * @public
    * @type {boolean}
    */
-  public readonly allowDeselect = input(false);
+  @Input()
+  public allowDeselect = false;
 
   /**
    * Whether multiple values can be selected at a time.
@@ -43,7 +45,8 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
    * @public
    * @type {boolean}
    */
-  public readonly multiple = input(false);
+  @Input()
+  public multiple = false;
 
   /**
    * List of selectable choices.
@@ -53,7 +56,7 @@ export class SelectComponent extends CnControlValueAccessor<string | string[]> {
    * @type {[string, string][]}
    */
   public get choices() {
-    return Object.entries(this.options());
+    return Object.entries(this.options);
   }
 
   /**

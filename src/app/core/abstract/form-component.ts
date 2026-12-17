@@ -1,10 +1,10 @@
-import { Directive, OnChanges, input, output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { Observable, OperatorFunction, debounceTime, distinctUntilChanged, filter, pairwise, startWith } from 'rxjs';
+import {Directive, EventEmitter, Input, OnChanges, Output} from '@angular/core';
+import {FormGroup} from '@angular/forms';
+import {Observable, OperatorFunction, debounceTime, distinctUntilChanged, filter, pairwise, startWith} from 'rxjs';
 
-import { SubscriberComponent } from './subscriber.component';
-import { FormType } from '../model/form-type.type';
-import { TypedChanges } from '../model/typed-changes.type';
+import {SubscriberComponent} from './subscriber.component';
+import {FormType} from '../model/form-type.type';
+import {TypedChanges} from '../model/typed-changes.type';
 
 /**
  * Value being used to call `patchValue` of a {@link FormGroup}.  
@@ -33,7 +33,8 @@ export abstract class FormComponent<T> extends SubscriberComponent implements On
    * @public
    * @type {?(Partial<T> | null)}
    */
-  public readonly formData = input<Partial<T> | null>();
+  @Input()
+  public formData?: Partial<T> | null;
 
   /**
    * Emitter for the `submit` event.
@@ -42,7 +43,8 @@ export abstract class FormComponent<T> extends SubscriberComponent implements On
    * @readonly
    * @type {EventEmitter<T>}
    */
-  public readonly onSubmit = output<T>();
+  @Output()
+  public readonly onSubmit: EventEmitter<T> = new EventEmitter();
 
   /**
    * Form.
@@ -65,13 +67,12 @@ export abstract class FormComponent<T> extends SubscriberComponent implements On
 
   /**
    * @inheritdoc
-   *
+   * 
    * @public
    */
   public ngOnChanges(changes: TypedChanges<FormComponent<T>>): void {
-    const formData = this.formData();
-    if (changes.formData && formData) {
-      this.form.patchValue(formData as PatchingValue<T>);
+    if (changes.formData && this.formData) {
+      this.form.patchValue(this.formData as PatchingValue<T>);
       this.form.markAsPristine();
       this.form.markAsUntouched();
     }

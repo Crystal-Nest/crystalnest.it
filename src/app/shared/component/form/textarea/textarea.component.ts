@@ -1,5 +1,5 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { ChangeDetectorRef, Component, NgZone, ViewChild, ChangeDetectionStrategy, input, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, NgZone, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, NgControl } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { take } from 'rxjs';
@@ -23,15 +23,14 @@ import { CharFilterDirective } from '~cn/shared/directive/char-filter.directive'
   styleUrl: './textarea.component.scss',
 })
 export class TextareaComponent extends CnControlValueAccessor<string> {
-  private readonly ngZone = inject(NgZone);
-
   /**
    * Regex to filter the user input.
    *
    * @public
    * @type {(string | RegExp)}
    */
-  public readonly regex = input<string | RegExp>(/(.|\n)*/);
+  @Input()
+  public regex: string | RegExp = /(.|\n)*/;
 
   /**
    * `CdkTextareaAutosize` child element.
@@ -42,9 +41,6 @@ export class TextareaComponent extends CnControlValueAccessor<string> {
   @ViewChild(CdkTextareaAutosize)
   public textarea!: CdkTextareaAutosize;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
   /**
    * @constructor
    * @public
@@ -52,10 +48,11 @@ export class TextareaComponent extends CnControlValueAccessor<string> {
    * @param {NgControl} ngControl
    * @param {ChangeDetectorRef} cdr
    */
-  public constructor() {
-    const ngControl = inject(NgControl);
-    const cdr = inject(ChangeDetectorRef);
-
+  public constructor(
+    private readonly ngZone: NgZone,
+    ngControl: NgControl,
+    cdr: ChangeDetectorRef,
+  ) {
     super(ngControl, cdr);
   }
 

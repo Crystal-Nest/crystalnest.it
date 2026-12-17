@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
@@ -26,7 +26,8 @@ export class SectionComponent {
    * @public
    * @type {!`${ROUTE}`}
    */
-  public readonly route = input.required<`${ROUTE}`>();
+  @Input({ required: true })
+  public route!: `${ROUTE}`;
 
   /**
    * Title fragment for link navigation.
@@ -34,7 +35,8 @@ export class SectionComponent {
    * @public
    * @type {string}
    */
-  public readonly fragment = input.required<string>();
+  @Input({ required: true })
+  public fragment = '';
 
   /**
    * Title display text.
@@ -42,5 +44,6 @@ export class SectionComponent {
    * @public
    * @type {string}
    */
-  public readonly title = input.required<string>();
+  @Input({ required: true })
+  public title = '';
 }

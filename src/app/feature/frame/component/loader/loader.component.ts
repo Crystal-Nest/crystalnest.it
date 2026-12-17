@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MatProgressBarModule, ProgressBarMode } from '@angular/material/progress-bar';
 
 /**
@@ -22,7 +22,8 @@ export class LoaderComponent {
    * @public
    * @type {!(boolean | null)}
    */
-  public readonly loading = input.required<boolean | null>();
+  @Input({ required: true })
+  public loading!: boolean | null;
 
   /**
    * Loading bar mode.
@@ -30,7 +31,8 @@ export class LoaderComponent {
    * @public
    * @type {ProgressBarMode}
    */
-  public readonly progressMode = input<ProgressBarMode, ProgressBarMode | null>('indeterminate', { transform: (value: ProgressBarMode | null) => value ?? 'indeterminate' });
+  @Input({ transform: (value: ProgressBarMode | null) => value ?? 'indeterminate' })
+  public progressMode: ProgressBarMode = 'indeterminate';
 
   /**
    * Optional loading progress.
@@ -38,5 +40,6 @@ export class LoaderComponent {
    * @public
    * @type {number}
    */
-  public readonly progress = input(-1, { transform: (value: number | null) => value ?? -1 });
+  @Input({ transform: (value: number | null) => value ?? -1 })
+  public progress = -1;
 }

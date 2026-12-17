@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
@@ -31,11 +31,6 @@ import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.comp
   styleUrl: './frame.component.scss',
 })
 export class FrameComponent extends SubscriberComponent {
-  private readonly store$ = inject<Store<State>>(Store);
-  private readonly router = inject(Router);
-  private readonly title = inject(Title);
-  private readonly snackBar = inject(MatSnackBar);
-
   /**
    * Whether the website is loading.
    *
@@ -80,9 +75,6 @@ export class FrameComponent extends SubscriberComponent {
    */
   public activeRoute: ROUTE = ROUTE.HOME;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
   /**
    * @constructor
    * @public
@@ -91,7 +83,12 @@ export class FrameComponent extends SubscriberComponent {
    * @param {Title} title
    * @param {MatSnackBar} snackBar
    */
-  public constructor() {
+  public constructor(
+    private readonly store$: Store<State>,
+    private readonly router: Router,
+    private readonly title: Title,
+    private readonly snackBar: MatSnackBar,
+  ) {
     super();
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => this.setTitle((event as NavigationEnd).urlAfterRedirects.slice(1).split('#')[0]!));
     this.error$

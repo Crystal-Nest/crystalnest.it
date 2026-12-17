@@ -3,7 +3,7 @@
     <cn-stepper [orientation]="orientation" [steps]="steps">
       <ng-template step>
         <div class="cn-grid">
-          <cn-select formControlName="minecraftVersion" hint="Target Minecraft version" label="Minecraft version" [ngClass]="getCellSpan(orientation, supportsConfiguration ? 6 : 12)" [options]="versions()" />
+          <cn-select formControlName="minecraftVersion" hint="Target Minecraft version" label="Minecraft version" [ngClass]="getCellSpan(orientation, supportsConfiguration ? 6 : 12)" [options]="versions" />
           @if (supportsConfiguration) {
             <cn-checkbox formControlName="includeConfig" label="Include configuration" [ngClass]="getCellSpan(orientation, 6) + ' ' + orientation" />
           }
