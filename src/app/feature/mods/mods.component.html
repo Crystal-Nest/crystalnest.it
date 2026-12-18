@@ -1,13 +1,15 @@
+<h1 i18n="@@nav.mods">nav.mods</h1>
 <cn-mods-form [formData]="store.form()" [minecraftVersions]="store.minecraftVersions()" (onSubmit)="store.filter($event)"></cn-mods-form>
 @let mods = store.filteredMods();
-<section>
-  @for (mod of mods; track mod.name) {
-    <cn-card [mod]="mod" />
-  }
-  @if (mods === null) {
-    <p i18n="@@mods.liveListings">mods.liveListings</p>
-  } @else if (mods.length === 0) {
-    <span i18n="@@mods.noMatches">mods.noMatches</span>
-  }
-</section>
+@if (mods === null) {
+  <p class="cn-catalogue-status" i18n="@@mods.liveListings">mods.liveListings</p>
+} @else if (mods.length === 0) {
+  <p class="cn-catalogue-status" role="status" i18n="@@mods.noMatches">mods.noMatches</p>
+} @else {
+  <div class="cn-catalogue-grid" role="list">
+    @for (mod of mods; track mod.name) {
+      <cn-card [mod]="mod" />
+    }
+  </div>
+}
 <cn-scroll-to-top />

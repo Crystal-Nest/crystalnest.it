@@ -26,20 +26,11 @@ export class AppComponent {
   private readonly sanitizer = inject(DomSanitizer);
 
   /**
-   * Header height in rem units.
-   *
-   * @private
-   * @readonly
-   * @type {5}
-   */
-  private readonly headerHeight = 5;
-
-  /**
    * @constructor
    * @public
    */
   public constructor() {
-    afterNextRender(() => this.viewport.setOffset(() => [0, this.headerHeight * parseFloat(getComputedStyle(document.documentElement).fontSize)]));
+    afterNextRender(() => this.viewport.setOffset(() => [0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cn-header-height'))]));
     this.registerSvgIcon('client');
     this.registerSvgIcon('server');
     this.registerSvgIcon('client-server');

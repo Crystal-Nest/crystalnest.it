@@ -1,6 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { StepperOrientation } from '@angular/cdk/stepper';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,6 +28,8 @@ import { StepperComponent } from '~cn/shared/component/form/stepper/stepper.comp
 import { TextareaComponent } from '~cn/shared/component/form/textarea/textarea.component';
 import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.component';
 
+const horizontalStepperQuery = '(min-width: 740px)';
+
 /**
  * Generator form.
  *
@@ -39,7 +41,7 @@ import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.compone
  */
 @Component({
   selector: 'cn-generator-form',
-  imports: [CommonModule, StepDirective, MatIconModule, ReactiveFormsModule, InputComponent, CheckboxComponent, StepperComponent, ToggleComponent, SelectComponent, ButtonComponent, TextareaComponent],
+  imports: [AsyncPipe, StepDirective, MatIconModule, ReactiveFormsModule, InputComponent, CheckboxComponent, StepperComponent, ToggleComponent, SelectComponent, ButtonComponent, TextareaComponent],
   templateUrl: './generator-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './generator-form.component.scss',
@@ -60,7 +62,7 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @public
    * @type {Observable<StepperOrientation>}
    */
-  public stepperOrientation$: Observable<StepperOrientation> = this.breakpointObserver.observe('(min-width: 46.25rem)').pipe(
+  public stepperOrientation$: Observable<StepperOrientation> = this.breakpointObserver.observe(horizontalStepperQuery).pipe(
     map(({ matches }) => (matches ? 'horizontal' : 'vertical')),
     this.takeUntil(),
   );
@@ -203,24 +205,6 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
       this.form.controls.license.markAsPristine();
       this.form.controls.license.markAsUntouched();
     });
-  }
-
-  /**
-   * Returns the most appropriate cell span class depending on the orientation and the base value.
-   *
-   * @public
-   * @param {StepperOrientation} orientation stepper orientation.
-   * @param {number} base value to use when the orientation allows to put multiple elements in a single row.
-   * @returns {string} cell span class.
-   */
-  public getCellSpan(orientation: StepperOrientation, base: number) {
-    switch (orientation) {
-      case 'vertical':
-        return 'cn-cell-12';
-      case 'horizontal':
-      default:
-        return `cn-cell-${base}`;
-    }
   }
 
   /**

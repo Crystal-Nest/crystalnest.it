@@ -1,0 +1,43 @@
+@use "variables" as theme;
+
+$wiki-card-min-width: 256px;
+
+.cn-wiki {
+  width: min(100% - 2 * theme.$page-gutter, theme.$page-width);
+  margin: theme.$page-spacing auto;
+  line-height: 1.65;
+}
+
+h1 {
+  margin-bottom: theme.$space-md;
+  font-size: theme.$page-heading;
+  line-height: 1.15;
+  letter-spacing: theme.$heading-tracking;
+}
+
+.cn-wiki-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $wiki-card-min-width), 1fr));
+  gap: theme.$grid-gap;
+  list-style: none;
+
+  a {
+    display: grid;
+    gap: theme.$space-2xs;
+    padding: theme.$space-md;
+    border: theme.$border-width solid theme.$surface-border;
+    border-radius: theme.$surface-radius;
+    background: theme.$surface-panel;
+    font-weight: 600;
+
+    &:hover {
+      border-color: theme.$cn-color-600;
+      background: theme.$surface-raised;
+    }
+  }
+
+  span {
+    color: theme.$text-muted;
+    font-size: theme.$text-small;
+  }
+}

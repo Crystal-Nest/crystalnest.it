@@ -1,6 +1,6 @@
 @if (article(); as entry) {
-  <div class="wiki">
-    <div class="wiki-toolbar">
+  <div class="cn-wiki">
+    <div class="cn-wiki-toolbar">
       <nav aria-label="wiki.article.breadcrumb" i18n-aria-label="@@wiki.article.breadcrumb"><a routerLink="/wiki" i18n="@@wiki">wiki</a> / {{ entry.project.title }}</nav>
       <label>
         <span i18n="@@wiki.article.versionPicker">wiki.article.versionPicker</span>
@@ -11,12 +11,12 @@
         </select>
       </label>
     </div>
-    <div class="wiki-layout">
-      <nav class="wiki-pages" aria-label="wiki.article.pages" i18n-aria-label="@@wiki.article.pages">
+    <div class="cn-wiki-layout">
+      <nav class="cn-wiki-pages" aria-label="wiki.article.pages" i18n-aria-label="@@wiki.article.pages">
         <ul>
           @for (page of entry.edition.pages; track page.id) {
             <li>
-              <a [routerLink]="wikiPath(entry.project.id, entry.edition.id, page.id)" routerLinkActive="current" ariaCurrentWhenActive="page">
+              <a [routerLink]="wikiPath(entry.project.id, entry.edition.id, page.id)" routerLinkActive="cn-current" ariaCurrentWhenActive="page">
                 @if (page.id === 'home') { <ng-container i18n="@@versioning.overview.title">versioning.overview.title</ng-container> } @else { <span lang="en">{{ page.title }}</span> }
               </a>
             </li>
@@ -29,21 +29,21 @@
           <p i18n="@@wiki.article.englishNotice">wiki.article.englishNotice</p>
         }
         @if (entry.edition.archived) {
-          <p class="archive" i18n="@@wiki.article.archived">wiki.article.archived{{ entry.edition.title }}</p>
+          <p class="cn-archive" i18n="@@wiki.article.archived">wiki.article.archived{{ entry.edition.title }}</p>
         }
         @for (section of sections(); track section.heading?.id ?? $index) {
           @if (section.heading; as heading) {
-            <div class="wiki-heading" role="heading" [attr.aria-level]="heading.depth" [id]="heading.id">
+            <div class="cn-wiki-heading" role="heading" [attr.aria-level]="heading.depth" [id]="heading.id">
               <span lang="en">{{ heading.label }}</span>
               <a [routerLink]="route()" [fragment]="heading.id" aria-label="wiki.article.sectionLink" i18n-aria-label="@@wiki.article.sectionLink">#</a>
             </div>
           }
-          <div class="wiki-markdown" lang="en" [innerHTML]="section.html"></div>
+          <cn-wiki-content [html]="section.html" />
         }
-        <button type="button" class="report-docs" (click)="reportArticle()" i18n="@@wiki.article.reportIssue">wiki.article.reportIssue</button>
+        <cn-button class="cn-report-docs" icon="open_in_new" i18n-label="@@wiki.article.reportIssue" label="wiki.article.reportIssue" (click)="reportArticle()" />
       </article>
       @if (sections()?.length && sections()!.length > 2) {
-        <nav class="wiki-outline" aria-label="wiki.article.outline" i18n-aria-label="@@wiki.article.outline">
+        <nav class="cn-wiki-outline" aria-label="wiki.article.outline" i18n-aria-label="@@wiki.article.outline">
           <strong i18n="@@wiki.article.outline">wiki.article.outline</strong>
           <ul>
             @for (section of sections(); track section.heading?.id ?? $index) {

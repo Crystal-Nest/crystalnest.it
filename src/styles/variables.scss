@@ -1,7 +1,32 @@
+@use "sass:color";
+
+// Shared spacing and shape.
+$space-2xs: 4px;
+$space-compact: 6px;
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-inset: 20px;
+$space-lg: 24px;
+$space-xl: 32px;
+$space-2xl: 48px;
+$radius-small: 8px;
+$radius-medium: 10px;
+$radius-compact: 6px;
+$border-width: 1px;
+$focus-width: 2px;
+$focus-offset: 3px;
+$text-small: 14px;
+$text-body: 16px;
+$text-medium: 18px;
+$text-lead: 20px;
+$weight-heading: 650;
+$heading-tracking: -0.035em;
+
 // Grid
-$grid-gap: 1rem;
-$grid-gap-small: 0.75rem;
-$grid-gap-tiny: 0.5rem;
+$grid-gap: $space-md;
+$grid-gap-small: $space-sm;
+$grid-gap-tiny: $space-xs;
 
 // Separator
 $separator-margin: 0.5rem;
@@ -9,7 +34,7 @@ $separator-border-radius: 8px;
 $separator-border-size: 1px;
 
 // Icons
-$nav-icon-size: 2rem;
+$nav-icon-size: 32px;
 $icon-min-width: 24px;
 
 // Label
@@ -27,7 +52,7 @@ $font-weight: 400;
 $stepper-margin-top: 24px;
 
 // Header
-$header-height: 5rem;
+$header-height: 80px;
 
 // Section
 $divider-margin: 0.125rem 0 1rem 1.5rem;
@@ -40,13 +65,13 @@ $footer-section-separation: 2rem;
 $footer-item-separation: 0.5rem;
 
 // Media queries
-$desktop-large: 77.5rem;
-$desktop: 61.25rem;
-$desktop-small: 53.75rem;
-$desktop-tiny: 46.25rem;
-$mobile: 31.25rem;
-$mobile-small: 22.5rem;
-$min-width: 17.75rem;
+$desktop-large: 1240px;
+$desktop: 980px;
+$desktop-small: 860px;
+$desktop-tiny: 740px;
+$mobile: 500px;
+$mobile-small: 360px;
+$min-width: 284px;
 
 // Theme
 $cn-color-50: #e3e3e3;
@@ -70,3 +95,16 @@ $cn-color-a600: #e3e3e3;
 $cn-color-a700: #c071f5;
 $cn-color-a800: #e3e3e3;
 $cn-color-a900: #e3e3e3;
+
+$page-width: 1360px;
+$page-gutter: clamp($space-md, 2.5vw, $space-2xl);
+$page-spacing: clamp($space-lg, 4vw, $space-2xl);
+$page-heading: clamp(28px, 4vw, 40px);
+$prose-width: 88ch;
+$surface-radius: 14px;
+$surface-canvas: color.mix($cn-color-700, #0c0c0c, 28%);
+$surface-panel: color.mix($cn-color-700, #202020, 50%);
+$surface-raised: color.mix($cn-color-700, #2b2b2b, 45%);
+$surface-border: color.change($cn-color-400, $alpha: 0.13);
+$accent-tint: color.change($cn-color-500, $alpha: 0.14);
+$text-muted: #b7bec5;

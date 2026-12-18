@@ -1,83 +1,103 @@
 @use "variables";
 
+$sponsor-banner-width: 512px;
+$footer-brand-height: 36px;
+$footer-control-height: 24px;
+
 :host {
   margin-top: auto;
+  padding-block-start: clamp(variables.$space-md, 2.5vw, variables.$space-xl);
 
   footer {
     display: flex;
     justify-content: center;
-    height: variables.$footer-height;
-    padding: 1rem;
-    background-color: #0c0c0c;
-    color: #b7bec5;
+    align-items: center;
+    gap: clamp(variables.$space-md, 3vw, variables.$space-xl);
+    padding-block: clamp(variables.$space-lg, 3vw, variables.$space-xl);
+    padding-inline: max(variables.$page-gutter, (100% - variables.$page-width) / 2);
+    background-color: variables.$surface-canvas;
+    color: variables.$text-muted;
+    border-top: variables.$border-width solid variables.$surface-border;
 
     > ul {
       list-style: none;
 
-      &.infos {
+      &.cn-infos {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        gap: variables.$space-xs;
         min-width: fit-content;
+        font-size: variables.$text-small;
 
         > li {
           &:first-child {
-            height: 2.75rem;
-            font-size: 1.75rem;
+            height: $footer-brand-height;
+            font-size: variables.$text-lead;
+            font-weight: 600;
             white-space: nowrap;
             color: variables.$cn-color-400;
           }
         }
 
-        .language a {
+        .cn-language a {
           display: inline-flex;
           align-items: center;
-          gap: 0.375rem;
-          min-height: 1.5rem;
+          gap: variables.$space-compact;
+          min-height: $footer-control-height;
+          padding-inline: variables.$space-2xs;
+          border-radius: variables.$radius-compact;
+
+          &:hover {
+            background: variables.$accent-tint;
+          }
 
           mat-icon {
-            width: 1rem;
-            height: 1rem;
-            font-size: 1rem;
+            width: variables.$space-md;
+            height: variables.$space-md;
+            font-size: variables.$text-body;
           }
         }
       }
 
-      &.links > li {
-        height: calc((variables.$footer-height - 2rem - variables.$grid-gap-small) / 2);
-        width: fit-content;
+      &.cn-links {
+        display: grid;
+        grid-template-columns: repeat(3, variables.$nav-icon-size);
+        gap: variables.$grid-gap-small;
+        flex: 0 0 auto;
+
+        > li {
+          height: variables.$nav-icon-size;
+          width: variables.$nav-icon-size;
+        }
       }
 
-      &.banner > li {
-        height: calc(variables.$footer-height - 2rem);
-        width: fit-content;
-        align-self: center;
-        margin: 0 1.5rem 0 1.25rem;
+      &.cn-banner {
+        min-width: 0;
+        max-width: $sponsor-banner-width;
+
+        > li {
+          min-width: 0;
+          align-self: center;
+        }
       }
     }
   }
 
   @media (max-width: variables.$desktop-small) {
     footer {
-      height: fit-content;
-      gap: 1rem;
       justify-content: space-between;
       flex-wrap: wrap;
 
       > ul {
-        &.infos {
+        &.cn-infos {
           order: 1;
         }
-        &.links {
+        &.cn-links {
           order: 2;
         }
-        &.banner {
+        &.cn-banner {
           order: 3;
-
-          > li {
-            height: auto;
-            margin: 0;
-          }
+          flex: 0 1 100%;
         }
       }
     }
@@ -88,18 +108,15 @@
       justify-content: center;
 
       > ul {
-        &.infos {
+        &.cn-infos {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 0.5rem;
           min-width: fit-content;
         }
 
-        &.links > li {
-          height: auto;
-          width: fit-content;
-          grid-column-end: span 2;
+        &.cn-links {
+          grid-template-columns: repeat(6, variables.$nav-icon-size);
         }
       }
     }

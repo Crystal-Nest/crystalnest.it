@@ -12,9 +12,23 @@
     </button>
   }
   @default {
-    <button mat-raised-button type="button" [color]="color()" [disabled]="isDisabled()">
-      <mat-icon>{{ icon() }}</mat-icon>
-      {{ label() }}
-    </button>
+    @if (route(); as destination) {
+      @if (outlined()) {
+        <a mat-stroked-button [disabled]="isDisabled()" [routerLink]="destination">
+          <mat-icon>{{ icon() }}</mat-icon>
+          {{ label() }}
+        </a>
+      } @else {
+        <a mat-raised-button [color]="color()" [disabled]="isDisabled()" [routerLink]="destination">
+          <mat-icon>{{ icon() }}</mat-icon>
+          {{ label() }}
+        </a>
+      }
+    } @else {
+      <button mat-raised-button type="button" [color]="color()" [disabled]="isDisabled()">
+        <mat-icon>{{ icon() }}</mat-icon>
+        {{ label() }}
+      </button>
+    }
   }
 }

@@ -1,56 +1,54 @@
 @use "variables";
 
+$filter-min-width: 160px;
+
 :host {
   form {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 1.75rem;
-    padding: 1.75rem;
-    margin: 2rem;
-    margin-bottom: 0;
-    min-width: fit-content;
-    border-radius: var(--mat-card-elevated-container-shape);
-    background-color: var(--mat-card-elevated-container-color);
-    box-shadow: var(--mat-card-elevated-container-elevation);
+    gap: variables.$space-sm variables.$space-md;
+    padding: clamp(variables.$space-sm, 2vw, 20px);
+    border: variables.$border-width solid variables.$surface-border;
+    border-radius: variables.$surface-radius;
+    background: variables.$surface-panel;
 
     > div {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 1.75rem;
+      gap: variables.$space-sm variables.$space-md;
       flex: 1 0 100%;
       width: 100%;
-      padding-bottom: 1rem;
+      padding-bottom: variables.$space-md;
 
       > * {
-        flex: 1;
+        flex: 1 1 $filter-min-width;
+        min-width: 0;
       }
 
-      &:first-child > :not(:first-child) {
-        flex: 0;
-        margin: auto;
+      &:first-child {
+        align-items: center;
+
+        > cn-toggle {
+          flex: 0 0 auto;
+        }
       }
 
-      &.no-space {
+      &.cn-no-space {
         padding-bottom: 0;
       }
 
-      &.checks {
+      &.cn-checks {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, $filter-min-width), 1fr));
 
         @media (min-width: variables.$desktop-small) {
           grid-template-columns: repeat(3, 1fr);
         }
 
         @media (min-width: variables.$desktop-large) {
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, $filter-min-width), 1fr));
         }
       }
-    }
-
-    @media (max-width: variables.$desktop-tiny) {
-      margin: 1rem;
-      margin-bottom: 0;
     }
   }
 }

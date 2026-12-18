@@ -1,9 +1,6 @@
 @use "@angular/material" as material;
 @use "variables";
-@use "grids";
-@use "wiki";
 @use "override/button";
-@use "override/card";
 @use "override/checkbox";
 @use "override/divider";
 @use "override/input";
@@ -25,11 +22,17 @@ html {
   min-width: variables.$min-width;
 }
 
+:root {
+  --cn-header-height: #{variables.$header-height};
+}
+
 body {
   min-height: 100%;
   min-width: variables.$min-width;
   display: flex;
   flex-direction: column;
+  background: variables.$surface-canvas;
+  color: variables.$cn-color-400;
 }
 
 html,
@@ -39,7 +42,7 @@ body {
 }
 
 p {
-  margin-bottom: 1rem;
+  margin-bottom: variables.$space-md;
 }
 
 ul,
@@ -61,16 +64,25 @@ a {
   }
 }
 
-div.cn-section-content {
-  padding-left: 2rem;
-  line-height: 1.5;
+:focus-visible {
+  outline: variables.$focus-width solid variables.$cn-color-500;
+  outline-offset: variables.$focus-offset;
+}
 
-  > mat-divider {
-    margin: 0.75rem 33%;
+cn-section > .cn-section-content {
+  line-height: 1.65;
+
+  > span,
+  > ul {
+    max-width: variables.$prose-width;
   }
 
-  > *.eop {
-    margin-bottom: 0.5rem;
+  > mat-divider {
+    margin: variables.$space-sm 33%;
+  }
+
+  > .cn-eop {
+    margin-bottom: variables.$space-xs;
   }
 
   > span {
@@ -78,10 +90,10 @@ div.cn-section-content {
   }
 
   > ul {
-    margin: 0.25rem 0;
+    margin: variables.$space-2xs 0;
   }
 
   ul {
-    padding-left: 1rem;
+    padding-left: variables.$space-md;
   }
 }

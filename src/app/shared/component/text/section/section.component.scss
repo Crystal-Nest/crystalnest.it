@@ -1,37 +1,41 @@
 @use "variables";
 
 :host {
+  display: block;
+  margin-bottom: variables.$space-xl;
   color: variables.$cn-color-400;
 
   > a {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: variables.$space-xs;
     width: fit-content;
+    max-width: 100%;
     text-decoration: none;
     color: inherit;
 
-    &:hover {
-      filter: variables.$hover-filter;
-
-      > mat-icon {
-        visibility: visible;
-      }
+    &:hover,
+    &:focus-visible {
+      color: variables.$cn-color-500;
     }
 
     > mat-icon {
-      visibility: hidden;
+      order: 1;
       min-width: variables.$icon-min-width;
+      color: variables.$text-muted;
     }
 
     > h1 {
-      font-size: 2em;
-      font-weight: 400;
+      margin: 0;
+      font-size: clamp(variables.$space-lg, 4vw, variables.$space-xl);
+      font-weight: variables.$weight-heading;
+      line-height: 1.2;
+      letter-spacing: variables.$heading-tracking;
     }
   }
 
   > mat-divider {
-    margin: variables.$divider-margin;
+    margin: variables.$space-sm 0 variables.$space-md;
+    border-top-color: variables.$surface-border;
   }
 }

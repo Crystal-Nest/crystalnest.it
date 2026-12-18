@@ -1,17 +1,19 @@
 <section>
-  <img src="/assets/images/home-round.png" />
-  <span class="title">Crystal Nest</span>
-  <span class="subtitle" i18n="@@home.tagline">home.tagline</span>
-  <div class="nav-buttons">
-    <cn-button icon="build" i18n-label="@@home.createMod" label="home.createMod" routerLink="/generator" />
-    <cn-button icon="search" i18n-label="@@home.browseMods" label="home.browseMods" routerLink="/mods" />
+  <img alt="" src="/assets/images/home-round.png" />
+  <div class="cn-intro">
+    <h1>Crystal Nest</h1>
+    <p i18n="@@home.tagline">home.tagline</p>
+    <div class="cn-nav-buttons">
+      <cn-button icon="search" i18n-label="@@home.browseMods" label="home.browseMods" route="/mods" />
+      <cn-button icon="build" i18n-label="@@home.createMod" label="home.createMod" route="/generator" [outlined]="true" />
+    </div>
   </div>
-  <ul class="cn-grid-small">
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/github/github128.png" link="https://github.com/Crystal-Nest" /></li>
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/modrinth/modrinth128.png" link="https://modrinth.com/organization/crystal-nest" /></li>
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/curseforge/curseforge128.png" link="https://www.curseforge.com/members/crystalspider/projects" /></li>
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/discord/discord128.png" link="https://discord.gg/BP6EdBfAmt" /></li>
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/kofi/kofi128.png" link="https://ko-fi.com/crystalspider" /></li>
-    <li class="cn-cell-2"><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/patreon/patreon128.png" link="https://www.patreon.com/crystalspider" /></li>
+  <ul>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/github/github128.png" link="https://github.com/Crystal-Nest" /></li>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/modrinth/modrinth128.png" link="https://modrinth.com/organization/crystal-nest" /></li>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/curseforge/curseforge128.png" link="https://www.curseforge.com/members/crystalspider/projects" /></li>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/discord/discord128.png" link="https://discord.gg/BP6EdBfAmt" /></li>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/kofi/kofi128.png" link="https://ko-fi.com/crystalspider" /></li>
+    <li><cn-link-button icon="https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/patreon/patreon128.png" link="https://www.patreon.com/crystalspider" /></li>
   </ul>
 </section>

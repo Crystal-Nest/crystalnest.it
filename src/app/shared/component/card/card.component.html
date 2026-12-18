@@ -2,18 +2,18 @@
 @let info = details();
 <mat-card role="listitem">
   <mat-card-header>
-    <img mat-card-avatar [src]="info.picture" />
+    <img alt="" mat-card-avatar [src]="info.picture" />
     <mat-card-title>{{ item.title }}</mat-card-title>
     <mat-card-subtitle>{{ item.subtitle }}</mat-card-subtitle>
   </mat-card-header>
-  <img mat-card-image [src]="info.preview" />
+  <img alt="" class="cn-preview" loading="lazy" mat-card-image [src]="info.preview" />
   <mat-card-content>
-    <markdown class="description" [class.scrollable-bottom]="scrollableBottom()" [class.scrollable-top]="scrollableTop()" [data]="item.description" (ready)="updateScrollState()" (scroll)="updateScrollState()" />
-    <div class="cn-grid-tiny details">
-      <cn-label class="cn-cell-12" label="Minecraft" [value]="item.versions" />
-      <cn-label class="cn-cell-12" i18n-label="@@mods.card.loader" label="mods.card.loader" [icons]="item.loaders" [value]="info.loaders" />
-      <cn-label class="cn-cell-12" i18n-label="@@mods.card.side" label="mods.card.side" [icons]="info.sideIcon" [value]="info.side" />
-      <div class="cn-cell-12 releases">
+    <markdown class="cn-description" [class.cn-scrollable-bottom]="scrollableBottom()" [class.cn-scrollable-top]="scrollableTop()" [data]="item.description" (ready)="updateScrollState()" (scroll)="updateScrollState()" />
+    <div class="cn-details">
+      <cn-label label="Minecraft" [value]="item.versions" />
+      <cn-label i18n-label="@@mods.card.loader" label="mods.card.loader" [icons]="item.loaders" [value]="info.loaders" />
+      <cn-label i18n-label="@@mods.card.side" label="mods.card.side" [icons]="info.sideIcon" [value]="info.side" />
+      <div class="cn-releases">
         <cn-label i18n-label="@@mods.card.release" label="mods.card.release" [value]="item.stable" />
         @if (item.stable !== item.latest) {
           <cn-label i18n-label="@@mods.card.prerelease" label="mods.card.prerelease" [value]="item.latest" />

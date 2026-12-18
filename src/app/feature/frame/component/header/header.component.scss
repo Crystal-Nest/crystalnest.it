@@ -1,5 +1,11 @@
 @use "variables";
 
+$header-brand-height: 40px;
+$header-brand-size: 22px;
+$nav-item-height: 36px;
+$support-icon-height: 24px;
+$menu-trigger-size: 44px;
+
 :host {
   position: sticky;
   top: 0;
@@ -7,114 +13,109 @@
 
   header {
     display: flex;
-    background-color: variables.$cn-color-700;
+    background-color: variables.$surface-canvas;
     color: variables.$cn-color-400;
-    height: variables.$header-height;
-    padding: 1rem;
+    height: var(--cn-header-height);
+    padding: variables.$space-md variables.$page-gutter;
+    border-bottom: variables.$border-width solid variables.$surface-border;
 
     nav {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: variables.$space-md;
       width: 100%;
+      max-width: variables.$page-width;
+      margin-inline: auto;
 
       ul {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        height: 2rem;
+        gap: variables.$space-xs;
+        height: variables.$nav-icon-size;
         list-style: none;
 
-        &.navigation {
-          gap: min(0.75rem, 2%);
+        &.cn-navigation {
+          gap: variables.$space-2xs;
 
           > li {
-            transition-duration: 0.2s;
-            border-bottom: 0 solid variables.$cn-color-a700;
-            border-radius: 0.25rem;
+            border-radius: variables.$radius-small;
             white-space: nowrap;
 
             &:first-child {
-              height: 3rem;
-              font-size: 2rem;
-              margin-right: 0.75rem;
+              height: $header-brand-height;
+              font-size: $header-brand-size;
+              font-weight: 600;
+              margin-right: variables.$space-sm;
 
               > :first-child {
                 display: none;
               }
             }
 
-            &.active {
-              height: 2rem;
-              transform: translateY(-0.25rem);
-              border-bottom-width: 0.25rem;
+            &:not(:first-child, .cn-menu) {
+              height: $nav-item-height;
+              color: variables.$text-muted;
             }
 
-            &.menu {
+            &:not(:first-child, .cn-menu):hover {
+              background: variables.$surface-raised;
+            }
+
+            &.cn-active:not(:first-child, .cn-menu) {
+              background: variables.$accent-tint;
+              color: variables.$cn-color-500;
+            }
+
+            &.cn-menu {
               display: none;
             }
           }
         }
 
-        &.support {
-          justify-content: end;
+        &.cn-support {
+          flex-shrink: 0;
 
           > .mat-divider {
-            height: 1.5rem;
+            height: $support-icon-height;
           }
         }
 
         > li {
-          height: 1.5rem;
-          font-size: 1rem;
+          height: $support-icon-height;
+          font-size: variables.$text-body;
         }
 
         @media (max-width: variables.$desktop) {
-          &.support {
+          &.cn-support {
             display: grid;
             align-content: center;
-            justify-self: end;
-            grid-column-end: span 1;
-            grid-template-columns: 1fr 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
+            grid-template-columns: repeat(3, auto);
             gap: variables.$grid-gap-tiny;
-            width: 6rem;
-
-            > li {
-              justify-self: end;
-            }
 
             > .mat-divider {
               display: none;
             }
           }
-
-          &.navigation {
-            grid-column-end: span 11;
-
-            > li:first-child {
-              margin-right: 0;
-            }
-          }
         }
 
         @media (max-width: variables.$desktop-small) {
-          &.support {
+          &.cn-support {
             display: none;
           }
-          &.navigation {
-            grid-column-end: span 12;
+          &.cn-navigation {
+            flex: 1;
 
             > li:first-child {
               margin-right: auto;
             }
           }
-        }
 
-        @media (max-width: variables.$desktop-small) {
-          &.navigation > li {
+          &.cn-navigation > li {
             &:not(:first-child) {
               display: none;
             }
-            &.menu {
+            &.cn-menu {
               display: flex;
               align-items: center;
               width: fit-content;
@@ -122,9 +123,9 @@
 
               > mat-icon {
                 cursor: pointer;
-                width: 2.75rem;
-                height: 2.75rem;
-                font-size: 2.75rem;
+                width: $menu-trigger-size;
+                height: $menu-trigger-size;
+                font-size: $menu-trigger-size;
 
                 &:hover {
                   filter: variables.$hover-filter;
@@ -139,25 +140,25 @@
         }
 
         @media (max-width: variables.$mobile-small) {
-          &.navigation > li {
+          &.cn-navigation > li {
             &:first-child {
-              height: 2.5rem;
+              height: $header-brand-height;
               margin-left: auto;
 
               > :first-child {
                 display: inline;
-                font-size: 1.5rem;
-                margin-right: 1rem;
+                font-size: $support-icon-height;
+                margin-right: variables.$space-md;
               }
 
               > :not(:first-child) {
                 display: none;
               }
             }
-            &.menu > mat-icon {
-              width: 2.5rem;
-              height: 2.5rem;
-              font-size: 2.5rem;
+            &.cn-menu > mat-icon {
+              width: $header-brand-height;
+              height: $header-brand-height;
+              font-size: $header-brand-height;
             }
           }
         }
@@ -166,12 +167,12 @@
   }
 }
 
-.menu-content {
+.cn-menu-content {
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 0.5rem;
-  font-size: 1.25rem;
+  gap: variables.$space-xs;
+  font-size: variables.$text-lead;
   color: variables.$cn-color-400;
 
   > * {
@@ -182,8 +183,8 @@
     }
 
     &:not(:last-child) {
-      border-bottom: 1px solid variables.$cn-color-a700;
-      padding-bottom: 0.5rem;
+      border-bottom: variables.$border-width solid variables.$surface-border;
+      padding-bottom: variables.$space-xs;
     }
 
     @media (max-width: variables.$mobile-small) {

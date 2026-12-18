@@ -3,14 +3,17 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, input 
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { loadWikiPage, wikiPath } from './wiki-catalog';
+import { WikiContentComponent } from './wiki-content.component';
 
 import { CoreStore } from '~cn/core/store/core.store';
 import { ErrorComponent } from '~cn/feature/error/error.component';
+import { ButtonComponent } from '~cn/shared/component/button/button/button.component';
 
 @Component({
   selector: 'cn-wiki-article',
-  imports: [ErrorComponent, RouterLink, RouterLinkActive],
+  imports: [ButtonComponent, ErrorComponent, RouterLink, RouterLinkActive, WikiContentComponent],
   templateUrl: './wiki-article.component.html',
+  styleUrl: './wiki-article.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WikiArticleComponent {

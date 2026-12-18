@@ -1,13 +1,22 @@
 @use "variables";
 
+$generator-form-width: 1160px;
+
 :host {
-  padding: 2rem;
-  padding-top: 1rem;
-  padding-left: 0.75rem;
+  display: block;
+  width: min(100% - 2 * variables.$page-gutter, variables.$page-width);
+  margin: variables.$page-spacing auto;
+
+  cn-generator-form {
+    display: block;
+    max-width: $generator-form-width;
+  }
 
   .cn-no-form-message {
-    padding: 1rem 0;
-    font-size: larger;
+    margin-top: variables.$space-md;
+    padding: variables.$space-md;
+    border-radius: variables.$surface-radius;
+    background: variables.$accent-tint;
     display: none;
   }
 

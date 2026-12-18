@@ -1,15 +1,12 @@
-@use "variables";
-
 :host {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-height: 100dvh;
 
   .cn-main-content {
-    min-height: calc(100vh - (variables.$footer-height - variables.$header-height));
-    height: fit-content;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 1 0 auto;
   }
 }

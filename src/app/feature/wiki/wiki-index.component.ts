@@ -7,6 +7,7 @@ import { projectWiki, wikiProjects } from './wiki-catalog';
   selector: 'cn-wiki-index',
   imports: [RouterLink],
   templateUrl: './wiki-index.component.html',
+  styleUrl: './wiki-index.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WikiIndexComponent {

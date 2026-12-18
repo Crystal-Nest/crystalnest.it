@@ -1,115 +1,105 @@
 @use "variables";
 
+$hero-padding: 64px;
+$hero-logo-width: 224px;
+$compact-logo-width: 128px;
+$hero-heading-size: clamp(38px, 6vw, 80px);
+$hero-tagline-width: 35ch;
+$hero-overlay: rgba(variables.$cn-color-700, 0.78);
+
 :host {
-  display: flex;
+  display: grid;
+  flex: 1;
   align-items: center;
-  justify-content: center;
-  height: 100%;
-  background: url("/assets/images/crystal-cave-wall.png") #00000090;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background-blend-mode: darken;
+  padding: clamp(variables.$space-lg, 5vw, $hero-padding) variables.$page-gutter;
 
   > section {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "intro logo" "links logo";
+    gap: variables.$space-lg variables.$space-xl;
     align-items: center;
-    justify-content: center;
-    padding: 4rem;
-    min-width: variables.$mobile;
-    max-width: 60rem;
+    width: 100%;
+    max-width: variables.$page-width;
+    margin-inline: auto;
+    padding: clamp(variables.$text-lead, 5vw, $hero-padding);
+    border: variables.$border-width solid variables.$surface-border;
+    border-radius: variables.$surface-radius;
+    background:
+      linear-gradient(105deg, variables.$cn-color-700 15%, $hero-overlay 62%, rgba(variables.$cn-color-700, 0.52)),
+      url("/assets/images/crystal-cave-wall.png") center / cover;
+  }
 
-    > img {
-      height: 14rem;
-      margin-bottom: 1rem;
+  .cn-intro {
+    grid-area: intro;
+
+    h1 {
+      margin: 0 0 variables.$space-sm;
+      font-size: $hero-heading-size;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
     }
 
-    > span {
-      text-align: center;
-    }
-
-    > .title {
-      font-size: 6rem;
-      font-weight: 600;
-      margin-bottom: 2rem;
-      -webkit-background-clip: text;
-      background-clip: text;
-      background-color: variables.$cn-color-300;
-      background-image: linear-gradient(180deg, variables.$cn-color-300 50%, variables.$cn-color-600 100%);
-      background-size: 100%;
-      -webkit-text-fill-color: transparent;
-      -moz-text-fill-color: transparent;
-      color: transparent;
-      white-space: nowrap;
-    }
-
-    > .subtitle {
-      font-size: 2rem;
-      font-weight: 400;
+    p {
+      max-width: $hero-tagline-width;
+      margin-bottom: variables.$space-lg;
       color: variables.$cn-color-400;
-      margin-bottom: 2rem;
+      font-size: clamp(variables.$text-body, 2vw, variables.$text-lead);
+      line-height: 1.6;
+    }
+  }
+
+  .cn-nav-buttons,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: variables.$space-sm;
+  }
+
+  img {
+    grid-area: logo;
+    justify-self: center;
+    width: min(100%, $hero-logo-width);
+    height: auto;
+    border-radius: 50%;
+    background: variables.$surface-panel;
+  }
+
+  ul {
+    grid-area: links;
+    list-style: none;
+    gap: variables.$space-xs;
+
+    li {
+      width: variables.$nav-icon-size;
+      height: variables.$nav-icon-size;
+      border-radius: variables.$radius-small;
+    }
+  }
+
+  @media (max-width: variables.$desktop-tiny) {
+    > section {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "logo" "intro" "links";
+      gap: variables.$space-md;
+      text-align: center;
+      background:
+        linear-gradient(rgba(variables.$cn-color-700, 0.74), variables.$cn-color-700),
+        url("/assets/images/crystal-cave-wall.png") center / cover;
     }
 
-    > .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      width: 70%;
-      margin-bottom: 2rem;
+    img {
+      width: min(100%, $compact-logo-width);
     }
 
-    > ul {
-      list-style: none;
-
-      > li {
-        height: 4rem;
-      }
+    .cn-intro p {
+      margin-inline: auto;
     }
 
-    @media (max-width: variables.$desktop-tiny) {
-      padding: 2rem;
-      min-width: 0;
-
-      > img {
-        height: 12rem;
-      }
-
-      .title {
-        font-size: 4.5rem;
-      }
-
-      .subtitle {
-        font-size: 1.5rem;
-      }
-
-      > .nav-buttons {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: variables.$mobile) {
-      > img {
-        height: 10rem;
-      }
-
-      .title {
-        font-size: 2.75rem;
-        margin-bottom: 1rem;
-      }
-
-      .subtitle {
-        font-size: 1.25rem;
-      }
-
-      > .nav-buttons {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      > ul > li {
-        grid-column-end: span 4;
-      }
+    .cn-nav-buttons,
+    ul {
+      justify-content: center;
     }
   }
 }

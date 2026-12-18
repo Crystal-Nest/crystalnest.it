@@ -1,27 +1,54 @@
 @use "variables";
 
+$short-step-height: 156px;
+$checkbox-hint-offset: 20px;
+
 :host {
   form {
-    min-width: variables.$mobile - 4rem - 2rem;
-    padding-top: 1rem;
+    margin: variables.$space-md 0;
+    padding: clamp(variables.$space-xs, 2vw, variables.$space-md);
+    border: variables.$border-width solid variables.$surface-border;
+    border-radius: variables.$surface-radius;
+    background: variables.$surface-panel;
 
-    cn-checkbox {
-      &.horizontal {
-        padding-bottom: 1.25rem;
+    .cn-step-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: variables.$grid-gap;
+
+      &.cn-two-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        cn-checkbox {
+          padding-bottom: $checkbox-hint-offset;
+        }
       }
-      &.vertical {
-        padding-bottom: 0.75rem;
+
+      > * {
+        min-width: 0;
+      }
+
+      .cn-full-width {
+        grid-column: 1 / -1;
+      }
+
+      cn-checkbox {
+        padding-bottom: variables.$space-sm;
       }
     }
 
-    .short-step {
+    .cn-short-step {
       align-items: center;
-      height: 156px;
+      min-height: $short-step-height;
     }
 
-    .form-footer {
-      padding: 1.5rem;
-      padding-bottom: 0;
+    .cn-form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: variables.$grid-gap;
+      padding: variables.$space-lg clamp(variables.$space-xs, 3vw, variables.$space-lg) 0;
     }
   }
 }

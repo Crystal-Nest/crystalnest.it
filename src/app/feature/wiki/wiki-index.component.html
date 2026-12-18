@@ -1,7 +1,7 @@
-<section class="wiki">
+<section class="cn-wiki">
   <h1 i18n="@@wiki">wiki</h1>
   <p i18n="@@wikiIntro">wikiIntro</p>
-  <ul class="wiki-grid">
+  <ul class="cn-wiki-grid">
     @for (project of projects; track project.id) {
       <li><a [routerLink]="projectWiki(project.id)">{{ project.title }} <span>{{ project.editions[0]?.title }}</span></a></li>
     }

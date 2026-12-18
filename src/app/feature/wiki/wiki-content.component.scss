@@ -1,0 +1,47 @@
+@use "variables";
+
+cn-wiki-content {
+  display: block;
+
+  p,
+  ul,
+  ol {
+    max-width: variables.$prose-width;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: variables.$space-lg;
+    margin-block: variables.$space-xs variables.$space-md;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-block: variables.$space-md;
+  }
+
+  th,
+  td {
+    padding: variables.$space-xs variables.$space-sm;
+    border: variables.$border-width solid variables.$surface-border;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: variables.$space-sm;
+    margin-block: variables.$space-sm variables.$space-md;
+    border-radius: variables.$radius-small;
+    background: variables.$surface-panel;
+  }
+
+  :not(pre) > code {
+    background: variables.$surface-raised;
+    padding-inline: variables.$space-2xs;
+  }
+}

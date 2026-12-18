@@ -1,27 +1,38 @@
 @use "variables";
 
+$catalogue-card-min-width: 384px;
+
 :host {
-  > section {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 2rem;
-    padding: 2rem;
+  display: block;
+  width: min(100% - 2 * variables.$page-gutter, variables.$page-width);
+  margin: variables.$page-spacing auto;
+}
 
-    > * {
-      min-width: 24rem;
-    }
+h1 {
+  margin: 0 0 variables.$space-md;
+  font-size: variables.$page-heading;
+  font-weight: variables.$weight-heading;
+  line-height: 1.15;
+  letter-spacing: variables.$heading-tracking;
+}
 
-    @media (max-width: variables.$desktop-tiny) {
-      padding: 1rem;
+.cn-catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $catalogue-card-min-width), 1fr));
+  gap: variables.$space-md;
+  margin-top: variables.$space-md;
 
-      > * {
-        min-width: 16rem;
-      }
-    }
-
-    > span {
-      text-align: center;
-      margin-top: 3rem;
-    }
+  > cn-card {
+    min-width: 0;
   }
+}
+
+.cn-catalogue-status {
+  margin: variables.$space-md 0 0;
+  padding: variables.$space-xl variables.$space-md;
+  border: variables.$border-width solid variables.$surface-border;
+  border-radius: variables.$surface-radius;
+  background: variables.$surface-panel;
+  color: variables.$text-muted;
+  text-align: center;
 }

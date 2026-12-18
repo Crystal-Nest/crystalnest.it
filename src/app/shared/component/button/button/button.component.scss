@@ -1,0 +1,9 @@
+@use "@angular/material" as material;
+@use "variables";
+
+a {
+  @include material.button-overrides((
+    protected-container-shape: variables.$radius-small,
+    outlined-container-shape: variables.$radius-small
+  ));
+}

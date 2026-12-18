@@ -1,7 +1,7 @@
+@use "variables";
+
 :host {
-  height: 100%;
-  flex: 1;
-  padding: 2rem;
-  padding-top: 1rem;
-  padding-left: 0.75rem;
+  display: block;
+  width: min(100% - 2 * variables.$page-gutter, variables.$page-width);
+  margin: variables.$page-spacing auto;
 }

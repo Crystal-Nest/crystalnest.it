@@ -1,0 +1,140 @@
+@use "variables" as theme;
+
+$sidebar-min-width: 144px;
+$sidebar-max-width: 224px;
+$outline-max-width: 208px;
+$sticky-offset: calc(var(--cn-header-height) + #{theme.$space-md});
+
+.cn-wiki {
+  width: min(100% - 2 * theme.$page-gutter, theme.$page-width);
+  margin: theme.$page-spacing auto;
+  line-height: 1.65;
+}
+
+h1 {
+  margin-bottom: theme.$space-md;
+  font-size: theme.$page-heading;
+  line-height: 1.15;
+  letter-spacing: theme.$heading-tracking;
+}
+
+.cn-wiki-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: theme.$space-sm theme.$space-lg;
+  padding-bottom: theme.$space-md;
+  border-bottom: theme.$border-width solid theme.$surface-border;
+}
+
+select {
+  max-width: 100%;
+  padding: theme.$space-xs;
+  border: theme.$border-width solid theme.$surface-border;
+  border-radius: theme.$radius-small;
+  color: theme.$cn-color-400;
+  background: theme.$surface-panel;
+  font: inherit;
+}
+
+.cn-wiki-layout {
+  display: grid;
+  grid-template-columns: clamp($sidebar-min-width, 16%, $sidebar-max-width) minmax(0, 1fr);
+  align-items: start;
+  gap: theme.$space-lg;
+  margin-top: theme.$space-lg;
+}
+
+.cn-wiki-pages,
+.cn-wiki-outline {
+  position: sticky;
+  top: $sticky-offset;
+  max-height: calc(100dvh - $sticky-offset - theme.$space-md);
+  overflow: auto;
+  border: theme.$border-width solid theme.$surface-border;
+  border-radius: theme.$surface-radius;
+  background: theme.$surface-panel;
+  padding: theme.$space-sm;
+  font-size: theme.$text-small;
+
+  ul {
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: theme.$space-compact theme.$space-xs;
+    border-radius: theme.$radius-compact;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      background: theme.$surface-raised;
+    }
+
+    &.cn-current {
+      color: theme.$cn-color-500;
+      background: theme.$accent-tint;
+    }
+  }
+}
+
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cn-archive {
+  padding: theme.$space-xs theme.$space-sm;
+  border-inline-start: theme.$space-2xs solid theme.$cn-color-500;
+  background: theme.$accent-tint;
+}
+
+.cn-wiki-heading {
+  margin: theme.$space-lg 0 theme.$space-sm;
+  scroll-margin-top: $sticky-offset;
+  font-size: theme.$text-medium;
+  font-weight: theme.$weight-heading;
+
+  &[aria-level="2"] {
+    font-size: theme.$space-lg;
+  }
+
+  a {
+    font-size: 0.9em;
+    margin-inline-start: theme.$space-2xs;
+  }
+}
+
+.cn-report-docs {
+  display: inline-block;
+  margin-block-start: theme.$space-lg;
+}
+
+@media (min-width: theme.$desktop-large) {
+  .cn-wiki-layout:has(.cn-wiki-outline) {
+    grid-template-columns: clamp($sidebar-min-width, 16%, $sidebar-max-width) minmax(0, 1fr) clamp($sidebar-min-width, 14%, $outline-max-width);
+  }
+}
+
+@media (width < theme.$desktop-large) {
+  .cn-wiki-outline {
+    display: none;
+  }
+}
+
+@media (max-width: theme.$desktop-tiny) {
+  .cn-wiki-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cn-wiki-pages {
+    position: static;
+    max-height: none;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+}
