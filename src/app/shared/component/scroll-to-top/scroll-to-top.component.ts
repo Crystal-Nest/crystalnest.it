@@ -1,8 +1,8 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import {Component, ChangeDetectionStrategy, inject, signal} from '@angular/core';
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 
-import { SCROLL_TO_TOP_OPTIONS } from './model/scroll-to-top-options.const';
+import {SCROLL_TO_TOP_OPTIONS} from './model/scroll-to-top-options.const';
 
 /**
  * Scroll-to-top component.
@@ -19,8 +19,8 @@ import { SCROLL_TO_TOP_OPTIONS } from './model/scroll-to-top-options.const';
   styleUrl: './scroll-to-top.component.scss',
   host: {
     '[class.visible]': 'visible()',
-    '(window:scroll)': 'updateVisibility()',
-  },
+    '(window:scroll)': 'updateVisibility()'
+  }
 })
 export class ScrollToTopComponent {
   private readonly scrollToTopOptions = inject(SCROLL_TO_TOP_OPTIONS);
@@ -35,12 +35,12 @@ export class ScrollToTopComponent {
   public scroll() {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: 'smooth'
     });
   }
 
   protected updateVisibility(): void {
-    const { minScrollHeight, minPageHeight } = this.scrollToTopOptions;
+    const {minScrollHeight, minPageHeight} = this.scrollToTopOptions;
     this.visible.set(window.scrollY > minScrollHeight && document.body.scrollHeight > minPageHeight);
   }
 }

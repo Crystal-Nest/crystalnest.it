@@ -32,6 +32,8 @@ Use Node.js 24 and the pnpm version pinned in `package.json`. Run `pnpm install 
 
 The ESLint flat config preserves the existing rules where supported. It uses ESLint Stylistic for migrated formatting rules, Import X and RxJS X for ESLint 10 compatibility, and the SonarJS and JSDoc plugins for code and documentation checks. Run `pnpm eslint:fix` to apply ESLint's automatic fixes.
 
+Use short relative imports for nearby files and the `~cn/` aliases in `tsconfig.json` for paths that would otherwise be long (for example, `~cn/ui/button`).
+
 The production build compiles wiki Markdown and prerenders the site, including the generator and catalogue layouts. The browser still fetches repository data and template archives from their original APIs. Existing `/#/generator`, `/#/versioning`, and `/#/mods` bookmarks redirect to the corresponding prerendered pages.
 
 `pnpm build` writes to `docs/`, the existing GitHub Pages publishing directory. Keep the existing Cloudflare routing for `/api/workers/*`; Pages does not serve those endpoints.

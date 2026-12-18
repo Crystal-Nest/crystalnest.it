@@ -1,16 +1,16 @@
-import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {Component, OnInit, ChangeDetectionStrategy, input} from '@angular/core';
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
 
-import { ModsForm } from '../../model/mods-form.interface';
+import {FormComponent} from '~cn/core/abstract/form-component';
+import {FormType} from '~cn/model/form-type';
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+import {MOD_LOADERS} from '~cn/model/mod-loader';
+import {CheckboxComponent} from '~cn/ui/checkbox';
+import {InputComponent} from '~cn/ui/input';
+import {SelectComponent} from '~cn/ui/select';
+import {ToggleComponent} from '~cn/ui/toggle';
 
-import { FormComponent } from '~cn/core/abstract/form-component';
-import { FormType } from '~cn/core/model/form-type.type';
-import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
-import { MOD_LOADERS } from '~cn/core/model/mod-loader.type';
-import { CheckboxComponent } from '~cn/shared/component/form/checkbox/checkbox.component';
-import { InputComponent } from '~cn/shared/component/form/input/input.component';
-import { SelectComponent } from '~cn/shared/component/form/select/select.component';
-import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.component';
+import {ModsForm} from '../../model/mods-form.interface';
 
 /**
  * Generator form.
@@ -23,10 +23,16 @@ import { ToggleComponent } from '~cn/shared/component/form/toggle/toggle.compone
  */
 @Component({
   selector: 'cn-mods-form',
-  imports: [ReactiveFormsModule, CheckboxComponent, ToggleComponent, InputComponent, SelectComponent],
+  imports: [
+    ReactiveFormsModule,
+    CheckboxComponent,
+    ToggleComponent,
+    InputComponent,
+    SelectComponent
+  ],
   templateUrl: './mods-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './mods-form.component.scss',
+  styleUrl: './mods-form.component.scss'
 })
 export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit {
   public readonly minecraftVersions = input.required<Record<MinecraftVersion, MinecraftVersion>>();
@@ -57,12 +63,12 @@ export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit
   public ngOnInit(): void {
     this.formChanges(
       () => this.emitSubmit(),
-      ([prev, curr]) => Object.keys(prev).length !== Object.keys(curr).length || (Object.keys(prev) as (keyof ModsForm)[]).some((key) => key !== 'advanced' && prev[key] !== curr[key]),
-      this.waitBeforeFilteringTime,
+      ([prev, curr]) => Object.keys(prev).length !== Object.keys(curr).length || (Object.keys(prev) as (keyof ModsForm)[]).some(key => key !== 'advanced' && prev[key] !== curr[key]),
+      this.waitBeforeFilteringTime
     );
     this.valueChanges(
       'advanced',
-      (value) => {
+      value => {
         const toggle = value ? 'enable' : 'disable';
         this.form.controls.versions[toggle]();
         this.form.controls.loaders[toggle]();
@@ -73,7 +79,7 @@ export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit
         this.form.controls.template[toggle]();
         this.form.controls.stable[toggle]();
       },
-      (_, index) => index > 0 && this.validity,
+      (_, index) => index > 0 && this.validity
     );
   }
 
@@ -85,16 +91,16 @@ export class ModsFormComponent extends FormComponent<ModsForm> implements OnInit
    */
   protected override initForm(): FormType<ModsForm> {
     return {
-      query: new FormControl('', { nonNullable: true }),
-      advanced: new FormControl(false, { nonNullable: true }),
-      versions: new FormControl([], { nonNullable: true }),
-      loaders: new FormControl([], { nonNullable: true }),
+      query: new FormControl('', {nonNullable: true}),
+      advanced: new FormControl(false, {nonNullable: true}),
+      versions: new FormControl([], {nonNullable: true}),
+      loaders: new FormControl([], {nonNullable: true}),
       client: new FormControl(null),
       server: new FormControl(null),
-      wiki: new FormControl(false, { nonNullable: true }),
-      api: new FormControl(false, { nonNullable: true }),
-      template: new FormControl(false, { nonNullable: true }),
-      stable: new FormControl(false, { nonNullable: true }),
+      wiki: new FormControl(false, {nonNullable: true}),
+      api: new FormControl(false, {nonNullable: true}),
+      template: new FormControl(false, {nonNullable: true}),
+      stable: new FormControl(false, {nonNullable: true})
     };
   }
 }

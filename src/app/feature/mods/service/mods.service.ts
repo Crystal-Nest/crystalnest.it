@@ -1,8 +1,8 @@
 import {Injectable} from '@angular/core';
 
-import {ModsQuery} from '../model/mods-query.interface';
+import {Service} from '~cn/http/service';
 
-import {Service} from '~cn/core/service/service.service';
+import {ModsQuery} from '../model/mods-query.interface';
 
 /**
  * Handles HTTP calls regarding the list of public mods.

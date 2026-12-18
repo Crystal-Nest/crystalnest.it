@@ -1,19 +1,19 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Title } from '@angular/platform-browser';
-import { NavigationEnd, Router } from '@angular/router';
-import { Events } from '@ngrx/signals/events';
-import { filter, map, switchMap } from 'rxjs';
+import {Component, ChangeDetectionStrategy, inject} from '@angular/core';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {Title} from '@angular/platform-browser';
+import {NavigationEnd, Router} from '@angular/router';
+import {Events} from '@ngrx/signals/events';
+import {filter, map, switchMap} from 'rxjs';
 
-import { FooterComponent } from './component/footer/footer.component';
-import { HeaderComponent } from './component/header/header.component';
-import { LoaderComponent } from './component/loader/loader.component';
+import {SubscriberComponent} from '~cn/core/abstract/subscriber.component';
+import {CoreStore, coreEvents} from '~cn/core-store';
+import {ROUTE, isValidRoute} from '~cn/model/route';
+import {SnackBarComponent} from '~cn/ui/snack-bar';
+import type {loadWikiPage} from '~cn/wiki/catalog';
 
-import { SubscriberComponent } from '~cn/core/abstract/subscriber.component';
-import { ROUTE, isValidRoute } from '~cn/core/model/route.enum';
-import { CoreStore, coreEvents } from '~cn/core/store/core.store';
-import type { loadWikiPage } from '~cn/feature/wiki/wiki-catalog';
-import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.component';
+import {FooterComponent} from './component/footer/footer.component';
+import {HeaderComponent} from './component/header/header.component';
+import {LoaderComponent} from './component/loader/loader.component';
 
 /**
  * Frame component.
@@ -27,12 +27,15 @@ import { SnackBarComponent } from '~cn/shared/component/snack-bar/snack-bar.comp
   imports: [LoaderComponent, HeaderComponent, FooterComponent],
   templateUrl: './frame.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './frame.component.scss',
+  styleUrl: './frame.component.scss'
 })
 export class FrameComponent extends SubscriberComponent {
   protected readonly store = inject(CoreStore);
+
   private readonly router = inject(Router);
+
   private readonly title = inject(Title);
+
   private readonly snackBar = inject(MatSnackBar);
 
   /**
@@ -49,23 +52,22 @@ export class FrameComponent extends SubscriberComponent {
    */
   public constructor() {
     super();
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), this.takeUntil()).subscribe((event) => {
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd), this.takeUntil()).subscribe(event => {
       this.setTitle(event.urlAfterRedirects.slice(1).split(/[/?#]/)[0] ?? '');
     });
     inject(Events)
       .on(coreEvents.errorReported)
       .pipe(
-        switchMap(({ payload }) =>
-          this.snackBar.openFromComponent(SnackBarComponent, { data: payload }).onAction().pipe(
-            map(() => payload),
-          ),
-        ),
-        this.takeUntil(),
+        switchMap(({payload}) =>
+          this.snackBar.openFromComponent(SnackBarComponent, {data: payload}).onAction().pipe(
+            map(() => payload)
+          )),
+        this.takeUntil()
       )
-      .subscribe(({ issueTitle, behavior, diagnostic }) => this.store.openIssue({
+      .subscribe(({issueTitle, behavior, diagnostic}) => this.store.openIssue({
         title: issueTitle,
         behavior,
-        error: diagnostic,
+        error: diagnostic
       }));
   }
 
@@ -102,6 +104,6 @@ export class FrameComponent extends SubscriberComponent {
         this.title.setTitle($localize`:@@titleError:titleError`);
         break;
     }
-    this.activeRoute = isValidRoute(route) ? (route as ROUTE) : ROUTE.HOME;
+    this.activeRoute = isValidRoute(route) ? route : ROUTE.HOME;
   }
 }

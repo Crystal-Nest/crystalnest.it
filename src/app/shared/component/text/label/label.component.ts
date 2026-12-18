@@ -1,5 +1,5 @@
-import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import {Component, ChangeDetectionStrategy, computed, input} from '@angular/core';
+import {MatIconModule} from '@angular/material/icon';
 
 /**
  * Label value.
@@ -41,10 +41,11 @@ interface DisplayValue {
   imports: [MatIconModule],
   templateUrl: './label.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './label.component.scss',
+  styleUrl: './label.component.scss'
 })
 export class LabelComponent {
   public readonly label = input.required<string>();
+
   public readonly value = input.required<Value[] | Value>();
 
   /**
@@ -58,7 +59,7 @@ export class LabelComponent {
     const icons = this.icons();
     return (Array.isArray(value) ? value : [value]).map((item, index) => ({
       value: item ?? '-',
-      icon: typeof icons === 'string' ? icons : icons[index],
+      icon: typeof icons === 'string' ? icons : icons[index]
     }));
   });
 }

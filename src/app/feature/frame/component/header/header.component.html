@@ -5,19 +5,19 @@
         <cn-link-button icon="/assets/images/home-round.png" link="" text="Crystal Nest" [disabled]="true" [matMenuTriggerFor]="menu" (menuClosed)="onMenuClose()" (menuOpened)="onMenuOpen()" />
         <cn-link-button icon="/assets/images/home-round.png" link="" text="Crystal Nest" />
       </li>
-      <li [class.cn-active]="activeRoute() === 'generator'"><cn-link-button link="/generator" i18n-text="@@nav.generator" text="nav.generator" /></li>
-      <li [class.cn-active]="activeRoute() === 'versioning'"><cn-link-button link="/versioning" i18n-text="@@nav.versioning" text="nav.versioning" /></li>
-      <li [class.cn-active]="activeRoute() === 'mods'"><cn-link-button link="/mods" i18n-text="@@nav.mods" text="nav.mods" /></li>
-      <li [class.cn-active]="activeRoute() === 'wiki'"><cn-link-button link="/wiki" i18n-text="@@nav.wikis" text="nav.wikis" /></li>
+      <li [class.cn-active]="activeRoute() === 'generator'"><cn-link-button link="/generator" text="nav.generator" i18n-text="@@nav.generator" /></li>
+      <li [class.cn-active]="activeRoute() === 'versioning'"><cn-link-button link="/versioning" text="nav.versioning" i18n-text="@@nav.versioning" /></li>
+      <li [class.cn-active]="activeRoute() === 'mods'"><cn-link-button link="/mods" text="nav.mods" i18n-text="@@nav.mods" /></li>
+      <li [class.cn-active]="activeRoute() === 'wiki'"><cn-link-button link="/wiki" text="nav.wikis" i18n-text="@@nav.wikis" /></li>
       <li class="cn-menu">
         <mat-icon [fontIcon]="menuOpen() ? 'expand_less' : 'expand_more'" [matMenuTriggerFor]="menu" (menuClosed)="onMenuClose()" (menuOpened)="onMenuOpen()" />
         <mat-menu #menu="matMenu" class="cn-nav-menu">
           <div class="cn-menu-content">
-            <cn-link-button link="" i18n-text="@@nav.home" text="nav.home" />
-            <cn-link-button link="/generator" i18n-text="@@nav.generator" text="nav.generator" />
-            <cn-link-button link="/versioning" i18n-text="@@nav.versioning" text="nav.versioning" />
-            <cn-link-button link="/mods" i18n-text="@@nav.mods" text="nav.mods" />
-            <cn-link-button link="/wiki" i18n-text="@@nav.wikis" text="nav.wikis" />
+            <cn-link-button link="" text="nav.home" i18n-text="@@nav.home" />
+            <cn-link-button link="/generator" text="nav.generator" i18n-text="@@nav.generator" />
+            <cn-link-button link="/versioning" text="nav.versioning" i18n-text="@@nav.versioning" />
+            <cn-link-button link="/mods" text="nav.mods" i18n-text="@@nav.mods" />
+            <cn-link-button link="/wiki" text="nav.wikis" i18n-text="@@nav.wikis" />
           </div>
         </mat-menu>
       </li>

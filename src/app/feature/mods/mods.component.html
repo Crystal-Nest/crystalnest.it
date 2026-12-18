@@ -4,7 +4,7 @@
 @if (mods === null) {
   <p class="cn-catalogue-status" i18n="@@mods.liveListings">mods.liveListings</p>
 } @else if (mods.length === 0) {
-  <p class="cn-catalogue-status" role="status" i18n="@@mods.noMatches">mods.noMatches</p>
+  <p class="cn-catalogue-status" i18n="@@mods.noMatches" role="status">mods.noMatches</p>
 } @else {
   <div class="cn-catalogue-grid" role="list">
     @for (mod of mods; track mod.name) {

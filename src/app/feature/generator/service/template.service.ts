@@ -1,10 +1,10 @@
 import {Injectable} from '@angular/core';
 
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
+import {Service} from '~cn/http/service';
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+
 import {Branch} from '../model/branch.interface';
 import {TEMPLATE_GITHUB_USER, TEMPLATE_MOD_ID_KEBAB} from '../model/template.const';
-
-import {Service} from '~cn/core/service/service.service';
 
 /**
  * Handles HTTP calls regarding the mod template.
@@ -25,7 +25,7 @@ export class TemplateService extends Service {
   public getMinecraftVersions() {
     return this.get<Branch[]>(
       'https://api.github.com/repos/crystal-nest/cobweb-mod-template/branches',
-      {headers: {'X-GitHub-Api-Version': '2022-11-28'} }
+      {headers: {'X-GitHub-Api-Version': '2022-11-28'}}
     );
   }
 

@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component, TemplateRef, ChangeDetectionStrategy, contentChildren, input } from '@angular/core';
-import { MatStepperModule, StepperOrientation } from '@angular/material/stepper';
+import {CommonModule} from '@angular/common';
+import {Component, TemplateRef, ChangeDetectionStrategy, contentChildren, input} from '@angular/core';
+import {MatStepperModule, StepperOrientation} from '@angular/material/stepper';
 
-import { Step } from './model/step.interface';
-import { ButtonComponent } from '../../button/button/button.component';
+import {ButtonComponent} from '~cn/ui/button';
+import {StepDirective} from '~cn/ui/step';
 
-import { StepDirective } from '~cn/shared/component/form/stepper/directive/step.directive';
+import {Step} from './model/step.interface';
 
 /**
  * Stepper component.
@@ -19,13 +19,14 @@ import { StepDirective } from '~cn/shared/component/form/stepper/directive/step.
   imports: [CommonModule, MatStepperModule, ButtonComponent],
   templateUrl: './stepper.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './stepper.component.scss',
+  styleUrl: './stepper.component.scss'
 })
 export class StepperComponent {
   public readonly orientation = input<StepperOrientation, StepperOrientation | null>('horizontal', {
-    transform: (value) => value ?? 'horizontal',
+    transform: value => value ?? 'horizontal'
   });
+
   public readonly steps = input.required<Step[]>();
 
-  protected readonly contents = contentChildren(StepDirective, { read: TemplateRef });
+  protected readonly contents = contentChildren(StepDirective, {read: TemplateRef});
 }

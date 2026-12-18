@@ -1,5 +1,5 @@
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
-import {ModLoader} from '~cn/core/model/mod-loader.type';
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+import {ModLoader} from '~cn/model/mod-loader';
 
 /**
  * Mods filter form data.

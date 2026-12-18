@@ -1,10 +1,9 @@
 import {JSZipObject} from '@progress/jszip-esm';
 
-import {TemplateProcessorLegacy} from './template-processor-legacy.class';
 import {Change} from '../model/change.type';
 import {Platform} from '../model/platform.type';
-
 import {TemplateLoader} from '../model/template.const';
+import {TemplateProcessorLegacy} from './template-processor-legacy.class';
 
 /**
  * Template processor for Minecraft versions <= 1.20.4.

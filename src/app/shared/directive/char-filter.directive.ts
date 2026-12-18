@@ -1,11 +1,20 @@
-import { Directive, ElementRef, inject, input } from '@angular/core';
+import {Directive, ElementRef, inject, input} from '@angular/core';
 
 /**
  * Special keyboard keys that should never be prevented.
  *
  * @type {string[]}
  */
-const specialKeys: string[] = ['Backspace', 'Tab', 'End', 'Home', 'ArrowLeft', 'ArrowRight', 'Del', 'Delete'];
+const specialKeys: string[] = [
+  'Backspace',
+  'Tab',
+  'End',
+  'Home',
+  'ArrowLeft',
+  'ArrowRight',
+  'Del',
+  'Delete'
+];
 
 /**
  * Directive for custom inputs.
@@ -16,7 +25,7 @@ const specialKeys: string[] = ['Backspace', 'Tab', 'End', 'Home', 'ArrowLeft', '
  */
 @Directive({
   selector: '[charFilter]',
-  host: { '(keydown)': 'onKeyDown($event)' },
+  host: {'(keydown)': 'onKeyDown($event)'}
 })
 export class CharFilterDirective {
   private readonly element = inject<ElementRef<HTMLInputElement | HTMLTextAreaElement>>(ElementRef);
@@ -38,7 +47,7 @@ export class CharFilterDirective {
       return;
     }
 
-    const { value, selectionStart, selectionEnd } = this.element.nativeElement,
+    const {value, selectionStart, selectionEnd} = this.element.nativeElement,
       nextValue = `${value.slice(0, selectionStart!)}${event.key}${value.slice(selectionEnd!)}`;
     if (!new RegExp(regex).test(nextValue)) {
       event.preventDefault();

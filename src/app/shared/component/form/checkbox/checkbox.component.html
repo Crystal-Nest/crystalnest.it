@@ -1,3 +1,3 @@
-<mat-checkbox [disableRipple]="true" [disabled]="disabled()" [required]="isRequired()" [(indeterminate)]="isIndeterminate" [(ngModel)]="value" [ngModelOptions]="ngModelOptions" (change)="change($event)">
+<mat-checkbox [disableRipple]="true" [disabled]="disabled()" [ngModelOptions]="ngModelOptions" [required]="isRequired()" [(indeterminate)]="isIndeterminate" [(ngModel)]="value" (change)="change($event)">
   {{ label() }}
 </mat-checkbox>

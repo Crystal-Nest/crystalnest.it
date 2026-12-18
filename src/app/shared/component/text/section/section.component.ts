@@ -1,9 +1,9 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import {Component, ChangeDetectionStrategy, input} from '@angular/core';
+import {MatDividerModule} from '@angular/material/divider';
+import {MatIconModule} from '@angular/material/icon';
+import {RouterModule} from '@angular/router';
 
-import { ROUTE } from '~cn/core/model/route.enum';
+import {ROUTE} from '~cn/model/route';
 
 /**
  * Section component.
@@ -17,7 +17,7 @@ import { ROUTE } from '~cn/core/model/route.enum';
   imports: [RouterModule, MatIconModule, MatDividerModule],
   templateUrl: './section.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './section.component.scss',
+  styleUrl: './section.component.scss'
 })
 export class SectionComponent {
   /**

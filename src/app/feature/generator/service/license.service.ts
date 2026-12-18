@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
-import { Observable, of, tap } from 'rxjs';
+import {Injectable} from '@angular/core';
+import {Observable, of, tap} from 'rxjs';
 
-import { License } from '../model/license.type';
+import {Service} from '~cn/http/service';
 
-import { Service } from '~cn/core/service/service.service';
+import {License} from '../model/license.type';
 
 /**
  * Loads and caches license text for generated archives.
@@ -19,8 +19,8 @@ export class LicenseService extends Service {
 
   public getLicense(id: License): Observable<string> {
     const cached = this.licenses.get(id);
-    return cached === undefined
-      ? this.get(`assets/licenses/LICENSE-${id}`, { responseType: 'text' }).pipe(tap((text) => this.licenses.set(id, text)))
-      : of(cached);
+    return cached === undefined ?
+      this.get(`assets/licenses/LICENSE-${id}`, {responseType: 'text'}).pipe(tap(text => this.licenses.set(id, text))) :
+      of(cached);
   }
 }

@@ -1,7 +1,7 @@
 <!-- If clauses currently need to have no whitespaces inside them to correctly project mat elements into their proper slot. -->
 <mat-form-field appearance="outline" floatLabel="auto">
   <mat-label>{{ label() }}</mat-label>
-  <input #inputElement autocomplete="off" charFilter matInput [disabled]="disabled()" [errorStateMatcher]="errorMatcher" [regex]="regex()" [required]="isRequired()" [(ngModel)]="value" [ngModelOptions]="ngModelOptions" (blur)="blur()" (input)="input()" />
+  <input #inputElement autocomplete="off" charFilter matInput [disabled]="disabled()" [errorStateMatcher]="errorMatcher" [ngModelOptions]="ngModelOptions" [regex]="regex()" [required]="isRequired()" [(ngModel)]="value" (blur)="blur()" (input)="input()" />
   @if (value && !disabled()) {<mat-icon matSuffix tabindex="-1" (click)="empty($event)">close</mat-icon>}
   @if (hint(); as text) {<mat-hint>{{ text }}</mat-hint>}
   @if (invalid) {<mat-error>{{ errorMessage }}</mat-error>}

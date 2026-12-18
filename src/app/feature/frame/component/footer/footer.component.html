@@ -6,9 +6,9 @@
     <li>© 2025 Crystal Nest, GPLv3</li>
     @if (showLanguageSwitch) {
       <li>
-        <nav class="cn-language" i18n-aria-label="@@footer.language" aria-label="footer.language">
+        <nav aria-label="footer.language" i18n-aria-label="@@footer.language" class="cn-language">
           <a [href]="alternatePath()" [hreflang]="alternateLanguage" [lang]="alternateLanguage">
-            <mat-icon fontIcon="language" aria-hidden="true" />
+            <mat-icon aria-hidden="true" fontIcon="language" />
             {{ alternateLanguage === 'it' ? 'Italiano' : 'English' }}
           </a>
         </nav>

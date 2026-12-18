@@ -1,10 +1,10 @@
-import { ViewportScroller } from '@angular/common';
-import { Component, ChangeDetectionStrategy, afterNextRender, inject } from '@angular/core';
-import { MatIconRegistry } from '@angular/material/icon';
-import { DomSanitizer } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import {ViewportScroller} from '@angular/common';
+import {Component, ChangeDetectionStrategy, afterNextRender, inject} from '@angular/core';
+import {MatIconRegistry} from '@angular/material/icon';
+import {DomSanitizer} from '@angular/platform-browser';
+import {RouterOutlet} from '@angular/router';
 
-import { FrameComponent } from '~cn/feature/frame/frame.component';
+import {FrameComponent} from '~cn/feature/frame/frame.component';
 
 /**
  * App component.
@@ -18,11 +18,13 @@ import { FrameComponent } from '~cn/feature/frame/frame.component';
   imports: [RouterOutlet, FrameComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './app.component.scss',
+  styleUrl: './app.component.scss'
 })
 export class AppComponent {
   private readonly viewport = inject(ViewportScroller);
+
   private readonly matIconRegistry = inject(MatIconRegistry);
+
   private readonly sanitizer = inject(DomSanitizer);
 
   /**

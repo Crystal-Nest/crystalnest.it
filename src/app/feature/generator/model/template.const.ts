@@ -1,6 +1,7 @@
+import {ModLoader} from '~cn/model/mod-loader';
+
 import {License} from './license.type';
 import {Platform} from './platform.type';
-import {ModLoader} from '../../../core/model/mod-loader.type';
 
 export const NEOFORGE_TEMPLATE_MINOR = 20;
 

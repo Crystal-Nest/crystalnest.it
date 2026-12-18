@@ -1,10 +1,10 @@
-import { Component, ChangeDetectionStrategy, afterNextRender, inject } from '@angular/core';
+import {Component, ChangeDetectionStrategy, afterNextRender, inject} from '@angular/core';
 
-import { ModsFormComponent } from './component/mods-form/mods-form.component';
-import { ModsStore } from './store/mods.store';
+import {CardComponent} from '~cn/ui/card';
+import {ScrollToTopComponent} from '~cn/ui/scroll-to-top';
 
-import { CardComponent } from '~cn/shared/component/card/card.component';
-import { ScrollToTopComponent } from '~cn/shared/component/scroll-to-top/scroll-to-top.component';
+import {ModsFormComponent} from './component/mods-form/mods-form.component';
+import {ModsStore} from './store/mods.store';
 
 /**
  * Mods showcase.
@@ -18,7 +18,7 @@ import { ScrollToTopComponent } from '~cn/shared/component/scroll-to-top/scroll-
   imports: [ModsFormComponent, CardComponent, ScrollToTopComponent],
   templateUrl: './mods.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './mods.component.scss',
+  styleUrl: './mods.component.scss'
 })
 export class ModsComponent {
   protected readonly store = inject(ModsStore);

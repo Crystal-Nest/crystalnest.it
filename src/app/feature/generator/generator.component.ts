@@ -1,11 +1,11 @@
-import { Component, ChangeDetectionStrategy, afterNextRender, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {Component, ChangeDetectionStrategy, afterNextRender, inject} from '@angular/core';
+import {RouterLink} from '@angular/router';
 
-import { GeneratorFormComponent } from './component/generator-form/generator-form.component';
-import { GeneratorStore } from './store/generator.store';
+import {SectionComponent} from '~cn/ui/section';
+import {projectWiki} from '~cn/wiki/catalog';
 
-import { SectionComponent } from '~cn/shared/component/text/section/section.component';
-import { projectWiki } from '~cn/feature/wiki/wiki-catalog';
+import {GeneratorFormComponent} from './component/generator-form/generator-form.component';
+import {GeneratorStore} from './store/generator.store';
 
 /**
  * MultiLoader Skeleton Generator.
@@ -19,10 +19,11 @@ import { projectWiki } from '~cn/feature/wiki/wiki-catalog';
   imports: [SectionComponent, GeneratorFormComponent, RouterLink],
   templateUrl: './generator.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './generator.component.scss',
+  styleUrl: './generator.component.scss'
 })
 export class GeneratorComponent {
   protected readonly store = inject(GeneratorStore);
+
   protected readonly cobwebWiki = projectWiki('cobweb');
 
   /**

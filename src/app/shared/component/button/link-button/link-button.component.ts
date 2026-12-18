@@ -1,5 +1,5 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import {Component, ChangeDetectionStrategy, input} from '@angular/core';
+import {RouterModule} from '@angular/router';
 
 /**
  * Link button component.
@@ -13,16 +13,21 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule],
   templateUrl: './link-button.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './link-button.component.scss',
+  styleUrl: './link-button.component.scss'
 })
 export class LinkButtonComponent {
   public readonly link = input.required<string>();
+
   public readonly fragment = input<string>();
 
-  /** Optional image; either {@link icon} or {@link text} must be set. */
+  /**
+   * Optional image; either {@link icon} or {@link text} must be set.
+   */
   public readonly icon = input('');
 
-  /** Optional text; either {@link icon} or {@link text} must be set. */
+  /**
+   * Optional text; either {@link icon} or {@link text} must be set.
+   */
   public readonly text = input('');
 
   public readonly disabled = input(false);

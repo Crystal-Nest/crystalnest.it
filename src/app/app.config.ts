@@ -1,15 +1,16 @@
-import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
-import { provideClientHydration, withI18nSupport, withNoHttpTransferCache } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
-import { provideDispatcher } from '@ngrx/signals/events';
-import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
+import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
+import {ApplicationConfig, provideZoneChangeDetection} from '@angular/core';
+import {MAT_RIPPLE_GLOBAL_OPTIONS} from '@angular/material/core';
+import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/form-field';
+import {MAT_SNACK_BAR_DEFAULT_OPTIONS} from '@angular/material/snack-bar';
+import {provideClientHydration, withI18nSupport, withNoHttpTransferCache} from '@angular/platform-browser';
+import {provideRouter, withComponentInputBinding, withInMemoryScrolling} from '@angular/router';
+import {provideDispatcher} from '@ngrx/signals/events';
+import {MARKED_OPTIONS, provideMarkdown} from 'ngx-markdown';
 
-import { ROOT_ROUTES } from './app.routes';
-import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/scroll-to-top-options.const';
+import {SCROLL_TO_TOP_OPTIONS} from '~cn/ui/scroll-to-top-options';
+
+import {ROOT_ROUTES} from './app.routes';
 
 /**
  * Application configuration.
@@ -26,17 +27,17 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({
         scrollPositionRestoration: 'top',
-        anchorScrolling: 'enabled',
-      }),
+        anchorScrolling: 'enabled'
+      })
     ),
     provideMarkdown({
       markedOptions: {
         provide: MARKED_OPTIONS,
         useValue: {
           gfm: true,
-          breaks: false,
-        },
-      },
+          breaks: false
+        }
+      }
     }),
     {
       provide: MAT_RIPPLE_GLOBAL_OPTIONS,
@@ -44,17 +45,17 @@ export const appConfig: ApplicationConfig = {
         disabled: true,
         animation: {
           enterDuration: 0,
-          exitDuration: 0,
-        },
-      },
+          exitDuration: 0
+        }
+      }
     },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
-      useValue: { subscriptSizing: 'dynamic' },
+      useValue: {subscriptSizing: 'dynamic'}
     },
     {
       provide: STEPPER_GLOBAL_OPTIONS,
-      useValue: { showError: true },
+      useValue: {showError: true}
     },
     {
       provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
@@ -62,15 +63,15 @@ export const appConfig: ApplicationConfig = {
         politeness: 'assertive',
         horizontalPosition: 'right',
         verticalPosition: 'top',
-        panelClass: 'cn-snack-bar',
-      },
+        panelClass: 'cn-snack-bar'
+      }
     },
     {
       provide: SCROLL_TO_TOP_OPTIONS,
       useValue: {
         minPageHeight: 2048,
-        minScrollHeight: 384,
-      },
-    },
-  ],
+        minScrollHeight: 384
+      }
+    }
+  ]
 };

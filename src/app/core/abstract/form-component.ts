@@ -2,8 +2,8 @@ import {Directive, OnChanges, SimpleChanges, input, output} from '@angular/core'
 import {FormGroup} from '@angular/forms';
 import {Observable, OperatorFunction, debounceTime, distinctUntilChanged, filter, pairwise, startWith} from 'rxjs';
 
-import {SubscriberComponent} from './subscriber.component';
 import {FormType} from '../model/form-type.type';
+import {SubscriberComponent} from './subscriber.component';
 
 /**
  * Value being used to call `patchValue` of a {@link FormGroup}.  
@@ -26,7 +26,9 @@ type PatchingValue<T> = Parameters<FormGroup<FormType<T>>['patchValue']>[0];
  */
 @Directive()
 export abstract class FormComponent<T> extends SubscriberComponent implements OnChanges {
-  /** Optional form data to restore. */
+  /**
+   * Optional form data to restore.
+   */
   public readonly formData = input<Partial<T> | null>();
 
   public readonly onSubmit = output<T>();

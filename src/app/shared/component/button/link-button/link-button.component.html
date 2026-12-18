@@ -9,7 +9,7 @@
     }
   </a>
 } @else {
-  <a [routerLink]="disabled() ? null : url" [fragment]="fragment()">
+  <a [fragment]="fragment()" [routerLink]="disabled() ? null : url">
     @if (icon(); as image) {
       <img [src]="image" />
     }

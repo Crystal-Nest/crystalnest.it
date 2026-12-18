@@ -3,39 +3,39 @@
     <cn-stepper [orientation]="orientation" [steps]="steps">
       <ng-template step>
         <div class="cn-step-fields" [class.cn-two-columns]="orientation === 'horizontal'">
-          <cn-select formControlName="minecraftVersion" i18n-hint="@@generator.form.minecraftVersionHint" hint="generator.form.minecraftVersionHint" i18n-label="@@generator.form.minecraftVersion" label="generator.form.minecraftVersion" [class.cn-full-width]="!supportsConfiguration" [options]="versions()" />
+          <cn-select formControlName="minecraftVersion" hint="generator.form.minecraftVersionHint" i18n-hint="@@generator.form.minecraftVersionHint" label="generator.form.minecraftVersion" i18n-label="@@generator.form.minecraftVersion" [class.cn-full-width]="!supportsConfiguration" [options]="versions()" />
           @if (supportsConfiguration) {
-            <cn-checkbox formControlName="includeConfig" i18n-label="@@includeConfiguration" label="includeConfiguration" />
+            <cn-checkbox formControlName="includeConfig" label="includeConfiguration" i18n-label="@@includeConfiguration" />
           }
-          <cn-select formControlName="loaders" i18n-hint="@@generator.form.loadersHint" hint="generator.form.loadersHint" i18n-label="@@generator.form.loaders" label="generator.form.loaders" [multiple]="true" [options]="loaders" />
-          <cn-select formControlName="platforms" i18n-hint="@@generator.form.platformsHint" hint="generator.form.platformsHint" i18n-label="@@generator.form.platforms" label="generator.form.platforms" [multiple]="true" [options]="platforms" />
+          <cn-select formControlName="loaders" hint="generator.form.loadersHint" i18n-hint="@@generator.form.loadersHint" label="generator.form.loaders" i18n-label="@@generator.form.loaders" [multiple]="true" [options]="loaders" />
+          <cn-select formControlName="platforms" hint="generator.form.platformsHint" i18n-hint="@@generator.form.platformsHint" label="generator.form.platforms" i18n-label="@@generator.form.platforms" [multiple]="true" [options]="platforms" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-step-fields" [class.cn-two-columns]="orientation === 'horizontal'">
-          <cn-input formControlName="modTitle" i18n-hint="@@generator.form.modNameHint" hint="generator.form.modNameHint" i18n-label="@@generator.form.modTitle" label="generator.form.modTitle" />
-          <cn-checkbox formControlName="autogenModId" i18n-label="@@generator.form.autoIds" label="generator.form.autoIds" />
-          <cn-input formControlName="modId" i18n-hint="@@generator.form.modIdHint" hint="generator.form.modIdHint" i18n-label="@@generator.form.modId" label="generator.form.modId" regex="^[a-z0-9_]+$" />
-          <cn-input formControlName="modIdKebab" i18n-hint="@@generator.form.kebabIdHint" hint="generator.form.kebabIdHint" i18n-label="@@generator.form.kebabId" label="generator.form.kebabId" regex="^[a-z0-9-]+$" />
+          <cn-input formControlName="modTitle" hint="generator.form.modNameHint" i18n-hint="@@generator.form.modNameHint" label="generator.form.modTitle" i18n-label="@@generator.form.modTitle" />
+          <cn-checkbox formControlName="autogenModId" label="generator.form.autoIds" i18n-label="@@generator.form.autoIds" />
+          <cn-input formControlName="modId" hint="generator.form.modIdHint" i18n-hint="@@generator.form.modIdHint" label="generator.form.modId" i18n-label="@@generator.form.modId" regex="^[a-z0-9_]+$" />
+          <cn-input formControlName="modIdKebab" hint="generator.form.kebabIdHint" i18n-hint="@@generator.form.kebabIdHint" label="generator.form.kebabId" i18n-label="@@generator.form.kebabId" regex="^[a-z0-9-]+$" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-step-fields" [class.cn-short-step]="orientation === 'horizontal'">
-          <cn-textarea formControlName="description" i18n-hint="@@generator.form.descriptionHint" hint="generator.form.descriptionHint" i18n-label="@@generator.form.description" label="generator.form.description" />
+          <cn-textarea formControlName="description" hint="generator.form.descriptionHint" i18n-hint="@@generator.form.descriptionHint" label="generator.form.description" i18n-label="@@generator.form.description" />
         </div>
       </ng-template>
       <ng-template step>
         <div class="cn-step-fields" [class.cn-short-step]="orientation === 'horizontal'" [class.cn-two-columns]="orientation === 'horizontal'">
-          <cn-input formControlName="group" i18n-hint="@@generator.form.javaGroup" hint="generator.form.javaGroup" i18n-label="@@generator.form.javaGroup" label="generator.form.javaGroup" />
-          <cn-input formControlName="authors" i18n-hint="@@generator.form.authorsHint" hint="generator.form.authorsHint" i18n-label="@@generator.form.authors" label="generator.form.authors" />
-          <cn-input formControlName="githubUser" i18n-hint="@@generator.form.githubNameHint" hint="generator.form.githubNameHint" i18n-label="@@generator.form.githubOwner" label="generator.form.githubOwner" />
-          <cn-select formControlName="license" i18n-hint="@@generator.form.licenseHint" hint="generator.form.licenseHint" i18n-label="@@generator.form.license" label="generator.form.license" [options]="licenses" />
+          <cn-input formControlName="group" hint="generator.form.javaGroup" i18n-hint="@@generator.form.javaGroup" label="generator.form.javaGroup" i18n-label="@@generator.form.javaGroup" />
+          <cn-input formControlName="authors" hint="generator.form.authorsHint" i18n-hint="@@generator.form.authorsHint" label="generator.form.authors" i18n-label="@@generator.form.authors" />
+          <cn-input formControlName="githubUser" hint="generator.form.githubNameHint" i18n-hint="@@generator.form.githubNameHint" label="generator.form.githubOwner" i18n-label="@@generator.form.githubOwner" />
+          <cn-select formControlName="license" hint="generator.form.licenseHint" i18n-hint="@@generator.form.licenseHint" label="generator.form.license" i18n-label="@@generator.form.license" [options]="licenses" />
         </div>
       </ng-template>
     </cn-stepper>
   }
   <div class="cn-form-footer">
-    <cn-toggle formControlName="crystalNestMod" i18n-label="@@generator.form.crystalNestMember" label="generator.form.crystalNestMember" />
-    <cn-button icon="download" i18n-label="@@generator.form.download" label="generator.form.download" [isDisabled]="!validity" (click)="emitSubmit()" />
+    <cn-toggle formControlName="crystalNestMod" label="generator.form.crystalNestMember" i18n-label="@@generator.form.crystalNestMember" />
+    <cn-button icon="download" label="generator.form.download" i18n-label="@@generator.form.download" [isDisabled]="!validity" (click)="emitSubmit()" />
   </div>
 </form>

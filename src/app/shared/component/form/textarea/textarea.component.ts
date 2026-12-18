@@ -1,11 +1,11 @@
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
+import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+import {Component, ChangeDetectionStrategy, input} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {MatInputModule} from '@angular/material/input';
 
-import { CnControlValueAccessor } from '../cva/control-value-accessor';
+import {CharFilterDirective} from '~cn/ui/char-filter';
 
-import { CharFilterDirective } from '~cn/shared/directive/char-filter.directive';
+import {CnControlValueAccessor} from '../cva/control-value-accessor';
 
 /**
  * Crystal Nest textarea component.
@@ -16,13 +16,20 @@ import { CharFilterDirective } from '~cn/shared/directive/char-filter.directive'
  */
 @Component({
   selector: 'cn-textarea',
-  imports: [FormsModule, MatInputModule, CharFilterDirective, CdkTextareaAutosize],
+  imports: [
+    FormsModule,
+    MatInputModule,
+    CharFilterDirective,
+    CdkTextareaAutosize
+  ],
   templateUrl: './textarea.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './textarea.component.scss',
+  styleUrl: './textarea.component.scss'
 })
 export class TextareaComponent extends CnControlValueAccessor<string> {
-  /** Regex to filter the user input. */
+  /**
+   * Regex to filter the user input.
+   */
   public readonly regex = input<string | RegExp>(/(.|\n)*/);
 
   /**

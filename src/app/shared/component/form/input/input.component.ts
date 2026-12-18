@@ -1,10 +1,11 @@
-import { Component, ElementRef, ChangeDetectionStrategy, input, viewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
+import {Component, ElementRef, ChangeDetectionStrategy, input, viewChild} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
 
-import { CharFilterDirective } from '../../../directive/char-filter.directive';
-import { CnControlValueAccessor } from '../cva/control-value-accessor';
+import {CharFilterDirective} from '~cn/ui/char-filter';
+
+import {CnControlValueAccessor} from '../cva/control-value-accessor';
 
 /**
  * Crystal Nest input component.
@@ -16,13 +17,20 @@ import { CnControlValueAccessor } from '../cva/control-value-accessor';
  */
 @Component({
   selector: 'cn-input',
-  imports: [FormsModule, MatInputModule, MatIconModule, CharFilterDirective],
+  imports: [
+    FormsModule,
+    MatInputModule,
+    MatIconModule,
+    CharFilterDirective
+  ],
   templateUrl: 'input.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: 'input.component.scss',
+  styleUrl: 'input.component.scss'
 })
 export class InputComponent extends CnControlValueAccessor<string> {
-  /** Regex to filter the user input. */
+  /**
+   * Regex to filter the user input.
+   */
   public readonly regex = input<string | RegExp>(/.*/);
 
   private readonly inputElement = viewChild.required<ElementRef<HTMLInputElement>>('inputElement');

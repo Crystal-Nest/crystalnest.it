@@ -1,5 +1,5 @@
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
-import {ModVersion} from '~cn/core/model/mod-version.type';
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+import {ModVersion} from '~cn/model/mod-version';
 
 /**
  * GitHub GraphQL result of a query with nodes.

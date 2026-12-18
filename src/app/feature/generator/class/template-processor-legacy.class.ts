@@ -1,11 +1,10 @@
 import {JSZipObject} from '@progress/jszip-esm';
 
-import {TemplateProcessor} from './template-processor.class';
 import {Change} from '../model/change.type';
 import {Platform} from '../model/platform.type';
 import {SkeletonForm} from '../model/skeleton-form.interface';
-
 import {TemplateLoader} from '../model/template.const';
+import {TemplateProcessor} from './template-processor.class';
 
 /**
  * Retains the configuration and metadata conventions of templates before 26.x.
@@ -95,7 +94,7 @@ export abstract class TemplateProcessorLegacy extends TemplateProcessor {
         // File fabric.mod.json: optionally remove FCAP dependency and change homepage link.
         this.writeText(
           this.process(path, this.rootChange),
-          // eslint-disable-next-line no-template-curly-in-string
+
           this.alter(entry, [/,\n.*fcap.*/, '', this.noConfig], [/"homepage":\s*"[^"]*"/, `"homepage": ${JSON.stringify(this.homepage())}`])
         );
         break;

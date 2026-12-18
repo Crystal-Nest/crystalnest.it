@@ -6,7 +6,6 @@ import {Platform} from '../model/platform.type';
 import {SkeletonForm} from '../model/skeleton-form.interface';
 import {LICENSES, TEMPLATE_BANNER_LINK, TEMPLATE_GROUP, TEMPLATE_GROUP_PATH, TEMPLATE_LOADERS, TEMPLATE_MOD_ID, TEMPLATE_MOD_ID_KEBAB, TEMPLATE_MOD_TITLE, TEMPLATE_PLATFORMS, TEMPLATE_SUPPORT_SECTION, TemplateLoader} from '../model/template.const';
 
-
 /**
  * Radix used by Java-properties Unicode escape digits.
  */
@@ -313,8 +312,7 @@ export abstract class TemplateProcessor {
     if (entry.dir) {
       this.zip.folder(output);
     } else if (/\.(?:jar|png|jpg|jpeg|gif|webp|ico|zip)$/i.test(path) || /\/gradlew(?:\.bat)?$/.test(path)) {
-      this.zip.file(output, entry.async('uint8array'), {date: entry.date,
-        unixPermissions: entry.unixPermissions});
+      this.zip.file(output, entry.async('uint8array'), {date: entry.date, unixPermissions: entry.unixPermissions});
     } else if (path === `${this.root}/LICENSE`) {
       this.writeText(output, this.licenseText);
     } else if (!this.handle(entry, path)) {

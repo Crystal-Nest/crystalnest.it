@@ -1,22 +1,22 @@
 @if (article(); as entry) {
   <div class="cn-wiki">
     <div class="cn-wiki-toolbar">
-      <nav aria-label="wiki.article.breadcrumb" i18n-aria-label="@@wiki.article.breadcrumb"><a routerLink="/wiki" i18n="@@wiki">wiki</a> / {{ entry.project.title }}</nav>
+      <nav aria-label="wiki.article.breadcrumb" i18n-aria-label="@@wiki.article.breadcrumb"><a i18n="@@wiki" routerLink="/wiki">wiki</a> / {{ entry.project.title }}</nav>
       <label>
         <span i18n="@@wiki.article.versionPicker">wiki.article.versionPicker</span>
         <select (change)="changeEdition($event)">
           @for (edition of entry.project.editions; track edition.id) {
-            <option [value]="edition.id" [selected]="edition.id === entry.edition.id">{{ edition.title }}</option>
+            <option [selected]="edition.id === entry.edition.id" [value]="edition.id">{{ edition.title }}</option>
           }
         </select>
       </label>
     </div>
     <div class="cn-wiki-layout">
-      <nav class="cn-wiki-pages" aria-label="wiki.article.pages" i18n-aria-label="@@wiki.article.pages">
+      <nav aria-label="wiki.article.pages" i18n-aria-label="@@wiki.article.pages" class="cn-wiki-pages">
         <ul>
           @for (page of entry.edition.pages; track page.id) {
             <li>
-              <a [routerLink]="wikiPath(entry.project.id, entry.edition.id, page.id)" routerLinkActive="cn-current" ariaCurrentWhenActive="page">
+              <a ariaCurrentWhenActive="page" routerLinkActive="cn-current" [routerLink]="wikiPath(entry.project.id, entry.edition.id, page.id)">
                 @if (page.id === 'home') { <ng-container i18n="@@versioning.overview.title">versioning.overview.title</ng-container> } @else { <span lang="en">{{ page.title }}</span> }
               </a>
             </li>
@@ -35,20 +35,20 @@
           @if (section.heading; as heading) {
             <div class="cn-wiki-heading" role="heading" [attr.aria-level]="heading.depth" [id]="heading.id">
               <span lang="en">{{ heading.label }}</span>
-              <a [routerLink]="route()" [fragment]="heading.id" aria-label="wiki.article.sectionLink" i18n-aria-label="@@wiki.article.sectionLink">#</a>
+              <a aria-label="wiki.article.sectionLink" i18n-aria-label="@@wiki.article.sectionLink" [fragment]="heading.id" [routerLink]="route()">#</a>
             </div>
           }
           <cn-wiki-content [html]="section.html" />
         }
-        <cn-button class="cn-report-docs" icon="open_in_new" i18n-label="@@wiki.article.reportIssue" label="wiki.article.reportIssue" (click)="reportArticle()" />
+        <cn-button class="cn-report-docs" icon="open_in_new" label="wiki.article.reportIssue" i18n-label="@@wiki.article.reportIssue" (click)="reportArticle()" />
       </article>
       @if (sections()?.length && sections()!.length > 2) {
-        <nav class="cn-wiki-outline" aria-label="wiki.article.outline" i18n-aria-label="@@wiki.article.outline">
+        <nav aria-label="wiki.article.outline" i18n-aria-label="@@wiki.article.outline" class="cn-wiki-outline">
           <strong i18n="@@wiki.article.outline">wiki.article.outline</strong>
           <ul>
             @for (section of sections(); track section.heading?.id ?? $index) {
               @if (section.heading?.depth === 2) {
-                <li><a lang="en" [routerLink]="route()" [fragment]="section.heading?.id">{{ section.heading?.label }}</a></li>
+                <li><a lang="en" [fragment]="section.heading?.id" [routerLink]="route()">{{ section.heading?.label }}</a></li>
               }
             }
           </ul>

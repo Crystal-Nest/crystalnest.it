@@ -1,6 +1,6 @@
-import { Directive, OnInit, ChangeDetectorRef, AfterViewInit, computed, inject, input, signal } from '@angular/core';
-import { AbstractControl, ControlValueAccessor, FormGroupDirective, NgControl, NgForm } from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material/core';
+import {Directive, OnInit, ChangeDetectorRef, AfterViewInit, computed, inject, input, signal} from '@angular/core';
+import {AbstractControl, ControlValueAccessor, FormGroupDirective, NgControl, NgForm} from '@angular/forms';
+import {ErrorStateMatcher} from '@angular/material/core';
 
 /**
  * Custom error matcher.
@@ -45,18 +45,25 @@ class CnErrorStateMatcher<T> implements ErrorStateMatcher {
 @Directive()
 export abstract class CnControlValueAccessor<T> implements ControlValueAccessor, OnInit, AfterViewInit {
   private readonly ngControl = inject(NgControl);
+
   protected readonly cdr = inject(ChangeDetectorRef);
 
   public readonly label = input.required<string>();
+
   public readonly isDisabled = input(false);
+
   public readonly isRequired = input(false);
+
   public readonly hint = input('');
 
   private readonly disabledByForm = signal(false);
+
   protected readonly disabled = computed(() => this.isDisabled() || this.disabledByForm());
 
-  /** Only the host value accessor registers with the parent form. */
-  protected readonly ngModelOptions = { standalone: true };
+  /**
+   * Only the host value accessor registers with the parent form.
+   */
+  protected readonly ngModelOptions = {standalone: true};
 
   /**
    * Custom error matcher.

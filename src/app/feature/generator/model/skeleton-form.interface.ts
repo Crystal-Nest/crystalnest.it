@@ -1,7 +1,8 @@
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+import {ModLoader} from '~cn/model/mod-loader';
+
 import {License} from './license.type';
 import {Platform} from './platform.type';
-import {MinecraftVersion} from '../../../core/model/minecraft-version.type';
-import {ModLoader} from '../../../core/model/mod-loader.type';
 
 /**
  * Skeleton Generator form data.

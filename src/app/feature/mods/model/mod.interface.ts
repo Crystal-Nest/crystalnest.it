@@ -1,6 +1,6 @@
-import {MinecraftVersion} from '~cn/core/model/minecraft-version.type';
-import {ModLoader} from '~cn/core/model/mod-loader.type';
-import {ModVersion} from '~cn/core/model/mod-version.type';
+import {MinecraftVersion} from '~cn/model/minecraft-version';
+import {ModLoader} from '~cn/model/mod-loader';
+import {ModVersion} from '~cn/model/mod-version';
 
 /**
  * Mod.

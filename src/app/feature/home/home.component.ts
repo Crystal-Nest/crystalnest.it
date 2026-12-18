@@ -1,7 +1,7 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 
-import { ButtonComponent } from '~cn/shared/component/button/button/button.component';
-import { LinkButtonComponent } from '~cn/shared/component/button/link-button/link-button.component';
+import {ButtonComponent} from '~cn/ui/button';
+import {LinkButtonComponent} from '~cn/ui/link';
 
 /**
  * Homepage.
@@ -15,6 +15,6 @@ import { LinkButtonComponent } from '~cn/shared/component/button/link-button/lin
   imports: [ButtonComponent, LinkButtonComponent],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './home.component.scss',
+  styleUrl: './home.component.scss'
 })
 export class HomeComponent {}
