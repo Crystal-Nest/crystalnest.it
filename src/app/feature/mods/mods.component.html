@@ -5,9 +5,9 @@
     <cn-card [mod]="mod" />
   }
   @if (mods === null) {
-    <p i18n>Mod listings are fetched live from GitHub.</p>
+    <p i18n="@@mods.liveListings">mods.liveListings</p>
   } @else if (mods.length === 0) {
-    <span i18n>None of our projects match your filters.</span>
+    <span i18n="@@mods.noMatches">mods.noMatches</span>
   }
 </section>
 <cn-scroll-to-top />

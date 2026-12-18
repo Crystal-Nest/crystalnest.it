@@ -31,9 +31,9 @@
       "~cn/shared/*": ["./src/app/shared/*"]
     }
   },
+  "include": ["src/**/*.ts"],
   "angularCompilerOptions": {
     "strictTemplates": true,
-    "fullTemplateTypeCheck": true,
     "annotateForClosureCompiler": true,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,

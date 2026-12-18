@@ -5,8 +5,12 @@ import JSZip from '@progress/jszip-esm';
 import { catchError, defer, exhaustMap, filter, finalize, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
 import { TemplateProcessor26 } from '../class/template-processor-26.class';
-import { templateVersionOptions } from '../function/template-version.function';
+import { TemplateProcessorNew } from '../class/template-processor-new.class';
+import { TemplateProcessorOld } from '../class/template-processor-old.class';
+import { TemplateProcessor } from '../class/template-processor.class';
+import { templateVersionOptions, uses26Template } from '../function/template-version.function';
 import { SkeletonForm } from '../model/skeleton-form.interface';
+import { NEOFORGE_TEMPLATE_MINOR } from '../model/template.const';
 import { LicenseService } from '../service/license.service';
 import { TemplateService } from '../service/template.service';
 
@@ -26,6 +30,7 @@ const initialState: GeneratorState = {
 const generatorEvents = eventGroup({
   source: 'Generator',
   events: {
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- NgRx uses void for events without a payload.
     versionsRequested: type<void>(),
     versionsLoaded: type<GeneratorState['minecraftVersions']>(),
     generationRequested: type<SkeletonForm>(),
@@ -63,7 +68,7 @@ export const GeneratorStore = signalStore(
               return defer(async () => {
                 const source = await new JSZip().loadAsync(template);
                 templates.set(version, template);
-                const processor = new TemplateProcessor26(core.setProgress, license, form);
+                const processor = getTemplateProcessor(form, license, core.setProgress);
                 const archive = processor.processTemplate(source);
                 core.setLoadingType({ loadingType: 'indeterminate', force: true });
                 return archive.generateAsync({ type: 'blob' });
@@ -73,6 +78,15 @@ export const GeneratorStore = signalStore(
             mapToScope('parent'),
             catchError(core.handleEffectError),
           );
+
+          function getTemplateProcessor(form: SkeletonForm, license: string, reportProgress: (progress: number) => void): TemplateProcessor {
+            if (uses26Template(form.minecraftVersion)) {
+              return new TemplateProcessor26(reportProgress, license, form);
+            }
+            const [major = 1, minor = 0] = form.minecraftVersion.split('.').slice(0, 2).map(Number);
+            const Processor = major > 1 || minor > NEOFORGE_TEMPLATE_MINOR ? TemplateProcessorNew : TemplateProcessorOld;
+            return new Processor(reportProgress, license, form);
+          }
         }),
       ),
     };

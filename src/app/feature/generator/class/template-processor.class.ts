@@ -4,9 +4,8 @@ import {Change} from '../model/change.type';
 import {License} from '../model/license.type';
 import {Platform} from '../model/platform.type';
 import {SkeletonForm} from '../model/skeleton-form.interface';
-import {LICENSES, TEMPLATE_BANNER_LINK, TEMPLATE_GROUP, TEMPLATE_GROUP_PATH, TEMPLATE_LOADERS, TEMPLATE_MOD_ID, TEMPLATE_MOD_ID_KEBAB, TEMPLATE_MOD_TITLE, TEMPLATE_PLATFORMS, TEMPLATE_SUPPORT_SECTION} from '../model/template.const';
+import {LICENSES, TEMPLATE_BANNER_LINK, TEMPLATE_GROUP, TEMPLATE_GROUP_PATH, TEMPLATE_LOADERS, TEMPLATE_MOD_ID, TEMPLATE_MOD_ID_KEBAB, TEMPLATE_MOD_TITLE, TEMPLATE_PLATFORMS, TEMPLATE_SUPPORT_SECTION, TemplateLoader} from '../model/template.const';
 
-import {ModLoader} from '~cn/core/model/mod-loader.type';
 
 /**
  * Radix used by Java-properties Unicode escape digits.
@@ -60,7 +59,7 @@ export abstract class TemplateProcessor {
   /**
    * Loaders omitted from the generated project.
    */
-  protected readonly excludedLoaders: Lowercase<ModLoader>[];
+  protected readonly excludedLoaders: TemplateLoader[];
 
   /**
    * Publishing destinations omitted from the generated project.
@@ -122,13 +121,14 @@ export abstract class TemplateProcessor {
     this.licenseId = form.license;
     this.root = `${TEMPLATE_MOD_ID_KEBAB}-${form.minecraftVersion}`;
     this.rootChange = [this.root, form.modIdKebab];
-    this.excludedLoaders = TEMPLATE_LOADERS.filter(loader => !form.loaders.includes(loader));
+    this.excludedLoaders = TEMPLATE_LOADERS.filter(loader => !form.loaders.some(selected => selected === loader));
     this.excludedPlatforms = TEMPLATE_PLATFORMS.filter(platform => !form.platforms.includes(platform));
     this.modIdChange = [TEMPLATE_MOD_ID, form.modId];
     this.modIdKebabChange = [TEMPLATE_MOD_ID_KEBAB, form.modIdKebab];
     this.modTitleChange = [TEMPLATE_MOD_TITLE, form.modTitle.trim()];
     this.groupChange = [new RegExp(`${TEMPLATE_GROUP.replaceAll('.', '\\.')}(?=\\.${TEMPLATE_MOD_ID}\\b)`, 'g'), form.group, this.othersMod];
     this.groupPathChange = [`${TEMPLATE_GROUP_PATH}/${TEMPLATE_MOD_ID}`, `${form.group.replaceAll('.', '/')}/${TEMPLATE_MOD_ID}`, this.othersMod];
+    // eslint-disable-next-line no-template-curly-in-string
     this.licenseChange = ['https://spdx.org/licenses/${license}.html', 'https://github.com/Crystal-Nest/.github/blob/main/LICENSE', this.licenseId === 'CNCLv1'];
   }
 
@@ -276,6 +276,7 @@ export abstract class TemplateProcessor {
    * @returns {string} homepage containing Gradle expansion placeholders.
    */
   protected homepage(): string {
+    // eslint-disable-next-line no-template-curly-in-string
     const slug = '${mod_id_kebab}';
     if (this.platforms.includes('modrinth')) {
       return `https://modrinth.com/mod/${slug}`;

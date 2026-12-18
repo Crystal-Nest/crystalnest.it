@@ -88,6 +88,7 @@ export interface SkeletonForm {
    *
    * @type {boolean}
    */
+  includeConfig: boolean;
   /**
    * Project's license.
    *

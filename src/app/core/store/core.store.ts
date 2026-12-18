@@ -34,9 +34,11 @@ const initialState: CoreState = {
 export const coreEvents = eventGroup({
   source: 'Core',
   events: {
+    /* eslint-disable @typescript-eslint/no-invalid-void-type -- NgRx uses void for events without a payload. */
     operationStarted: type<void>(),
     operationFinished: type<void>(),
     archiveStarted: type<void>(),
+    /* eslint-enable @typescript-eslint/no-invalid-void-type */
     loadingTypeChanged: type<{ loadingType: ProgressBarMode; force?: boolean }>(),
     progressChanged: type<number>(),
     errorReported: type<AppError>(),
@@ -113,17 +115,20 @@ export const CoreStore = signalStore(
 function toAppError(error: unknown): AppError {
   if (error instanceof HttpErrorResponse) {
     const message = error.error?.message;
+    const hasResponse = error.status !== 0;
+    const diagnostic = hasResponse ? `HTTP ${error.status}` : 'No HTTP response';
+    const fallback = hasResponse ? diagnostic : $localize`:@@networkError.noResponse:networkError.noResponse`;
     return {
-      title: $localize`:@@networkError:Network error`,
-      message: `${error.status} - ${typeof message === 'string' && message ? message : error.statusText}`,
-      issueTitle: `${error.status} HTTP error`,
+      title: $localize`:@@networkError:networkError`,
+      message: typeof message === 'string' && message ? `${error.status} - ${message}` : fallback,
+      issueTitle: hasResponse ? `${error.status} HTTP error` : 'Network request failed',
       behavior: 'A network request failed while using the website.',
-      diagnostic: `HTTP ${error.status} ${error.statusText}`.trim(),
+      diagnostic,
     };
   }
   const { name, message } = error instanceof Error ? error : { name: 'Error', message: String(error) };
   return {
-    title: $localize`:@@unexpectedError:Unexpected error`,
+    title: $localize`:@@unexpectedError:unexpectedError`,
     message,
     issueTitle: name,
     behavior: 'An unexpected error occurred while using the website.',

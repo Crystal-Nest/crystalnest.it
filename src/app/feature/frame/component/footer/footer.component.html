@@ -2,8 +2,18 @@
   <ul class="infos">
     <li><cn-link-button icon="/assets/images/home-round.png" link="" text="Crystal Nest" /></li>
     <li><a href="mailto:crystal.aranea@gmail.com">crystal.aranea&#64;gmail.com</a></li>
-    <li i18n><a href="https://github.com/Crystal-Nest/crystalnest.it" target="_blank">Open-source</a> website | v{{ version }}</li>
+    <li i18n="@@footer.sourceAndVersion"><a href="https://github.com/Crystal-Nest/crystalnest.it" target="_blank">footer.sourceAndVersion</a>{{ version }}</li>
     <li>© 2025 Crystal Nest, GPLv3</li>
+    @if (showLanguageSwitch) {
+      <li>
+        <nav class="language" i18n-aria-label="@@footer.language" aria-label="footer.language">
+          <a [href]="alternatePath()" [hreflang]="alternateLanguage" [lang]="alternateLanguage">
+            <mat-icon fontIcon="language" aria-hidden="true" />
+            {{ alternateLanguage === 'it' ? 'Italiano' : 'English' }}
+          </a>
+        </nav>
+      </li>
+    }
   </ul>
   <ul class="cn-grid-small banner">
     <li class="cn-cell-12"><cn-link-button icon="https://www.bisecthosting.com/partners/custom-banners/d559b544-474c-4109-b861-1b2e6ca6026a.webp" link="https://bisecthosting.com/crystalspider" /></li>

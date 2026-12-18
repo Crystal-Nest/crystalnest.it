@@ -28,13 +28,17 @@ Wiki sources live in `wiki/<project>/<edition>/*.md`. Give each page a unique UR
 
 ## Development and publishing
 
-Use Node.js 24 and the pnpm version pinned in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm serve` for development, `pnpm lint` for ESLint, and `pnpm build` for a production build. After adding or editing wiki Markdown, rerun `pnpm wiki:compile` in development or restart `pnpm serve`.
+Use Node.js 24 and the pnpm version pinned in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm serve` for development, `pnpm lint` for ESLint and build-script type checking, and `pnpm build` for a production build. After adding or editing wiki Markdown, rerun `pnpm wiki:compile` in development or restart `pnpm serve`.
 
-The production build compiles wiki Markdown and prerenders the site, including the generator and catalogue layouts. The browser still fetches repository data and template archives from their original APIs. There is intentionally no build-time catalogue snapshot to go stale, no need to give the build API credentials, and no server runtime. Existing `/#/generator`, `/#/versioning`, and `/#/mods` links redirect to the equivalent paths.
+The ESLint flat config preserves the existing rules where supported. It uses ESLint Stylistic for migrated formatting rules, Import X and RxJS X for ESLint 10 compatibility, and the SonarJS and JSDoc plugins for code and documentation checks. Run `pnpm eslint:fix` to apply ESLint's automatic fixes.
 
-The Pages workflow publishes `dist/crystalnest/browser/` with the custom domain and a static `404.html` fallback. To switch from the old checked-in `docs/` output, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Keep the existing Cloudflare routing for `/api/workers/*`; Pages does not serve those endpoints.
+The production build compiles wiki Markdown and prerenders the site, including the generator and catalogue layouts. The browser still fetches repository data and template archives from their original APIs. Existing `/#/generator`, `/#/versioning`, and `/#/mods` bookmarks redirect to the corresponding prerendered pages.
 
-The production build serves English at `/` and Italian at `/it/`, with a switch between them. The Angular development server serves one locale at a time at `/`: use `pnpm serve` for English or `pnpm serve:it` for Italian. Migrated wiki text and live catalogue descriptions remain in their source language. After changing translatable text, run `pnpm wiki:compile` and `pnpm ng extract-i18n --output-path .angular --out-file messages.en.json`, then update `src/locale/messages.it.json`. A production build fails if an Italian translation is missing.
+`pnpm build` writes to `docs/`, the existing GitHub Pages publishing directory. Keep the existing Cloudflare routing for `/api/workers/*`; Pages does not serve those endpoints.
+
+The production build serves English at `/` and Italian at `/it/`, with a language switch in the footer. In development, `pnpm serve` serves English and `pnpm serve:it` serves Italian. Each serves its language at `/` without a language switch. Migrated wiki text and live catalogue descriptions remain in their source language.
+
+Edit site text in `src/locale/messages.en.json` and `src/locale/messages.it.json`. For new messages, use a descriptive key in both the marker and the source value (for example, `i18n="@@mods.noMatches"` with `mods.noMatches` as the element text). Keep interpolations and markup in the template; both catalogues use their Angular placeholders. The key-only source locale (`und`) is not published. A production build fails if either translation is missing.
 
 ## State management
 

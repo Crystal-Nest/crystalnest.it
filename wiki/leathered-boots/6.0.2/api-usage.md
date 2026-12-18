@@ -25,7 +25,7 @@ Make sure you **do not** create a custom leathered `ArmorMaterial`, but use the 
 ### Before 1.21
 
 Leathered Boots are the same as their non-leathered counterparts, with the added benefits of enabling the wearer to walk on powder snow and preventing freezing. These boots are implemented by the `LeatheredBootsItem` class.  
-For Forge/NeoForge, there is a specialized subclass of `LeatheredBootsItem` that overrides a few interface methods.
+For NeoForge, there is a specialized subclass of `LeatheredBootsItem` that overrides a few interface methods.
 
 `LeatheredBootsItem` is a subclass of `DyeableArmorItem`, but instead of using `ArmorMaterial`, it's based on `LeatheredArmorMaterial`.  
 You can retrieve the `LeatheredArmorMaterial` from a `LeatheredBootsItem` instance by calling the `getMaterial()` method.

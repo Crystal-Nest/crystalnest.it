@@ -26,7 +26,7 @@ export class WikiArticleComponent {
   });
   protected readonly sections = computed(() => this.article()?.sections.map((section) => ({
     ...section,
-    html: section.html.replace(/href="(\/(?:wiki|generator)\/[^"]*)"/g, (_, href: string) => `href="${this.location.prepareExternalUrl(href)}"`),
+    html: section.html.replace(/href="(\/wiki\/[^"]*|\/generator)"/g, (_, href: string) => `href="${this.location.prepareExternalUrl(href)}"`),
   })));
 
   protected changeEdition(event: Event): void {
@@ -37,7 +37,7 @@ export class WikiArticleComponent {
       const edition = project.editions.find(({ id }) => id === selected);
       if (edition) {
         const target = edition.pages.some(({ id }) => id === page.id) ? page.id : 'home';
-        void this.router.navigateByUrl(wikiPath(project.id, edition.id, target));
+        this.router.navigateByUrl(wikiPath(project.id, edition.id, target));
       }
     }
   }

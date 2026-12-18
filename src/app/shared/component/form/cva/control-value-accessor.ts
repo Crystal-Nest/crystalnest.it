@@ -112,9 +112,9 @@ export abstract class CnControlValueAccessor<T> implements ControlValueAccessor,
   public get errorMessage(): string {
     if (this.invalid) {
       if (!this.formControl || this.formControl.hasError('required')) {
-        return $localize`:@@required:Field is required`;
+        return $localize`:@@required:required`;
       }
-      return $localize`:@@invalid:Field is invalid`;
+      return $localize`:@@invalid:invalid`;
     }
     return '';
   }

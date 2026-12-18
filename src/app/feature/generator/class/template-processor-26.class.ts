@@ -153,7 +153,7 @@ export class TemplateProcessor26 extends TemplateProcessor {
     for (const property of this.excludedProperties()) {
       value = value.replace(new RegExp(`^ +"${property}"[^\\n]*\\n`, 'm'), '');
     }
-    for (const loader of this.excludedLoaders) {
+    for (const loader of this.excludedLoaders.filter(excluded => excluded !== 'forge')) {
       const label = loader === 'neoforge' ? 'NeoForge' : 'Fabric';
       for (const name of [loader, label]) {
         value = value.replace(new RegExp(`^([ \\t]*)case "${name}":\\n[\\s\\S]*?^\\1  break\\n?`, 'gm'), '');

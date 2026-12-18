@@ -82,7 +82,7 @@ export abstract class Service {
     return this.http.get<T>(endpoint, {
       headers,
       responseType: responseType as never,
-      reportProgress: true,
+      reportDownloadProgress: true,
     });
   }
 
@@ -136,7 +136,8 @@ export abstract class Service {
     return this.http.post<T>(endpoint, body, {
       headers,
       responseType: responseType as never,
-      reportProgress: true,
+      reportUploadProgress: true,
+      reportDownloadProgress: true,
     });
   }
 }

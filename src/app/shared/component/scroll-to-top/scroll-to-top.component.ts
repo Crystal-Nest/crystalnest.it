@@ -27,11 +27,6 @@ export class ScrollToTopComponent {
 
   protected readonly visible = signal(false);
 
-  protected updateVisibility(): void {
-    const { minScrollHeight, minPageHeight } = this.scrollToTopOptions;
-    this.visible.set(window.scrollY > minScrollHeight && document.body.scrollHeight > minPageHeight);
-  }
-
   /**
    * Scrolls to the top of the page.
    *
@@ -42,5 +37,10 @@ export class ScrollToTopComponent {
       top: 0,
       behavior: 'smooth',
     });
+  }
+
+  protected updateVisibility(): void {
+    const { minScrollHeight, minPageHeight } = this.scrollToTopOptions;
+    this.visible.set(window.scrollY > minScrollHeight && document.body.scrollHeight > minPageHeight);
   }
 }

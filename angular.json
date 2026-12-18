@@ -14,14 +14,17 @@
       "sourceRoot": "src",
       "prefix": "app",
       "i18n": {
-        "sourceLocale": { "code": "en", "subPath": "" },
-        "locales": { "it": "src/locale/messages.it.json" }
+        "sourceLocale": "und",
+        "locales": {
+          "en": { "translation": "src/locale/messages.en.json", "subPath": "" },
+          "it": "src/locale/messages.it.json"
+        }
       },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/crystalnest",
+            "outputPath": { "base": "docs", "browser": "" },
             "index": "src/index.html",
             "browser": "src/main.ts",
             "server": "src/main.server.ts",
@@ -41,7 +44,7 @@
           },
           "configurations": {
             "production": {
-              "localize": true,
+              "localize": ["en", "it"],
               "define": { "CN_ENABLE_LANGUAGE_SWITCH": "true" },
               "i18nMissingTranslation": "error",
               "budgets": [
@@ -59,11 +62,14 @@
               "outputHashing": "all"
             },
             "development": {
+              "localize": ["en"],
               "optimization": false,
               "sourceMap": true,
-              "prerender": false,
               "ssr": false,
               "server": false
+            },
+            "english": {
+              "localize": ["en"]
             },
             "italian": {
               "localize": ["it"]
@@ -75,7 +81,7 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "crystalnest:build:production"
+              "buildTarget": "crystalnest:build:production,english"
             },
             "development": {
               "buildTarget": "crystalnest:build:development"

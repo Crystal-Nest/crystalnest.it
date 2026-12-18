@@ -102,7 +102,7 @@ For any other game object, the registration stays unchanged from previous versio
 
 ## Unified Configuration System
 
-If you create your mod with our [Mod Generator](https://crystalnest.it/generator/), a configuration example using Cobweb system will already be included!
+If you create your mod with our [Mod Generator](https://crystalnest.it/#/generator), a configuration example using Cobweb system will already be included!
 
 Cobweb provides three different classes depending on the side you wish to register your configuration on: `CommonConfig`, `ClientConfig`, and `ServerConfig`. However, it's highly suggested that you only use the `CommonConfig`.
 
@@ -255,7 +255,7 @@ More will come in the future, including support for dynamic resource packs, and 
 
 ### The Tool Tiers API is available only for Minecraft `< 1.21`, since Minecraft removed the concept of levels from tool tiers afterwards.
 
-Forge and NeoForge offer a tool tier API, but it lacks some utility methods. Fabric, on the other hand, doesn't have an API at all.  
+NeoForge offers a tool tier API, but it lacks some utility methods. Fabric doesn't have a tool tier API.\
 To address these gaps, Cobweb introduces the `TierUtils` utility class, which provides the lacking utility methods and allows handling tool tiers within the common module.
 * `NO_TIER`  
   Special `Tier` to represent no tier.

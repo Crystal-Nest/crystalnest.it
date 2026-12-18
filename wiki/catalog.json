@@ -50,8 +50,7 @@
           "getting-started",
           "common-api",
           "fabric-api",
-          "neoforge-api",
-          "forge-api"
+          "neoforge-api"
         ]
       }
     ]

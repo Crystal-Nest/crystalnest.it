@@ -1,13 +1,9 @@
 <span class="error-code">404</span>
 <span class="error-desc"
-  ><em i18n>You find yourself lost deep within the crystal cave... There's no chamber called "{{ route }}" here, retrace your steps and head back while you still can.</em></span
+  ><em i18n="@@error.caveMessage">error.caveMessage{{ route }}</em></span
 >
-<span class="error-details" i18n>
-  The page you're looking for doesn't exist. You might have mistyped the address, or the page may have been moved to a different URL.
-  <br />
-  Please return to the homepage or report the issue if you believe this is an error.
-</span>
+<span class="error-details" i18n="@@error.pageNotFound">error.pageNotFound<br /></span>
 <section class="error-actions">
-  <cn-button icon="home" i18n-label label="Homepage" routerLink="/" />
-  <cn-button icon="open_in_new" i18n-label label="Report" (click)="openIssue()" />
+  <cn-button icon="home" i18n-label="@@error.homeAction" label="error.homeAction" routerLink="/" />
+  <cn-button icon="open_in_new" i18n-label="@@error.reportAction" label="error.reportAction" (click)="openIssue()" />
 </section>

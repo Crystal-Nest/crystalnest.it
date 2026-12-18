@@ -3,7 +3,7 @@
 ## Add as a dependency
 
 Since Cobweb is built on a MultiLoader environment, you can depend on it regardless of whether you use a MultiLoader environment too or not.  
-If you create your mod with our [Mod Generator](https://crystalnest.it/generator/), Cobweb dependency will already be included, with no further action required!  
+If you create your mod with our [Mod Generator](https://crystalnest.it/#/generator), Cobweb dependency will already be included, with no further action required!\
 If that's not your case, fret not, below you can find the steps to follow to use Cobweb in your project!
 
 ###### Note: if you're not using a MultiLoader environment, the root `build.gradle` and the loader-specific `build.gradle` are the same, and you don't need Cobweb common module.
@@ -71,19 +71,6 @@ dependencies {
   ###### The NeoForge module is available since version 1.20.2.
 </details>
 
-<details> 
-  <summary>Forge</summary>
-
-  In your forge `build.gradle` add the following dependency:
-  ```groovy
-  dependencies {
-    implementation fg.deobf("it.crystalnest:cobweb-forge:$minecraft_version-$cobweb_version")
-  }
-  ```
-
-  ###### The Forge module is unavailable since version 1.21.
-</details>
-
 ### Declare Cobweb dependency
 
 Depending on the mod loader, you need to declare Cobweb dependency in different ways.
@@ -107,20 +94,6 @@ Depending on the mod loader, you need to declare Cobweb dependency in different 
   [[dependencies.${mod_id}]]
     modId = "cobweb"
     type = "required"
-    versionRange = "[${cobweb_version},)"
-    ordering = "AFTER"
-    side = "BOTH"
-  ```
-</details>
-
-<details> 
-  <summary>Forge</summary>
-
-  In your `mods.toml` add the following dependency:
-  ```toml
-  [[dependencies.${mod_id}]]
-    modId = "cobweb"
-    mandatory = true
     versionRange = "[${cobweb_version},)"
     ordering = "AFTER"
     side = "BOTH"

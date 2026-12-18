@@ -1,20 +1,20 @@
 <form [formGroup]="form">
   <div [class.no-space]="!form.controls.advanced.value">
-    <cn-input formControlName="query" i18n-label label="Search" />
-    <cn-toggle formControlName="advanced" i18n-label label="More" />
+    <cn-input formControlName="query" i18n-label="@@mods.filters.search" label="mods.filters.search" />
+    <cn-toggle formControlName="advanced" i18n-label="@@mods.filters.advanced" label="mods.filters.advanced" />
   </div>
   @if (form.controls.advanced.value) {
     <div>
-      <cn-select formControlName="versions" i18n-label label="Minecraft versions" [multiple]="true" [options]="minecraftVersions()" />
-      <cn-select formControlName="loaders" i18n-label label="Mod loaders" [multiple]="true" [options]="loaders" />
+      <cn-select formControlName="versions" i18n-label="@@mods.filters.minecraftVersions" label="mods.filters.minecraftVersions" [multiple]="true" [options]="minecraftVersions()" />
+      <cn-select formControlName="loaders" i18n-label="@@mods.filters.loaders" label="mods.filters.loaders" [multiple]="true" [options]="loaders" />
     </div>
     <div class="checks no-space">
-      <cn-checkbox formControlName="client" i18n-label label="Client-side" [tristate]="true" />
-      <cn-checkbox formControlName="server" i18n-label label="Server-side" [tristate]="true" />
-      <cn-checkbox formControlName="stable" i18n-label label="Is stable" />
-      <cn-checkbox formControlName="api" i18n-label label="Provides API" />
-      <cn-checkbox formControlName="wiki" i18n-label label="Has wiki" />
-      <cn-checkbox formControlName="template" i18n-label label="Is template" />
+      <cn-checkbox formControlName="client" i18n-label="@@mods.filters.clientSide" label="mods.filters.clientSide" [tristate]="true" />
+      <cn-checkbox formControlName="server" i18n-label="@@mods.filters.serverSide" label="mods.filters.serverSide" [tristate]="true" />
+      <cn-checkbox formControlName="stable" i18n-label="@@mods.filters.stable" label="mods.filters.stable" />
+      <cn-checkbox formControlName="api" i18n-label="@@mods.filters.api" label="mods.filters.api" />
+      <cn-checkbox formControlName="wiki" i18n-label="@@mods.filters.wiki" label="mods.filters.wiki" />
+      <cn-checkbox formControlName="template" i18n-label="@@mods.filters.template" label="mods.filters.template" />
     </div>
   }
 </form>

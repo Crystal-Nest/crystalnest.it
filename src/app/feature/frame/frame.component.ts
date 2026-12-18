@@ -3,7 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { Events } from '@ngrx/signals/events';
-import { filter, switchMap, tap } from 'rxjs';
+import { filter, map, switchMap } from 'rxjs';
 
 import { FooterComponent } from './component/footer/footer.component';
 import { HeaderComponent } from './component/header/header.component';
@@ -57,16 +57,16 @@ export class FrameComponent extends SubscriberComponent {
       .pipe(
         switchMap(({ payload }) =>
           this.snackBar.openFromComponent(SnackBarComponent, { data: payload }).onAction().pipe(
-            tap(() => this.store.openIssue({
-              title: payload.issueTitle,
-              behavior: payload.behavior,
-              error: payload.diagnostic,
-            })),
+            map(() => payload),
           ),
         ),
         this.takeUntil(),
       )
-      .subscribe();
+      .subscribe(({ issueTitle, behavior, diagnostic }) => this.store.openIssue({
+        title: issueTitle,
+        behavior,
+        error: diagnostic,
+      }));
   }
 
   /**
@@ -81,25 +81,25 @@ export class FrameComponent extends SubscriberComponent {
         this.title.setTitle('Crystal Nest');
         break;
       case ROUTE.GENERATOR:
-        this.title.setTitle($localize`:@@titleGenerator:Mod generator - Crystal Nest`);
+        this.title.setTitle($localize`:@@titleGenerator:titleGenerator`);
         break;
       case ROUTE.VERSIONING:
-        this.title.setTitle($localize`:@@titleVersioning:Mod versioning - Crystal Nest`);
+        this.title.setTitle($localize`:@@titleVersioning:titleVersioning`);
         break;
       case ROUTE.MODS:
-        this.title.setTitle($localize`:@@titleMods:Browse mods - Crystal Nest`);
+        this.title.setTitle($localize`:@@titleMods:titleMods`);
         break;
       case ROUTE.WIKI: {
         const article: Awaited<ReturnType<typeof loadWikiPage>> | undefined = this.router.routerState.snapshot.root.firstChild?.data['article'];
         if (article) {
           this.title.setTitle(`${article.page.title} (${article.edition.title}) - ${article.project.title} | Crystal Nest`);
         } else {
-          this.title.setTitle(article === null ? $localize`:@@titleError:Not found - Crystal Nest` : $localize`:@@titleWiki:Mod wikis - Crystal Nest`);
+          this.title.setTitle(article === null ? $localize`:@@titleError:titleError` : $localize`:@@titleWiki:titleWiki`);
         }
         break;
       }
       default:
-        this.title.setTitle($localize`:@@titleError:Not found - Crystal Nest`);
+        this.title.setTitle($localize`:@@titleError:titleError`);
         break;
     }
     this.activeRoute = isValidRoute(route) ? (route as ROUTE) : ROUTE.HOME;

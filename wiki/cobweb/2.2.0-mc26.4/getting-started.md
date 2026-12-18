@@ -3,7 +3,7 @@
 ## Add as a dependency
 
 Since Cobweb is built on a MultiLoader environment, you can depend on it regardless of whether you use a MultiLoader environment too or not.  
-If you create your mod with our [Mod Generator](https://crystalnest.it/generator/), Cobweb dependency will already be included, with no further action required!  
+If you create your mod with our [Mod Generator](https://crystalnest.it/#/generator), Cobweb dependency will already be included, with no further action required!\
 If that's not your case, fret not, below you can find the steps to follow to use Cobweb in your project!
 
 ###### Note: if you're not using a MultiLoader environment, the root `build.gradle` and the loader-specific `build.gradle` are the same, and you don't need Cobweb common module.

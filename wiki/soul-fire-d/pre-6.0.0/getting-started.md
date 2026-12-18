@@ -76,21 +76,6 @@ dependencies {
   ###### The NeoForge module is available since version 1.20.2.
 </details>
 
-<details> 
-  <summary>Forge</summary>
-
-  In your forge `build.gradle` add the following dependency:
-  ```groovy
-  dependencies {
-    // Forge deobfuscation strips dependencies, so you need to import Cobweb too. If missing, add the version property and set it to 1.0.0
-    implementation fg.deobf("it.crystalnest:cobweb-forge:$minecraft_version-$cobweb_version")
-    implementation fg.deobf("it.crystalnest:soul-fire-d-forge:$minecraft_version-$soul_fire_d_version")
-  }
-  ```
-
-  ###### The Forge module is unavailable since version 1.21.
-</details>
-
 ### Declare Soul Fire'd dependency
 
 Depending on the mod loader, you need to declare Soul Fire'd dependency in different ways.
@@ -120,22 +105,8 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
   [[dependencies.${mod_id}]]
     modId = "soul_fire_d"
     # Change this to "optional" if Soul Fire'd is not required.
-    # Change this field to use Forge syntax if on 1.20.2
+    # On NeoForge 1.20.2, use the mandatory field instead of type.
     type = "required"
-    versionRange = "[${soul_fire_d_version},)"
-    ordering = "AFTER"
-    side = "BOTH"
-  ```
-</details>
-
-<details> 
-  <summary>Forge</summary>
-
-  In your `mods.toml` add the following dependency:
-  ```toml
-  [[dependencies.${mod_id}]]
-    modId = "soul_fire_d"
-    mandatory = true # Change this to false if Soul Fire'd is not required.
     versionRange = "[${soul_fire_d_version},)"
     ordering = "AFTER"
     side = "BOTH"

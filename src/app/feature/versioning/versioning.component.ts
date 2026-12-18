@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { MarkdownModule } from 'ngx-markdown';
+import { MarkdownComponent } from 'ngx-markdown';
 
 import { SectionComponent } from '~cn/shared/component/text/section/section.component';
 
@@ -12,7 +12,7 @@ import { SectionComponent } from '~cn/shared/component/text/section/section.comp
  */
 @Component({
   selector: 'cn-versioning',
-  imports: [MarkdownModule, SectionComponent],
+  imports: [MarkdownComponent, SectionComponent],
   templateUrl: './versioning.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './versioning.component.scss',

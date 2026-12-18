@@ -71,21 +71,6 @@ dependencies {
   ###### The NeoForge module is available since version 1.20.2.
 </details>
 
-<details> 
-  <summary>Forge</summary>
-
-  In your forge `build.gradle` add the following dependency:
-  ```groovy
-  dependencies {
-    // Forge deobfuscation strips dependencies, so you need to import Cobweb too. If missing, add the version property and set it to the latest version
-    implementation fg.deobf("it.crystalnest:cobweb-forge:$minecraft_version-$cobweb_version")
-    implementation fg.deobf("it.crystalnest:server-sided-portals-forge:$minecraft_version-$server_sided_portals_version")
-  }
-  ```
-
-  ###### The Forge module is unavailable since version 1.21.
-</details>
-
 ### Declare Server Sided Portals dependency
 
 Depending on the mod loader, you need to declare Server Sided Portals dependency in different ways.
@@ -108,22 +93,8 @@ Depending on the mod loader, you need to declare Server Sided Portals dependency
   ```toml
   [[dependencies.${mod_id}]]
     modId = "server_sided_portals_version"
-    # Change this field to use Forge syntax if on 1.20.2
+    # On NeoForge 1.20.2, use the mandatory field instead of type.
     type = "required"
-    versionRange = "[${server_sided_portals_version},)"
-    ordering = "AFTER"
-    side = "BOTH"
-  ```
-</details>
-
-<details>
-  <summary>Forge</summary>
-
-  In your `mods.toml` add the following dependency:
-  ```toml
-  [[dependencies.${mod_id}]]
-    modId = "server_sided_portals_version"
-    mandatory = true
     versionRange = "[${server_sided_portals_version},)"
     ordering = "AFTER"
     side = "BOTH"

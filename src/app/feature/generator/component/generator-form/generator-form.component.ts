@@ -9,6 +9,7 @@ import { Observable, map } from 'rxjs';
 import { MinecraftVersion } from '~cn/core/model/minecraft-version.type';
 import { MOD_LOADERS, ModLoader } from '~cn/core/model/mod-loader.type';
 import { GeneratorValidators } from '../../class/generator-validators.class';
+import { uses26Template } from '../../function/template-version.function';
 import { License } from '../../model/license.type';
 import { ModIdSpecialChar } from '../../model/mod-id-special-char.type';
 import { Platform } from '../../model/platform.type';
@@ -73,20 +74,20 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    */
   public readonly steps: Step[] = [
     {
-      label: $localize`:@@stepMinecraft:Minecraft and loaders`,
+      label: $localize`:@@stepMinecraft:stepMinecraft`,
       hasErrors: () => this.form.controls.minecraftVersion.invalid || this.form.controls.loaders.invalid || this.form.controls.platforms.invalid,
     },
     {
-      label: $localize`:@@stepDetails:Project details`,
+      label: $localize`:@@stepDetails:stepDetails`,
       hasErrors: () => this.form.controls.modTitle.invalid || this.form.controls.modId.invalid || this.form.controls.modIdKebab.invalid,
     },
     {
-      label: $localize`:@@stepDescription:Project description`,
+      label: $localize`:@@stepDescription:stepDescription`,
       hasErrors: () => this.form.controls.description.invalid,
       hasNext: () => !this.form.controls.crystalNestMod.value,
     },
     {
-      label: $localize`:@@stepOwnership:Ownership`,
+      label: $localize`:@@stepOwnership:stepOwnership`,
       hasErrors: () => this.form.controls.group.invalid || this.form.controls.authors.invalid || this.form.controls.githubUser.invalid || this.form.controls.license.invalid,
       isVisible: () => !this.form.controls.crystalNestMod.value,
     },
@@ -121,6 +122,11 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
    * @type {Partial<Record<Lowercase<ModLoader>, ModLoader>>}
    */
   public readonly loaders: Record<Lowercase<ModLoader>, ModLoader> = MOD_LOADERS;
+
+  public get supportsConfiguration(): boolean {
+    const version = this.form.controls.minecraftVersion.value;
+    return Boolean(version) && !uses26Template(version);
+  }
 
   /**
    * @inheritdoc
@@ -270,6 +276,10 @@ export class GeneratorFormComponent extends FormComponent<SkeletonForm> implemen
         validators: Validators.required,
       }),
       autogenModId: new FormControl(true, {
+        nonNullable: true,
+        validators: Validators.required,
+      }),
+      includeConfig: new FormControl(true, {
         nonNullable: true,
         validators: Validators.required,
       }),

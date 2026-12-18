@@ -1,39 +1,39 @@
-<cn-section fragment="mod-skeleton-gen" route="generator" i18n-title title="Mod Skeleton Generator">
-  <span class="eop" i18n>This mod generator is designed to significantly accelerate the setup and development of new mods, offering a customizable yet standardized template adaptable to any mod. Built on <a href="https://github.com/jaredlll08/MultiLoader-Template" target="_blank">Jared's Multiloader template</a>, it enhances the original with additional Javadocs, annotations, standards, and the <a href="https://github.com/Crystal-Nest/cobweb" target="_blank">Cobweb</a> dependency, further simplifying development.</span>
-  <span i18n>This is the same tool used to develop Crystal Nest mods or port them to new Minecraft versions.</span>
-  <span i18n>The default license is <a href="https://github.com/Crystal-Nest/.github/blob/main/LICENSE" target="_blank">CNCLv1</a>, Crystal Nest's custom (and suggested) license designed to enable open-source mod development while retaining full rights to monetization.</span>
-  <span class="eop" i18n>There are a couple of other licenses available, but you are free to use any license that better suits your needs.</span>
-  <span class="eop" i18n>Check the toggle below <strong>only</strong> if you are a Crystal Nest member, otherwise fill in the <strong>Ownership</strong> step.</span>
+<cn-section fragment="mod-skeleton-gen" route="generator" i18n-title="@@generator.title" title="generator.title">
+  <span class="eop" i18n="@@generator.intro">generator.intro<a href="https://github.com/jaredlll08/MultiLoader-Template" target="_blank"></a><a href="https://github.com/Crystal-Nest/cobweb" target="_blank"></a></span>
+  <span i18n="@@generator.usedByCrystalNest">generator.usedByCrystalNest</span>
+  <span i18n="@@generator.defaultLicense">generator.defaultLicense<a href="https://github.com/Crystal-Nest/.github/blob/main/LICENSE" target="_blank"></a></span>
+  <span class="eop" i18n="@@generator.alternativeLicenses">generator.alternativeLicenses</span>
+  <span class="eop" i18n="@@generator.ownershipInstructions">generator.ownershipInstructions<strong></strong><strong></strong></span>
   <cn-generator-form [formData]="store.form()" [versions]="store.minecraftVersions()" (onSubmit)="store.generate($event)" />
-  <span class="cn-no-form-message" i18n><strong>Increase the window size or go to a larger device to use the mod generator!</strong></span>
+  <span class="cn-no-form-message" i18n="@@generator.largerScreenRequired"><strong>generator.largerScreenRequired</strong></span>
 </cn-section>
-<cn-section fragment="assumptions" route="generator" i18n-title title="Assumptions">
-  <span i18n>The template works on the following few assumptions:</span>
+<cn-section fragment="assumptions" route="generator" i18n-title="@@generator.assumptions.title" title="generator.assumptions.title">
+  <span i18n="@@generator.assumptions.intro">generator.assumptions.intro</span>
   <ul>
-    <li i18n>IntelliJ IDEA is the IDE of choice.</li>
-    <li i18n>Cobweb is a required dependency.</li>
-    <li i18n>The source code is publicly available on GitHub.</li>
+    <li i18n="@@generator.assumptions.intellij">generator.assumptions.intellij</li>
+    <li i18n="@@generator.assumptions.cobweb">generator.assumptions.cobweb</li>
+    <li i18n="@@generator.assumptions.publicSource">generator.assumptions.publicSource</li>
   </ul>
-  <span i18n>These are motivated by the following reasons:</span>
+  <span i18n="@@generator.assumptions.rationale">generator.assumptions.rationale</span>
   <ul>
-    <li i18n>IntelliJ IDEA, even the free community edition, is a powerful IDE that speeds up mod development, especially with the <a href="https://plugins.jetbrains.com/plugin/8327-minecraft-development" target="_blank">Minecraft Development plugin</a>.</li>
-    <li i18n>Cobweb provides a common API for registering game content and creating resource and data packs, including resources generated from Java code or JSON rules. Check out its <a [routerLink]="cobwebWiki">wiki</a> for a complete feature overview.</li>
+    <li i18n="@@generator.assumptions.intellijBenefits">generator.assumptions.intellijBenefits<a href="https://plugins.jetbrains.com/plugin/8327-minecraft-development" target="_blank"></a></li>
+    <li i18n="@@generator.assumptions.cobwebFeatures">generator.assumptions.cobwebFeatures<a [routerLink]="cobwebWiki"></a></li>
     <li>
-      <ng-container i18n>Publishing your source code on GitHub is good practice, even with an All Rights Reserved license. It allows you to:</ng-container>
+      <ng-container i18n="@@generator.assumptions.githubBenefits">generator.assumptions.githubBenefits</ng-container>
       <ul>
-        <li i18n>Receive PRs for new features, bug fixes, or version porting.</li>
-        <li i18n>Facilitate compatibility with other mods by other modders.</li>
-        <li i18n>Track development with GitHub issues and projects.</li>
-        <li i18n>Create a wiki for modder and user information.</li>
-        <li i18n>Set up release actions to publish your mod automatically.</li>
-        <li i18n>Share your knowledge and help others learn from your solutions.</li>
+        <li i18n="@@generator.assumptions.acceptContributions">generator.assumptions.acceptContributions</li>
+        <li i18n="@@generator.assumptions.modCompatibility">generator.assumptions.modCompatibility</li>
+        <li i18n="@@generator.assumptions.trackDevelopment">generator.assumptions.trackDevelopment</li>
+        <li i18n="@@generator.assumptions.createWiki">generator.assumptions.createWiki</li>
+        <li i18n="@@generator.assumptions.automateReleases">generator.assumptions.automateReleases</li>
+        <li i18n="@@generator.assumptions.shareKnowledge">generator.assumptions.shareKnowledge</li>
       </ul>
     </li>
   </ul>
-  <span i18n>If you do not satisfy them, we strongly advise you to update your development setup.</span>
+  <span i18n="@@generator.assumptions.updateSetup">generator.assumptions.updateSetup</span>
 </cn-section>
-<cn-section fragment="setup" route="generator" i18n-title title="Setup">
-  <span i18n>Extract the zip folder and open the contents with IntelliJ IDEA. If not done automatically, load the Gradle project.</span>
-  <span class="eop" i18n>Follow the instruction on the readme to finish the setup!</span>
-  <span i18n>Still have questions? Come chat on <a href="https://discord.gg/BP6EdBfAmt" target="_blank">Discord</a>!</span>
+<cn-section fragment="setup" route="generator" i18n-title="@@generator.setup.title" title="generator.setup.title">
+  <span i18n="@@generator.setup.extractArchive">generator.setup.extractArchive</span>
+  <span class="eop" i18n="@@generator.setup.readme">generator.setup.readme</span>
+  <span i18n="@@generator.discordInvitation">generator.discordInvitation<a href="https://discord.gg/BP6EdBfAmt" target="_blank"></a></span>
 </cn-section>

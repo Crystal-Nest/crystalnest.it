@@ -1,5 +1,4 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
-import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
@@ -10,7 +9,6 @@ import { provideDispatcher } from '@ngrx/signals/events';
 import { MARKED_OPTIONS, provideMarkdown } from 'ngx-markdown';
 
 import { ROOT_ROUTES } from './app.routes';
-import { trackHttpRequests } from './core/service/interceptor.service';
 import { SCROLL_TO_TOP_OPTIONS } from './shared/component/scroll-to-top/model/scroll-to-top-options.const';
 
 /**
@@ -22,7 +20,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection(),
     provideClientHydration(withI18nSupport(), withNoHttpTransferCache()),
-    provideHttpClient(withXhr(), withInterceptors([trackHttpRequests])),
     provideDispatcher(),
     provideRouter(
       ROOT_ROUTES,

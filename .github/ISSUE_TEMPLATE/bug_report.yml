@@ -21,6 +21,8 @@ body:
   attributes:
     label: Expected behavior
     description: A concise description of what you expected to happen.
+  validations:
+    required: true
 - type: textarea
   attributes:
     label: Steps to reproduce
@@ -43,6 +45,8 @@ body:
       The browser, operating system, and device you're using.
     placeholder: |
       E.g. Firefox on a Windows 11 desktop or Safari on an iPhone.
+  validations:
+    required: true
 - type: input
   id: error
   attributes:

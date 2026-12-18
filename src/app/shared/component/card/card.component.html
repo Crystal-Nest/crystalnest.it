@@ -11,12 +11,12 @@
     <markdown class="description" [class.scrollable-bottom]="scrollableBottom()" [class.scrollable-top]="scrollableTop()" [data]="item.description" (ready)="updateScrollState()" (scroll)="updateScrollState()" />
     <div class="cn-grid-tiny details">
       <cn-label class="cn-cell-12" label="Minecraft" [value]="item.versions" />
-      <cn-label class="cn-cell-12" i18n-label label="Loader" [icons]="item.loaders" [value]="info.loaders" />
-      <cn-label class="cn-cell-12" i18n-label label="Side" [icons]="info.sideIcon" [value]="info.side" />
+      <cn-label class="cn-cell-12" i18n-label="@@mods.card.loader" label="mods.card.loader" [icons]="item.loaders" [value]="info.loaders" />
+      <cn-label class="cn-cell-12" i18n-label="@@mods.card.side" label="mods.card.side" [icons]="info.sideIcon" [value]="info.side" />
       <div class="cn-cell-12 releases">
-        <cn-label i18n-label label="Release" [value]="item.stable" />
+        <cn-label i18n-label="@@mods.card.release" label="mods.card.release" [value]="item.stable" />
         @if (item.stable !== item.latest) {
-          <cn-label i18n-label label="Prerelease" [value]="item.latest" />
+          <cn-label i18n-label="@@mods.card.prerelease" label="mods.card.prerelease" [value]="item.latest" />
         }
       </div>
     </div>

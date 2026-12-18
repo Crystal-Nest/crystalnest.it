@@ -2,7 +2,7 @@
 
 Welcome to ***Cobweb*** wiki!
 
-**Cobweb** is a versatile API designed to simplify the development process, ensuring compatibility across different mod loaders. Built on our custom [MultiLoader environment](https://crystalnest.it/generator/), most of the API resides in the common module, with specific loader features included only to match functionality with other loaders.
+**Cobweb** is a versatile API designed to simplify the development process, ensuring compatibility across different mod loaders. Built on our custom [MultiLoader environment](https://crystalnest.it/#/generator), most of the API resides in the common module, with specific loader features included only to match functionality with other loaders.
 
 While this API is primarily developed for our projects and will be continuously updated as we create new mods, we welcome suggestions for new features from the community.
 

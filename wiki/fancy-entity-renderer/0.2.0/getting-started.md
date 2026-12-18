@@ -67,17 +67,6 @@ dependencies {
   ```
 </details>
 
-<details> 
-  <summary>Forge</summary>
-
-  In your forge `build.gradle` add the following dependency:
-  ```groovy
-  dependencies {
-    implementation fg.deobf("it.crystalnest:fancy-entity-renderer-forge:$minecraft_version-$fer_version")
-  }
-  ```
-</details>
-
 ### Declare Fancy Entity Renderer dependency
 
 Depending on the mod loader, you need to declare Fancy Entity Renderer dependency in different ways.
@@ -108,20 +97,6 @@ Depending on the mod loader, you need to declare Fancy Entity Renderer dependenc
     modId = "fancy_entity_renderer"
     # Change this to "optional" if Fancy Entity Renderer is not required.
     type = "required"
-    versionRange = "[${fer_version},)"
-    ordering = "AFTER"
-    side = "CLIENT"
-  ```
-</details>
-
-<details> 
-  <summary>Forge</summary>
-
-  In your `mods.toml` add the following dependency:
-  ```toml
-  [[dependencies.${mod_id}]]
-    modId = "fancy_entity_renderer"
-    mandatory = true # Change this to false if Fancy Entity Renderer is not required.
     versionRange = "[${fer_version},)"
     ordering = "AFTER"
     side = "CLIENT"

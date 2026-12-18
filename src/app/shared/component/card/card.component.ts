@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, DestroyRef, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { MarkdownComponent, MarkdownModule } from 'ngx-markdown';
+import { MarkdownComponent } from 'ngx-markdown';
 
 import { LinkButtonComponent } from '../button/link-button/link-button.component';
 import { LabelComponent } from '../text/label/label.component';
@@ -18,7 +18,7 @@ import { projectWiki } from '~cn/feature/wiki/wiki-catalog';
  */
 @Component({
   selector: 'cn-card',
-  imports: [MatCardModule, MarkdownModule, LabelComponent, LinkButtonComponent],
+  imports: [MatCardModule, MarkdownComponent, LabelComponent, LinkButtonComponent],
   templateUrl: './card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './card.component.scss',
@@ -30,7 +30,7 @@ export class CardComponent {
   protected readonly details = computed(() => {
     const { name, client, server, modrinthId, loaders } = this.mod();
     const sideIcon = [client && 'client', server && 'server'].filter(Boolean).join('-');
-    const side = [client && $localize`:@@client:Client`, server && $localize`:@@server:Server`].filter(Boolean).join(' & ');
+    const side = [client && $localize`:@@client:client`, server && $localize`:@@server:server`].filter(Boolean).join(' & ');
     const assets = `https://raw.githubusercontent.com/crystal-nest/mod-fancy-assets/main/${name}`;
     const github = `https://github.com/crystal-nest/${name}`;
     return {

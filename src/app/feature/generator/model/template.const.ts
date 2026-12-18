@@ -2,6 +2,8 @@ import {License} from './license.type';
 import {Platform} from './platform.type';
 import {ModLoader} from '../../../core/model/mod-loader.type';
 
+export const NEOFORGE_TEMPLATE_MINOR = 20;
+
 /**
  * First Minecraft major version using the configuration-free template family.
  *
@@ -62,12 +64,12 @@ export const TEMPLATE_BANNER_LINK = `https://raw.githubusercontent.com/${TEMPLAT
  * @type {RegExp}
  */
 export const TEMPLATE_SUPPORT_SECTION = /^##[^\n]*\*\*Support (?:us|the Nest)\*\*[^\n]*\n[\s\S]*$/m;
+export type TemplateLoader = Lowercase<ModLoader> | 'forge';
+
 /**
- * Template supported mod loaders.
- *
- * @type {Lowercase<ModLoader>[]}
+ * Loaders found in current and legacy templates.
  */
-export const TEMPLATE_LOADERS: Lowercase<ModLoader>[] = ['fabric', 'neoforge'];
+export const TEMPLATE_LOADERS: TemplateLoader[] = ['fabric', 'forge', 'neoforge'];
 /**
  * Template supported publishing platforms.
  *

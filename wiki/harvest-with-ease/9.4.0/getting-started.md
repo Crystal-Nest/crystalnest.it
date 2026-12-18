@@ -76,21 +76,6 @@ dependencies {
   ###### The NeoForge module is available since version 1.20.2.
 </details>
 
-<details> 
-  <summary>Forge</summary>
-
-  In your forge `build.gradle` add the following dependency:
-  ```groovy
-  dependencies {
-    // Forge deobfuscation strips dependencies, so you need to import Cobweb too. If missing, add the version property and set it to 1.0.0
-    implementation fg.deobf("it.crystalnest:cobweb-forge:$minecraft_version-$cobweb_version")
-    implementation fg.deobf("it.crystalnest:harvest-with-ease-forge:$minecraft_version-$hwe_version")
-  }
-  ```
-
-  ###### The Forge module is unavailable since version 1.21.
-</details>
-
 ### Declare HWE dependency
 
 Depending on the mod loader, you need to declare HWE dependency in different ways.
@@ -114,22 +99,8 @@ Depending on the mod loader, you need to declare HWE dependency in different way
   [[dependencies.${mod_id}]]
     modId = "harvest_with_ease"
     # Change this to "optional" if Harvest with ease is not required.
-    # Change this field to use Forge syntax if on 1.20.2
+    # On NeoForge 1.20.2, use the mandatory field instead of type.
     type = "required"
-    versionRange = "[${hwe_version},)"
-    ordering = "AFTER"
-    side = "BOTH"
-  ```
-</details>
-
-<details> 
-  <summary>Forge</summary>
-
-  In your `mods.toml` add the following dependency:
-  ```toml
-  [[dependencies.${mod_id}]]
-    modId = "harvest_with_ease"
-    mandatory = true # Change this to false if Harvest with ease is not required.
     versionRange = "[${hwe_version},)"
     ordering = "AFTER"
     side = "BOTH"
